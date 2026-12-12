@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:eaeefc507a1a45ad9be7aae2bfa3df0e4dec2177f3dca973f30ebdc6017ed184",
+  "claims": [
+    {
+      "id": "claim_8a8fb623403440ce9ca4483ccb9df792",
+      "statement": "Risk rules are declared in the scale JSON with an id, severity, condition and message, and the engine supports item, total, factor-mean, factor-score, count, validity and healthy-direction conditions.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/risk.py#L4-L60",
+          "version": "repo-lines-v1:sha256:25c3f831d978db45b7592313e87a5aa5a6d7176ef87caa08ce9c05b49f7b7e7a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNDVkYTYxNTVkYTVkMWEzNTlmZjc2NDczYjEwYzkxYjA3ZTUxMTBhZTM1ZjNlNzc0MDhhMDEwOTNjYjY5ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2N2FiYmM4YzUzY2FhZmRkNDNhZThiNDNmZDQ1ODNhNTY0YzUwYWYxNjIzYjI2YjgxNmQzZDdhODIyZTNjYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMzdhMzNkMDczYWI4ZGEyOWRjNzRjZTZhODkxMzE4MThhNTJhNWMxNjVkMTZmMzFkOTkxOTk3ZjBlNjZjZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNGZkMmQ2N2NiMGJmODgwNzlmOWU3ODcwZjZlMWViYjRiNWM5OWI3ZTA1NzNkMWY4MGI0ZTQ1M2ViMTBhN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0efd6d32f5d44739959314f31cd4110",
+      "statement": "Every accepted answer re-scores and re-evaluates risk synchronously, raising notifications for qualifying flags before returning to the client.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L306-L318",
+          "version": "repo-lines-v1:sha256:a9bf83c4f9f77d85b196dffcd6466cf8c71238fff7d98efbfa23fdbb6535596e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDFjNGQ5ZmFlM2NjZmZlOTZjOTk0ZWJhYjZlNDJiNWZkZjczNjMyOGM3ZWY2ODc2ZTllZDI2Zjc2ZTEzYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYzE5MTc1NWFlNjYzNzFiYjc0NTY5NTAxNWEyNjM1ZTczYjEwNDBjNDJmZTY3MzFhYTU1ZmVhZWQzNjQwMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNTAwOWI1Nzc2ZTk0NjhkOGIyNzZiMTI2MWFiYTAwZjdkOTAxM2U1NzAyMjFiODE0MDg3MWNjN2QxYThkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZjU1MGUyZDllMjIwNThkNDgyZjc3MDE5ZjNlYzAyODY5MmYyZDc5ZjZlYWFhZDEzNWM3MmYyZjYyYTVjN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7bea4fc4822465f993a7756ad8cdeee",
+      "statement": "Finish recomputes scores and risk flags and stores them on the result, without creating new notifications at that point.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L378-L425",
+          "version": "repo-lines-v1:sha256:07f2e421abe92972ae01df8c0bb754cd48851c0ea737eda7d8c6dc13f1ce9d9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZmQxZjg5MzVkZjIzY2U4NTdlNTg0OWM5YTNjNWJmMjM4Mjc5ZjNiNWY5MGQxZDc2MzAyMTc5ZmY2NzM3NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZWRkMTk2ZDcyMzI4NTRkZjg4ZTA1MDY0NTAxOGI4MTI0MzFhZDAwOTcxNTk2OWNkYTgzMTlmM2MxZmI3ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZjVmMGMyNjkwZjc5NTg5MzU0MDBiMTI1YzM0ZWZhMWJhMzhiNjcwOWJhNDcwYWFkMGZiNjU1Yzc2NTY5NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMTkyMzYzMjc1YTQ5NTZhODk1YzhkYzUwZjY4ODUxMjA2YmYxNmIwNmUyZTk1MTkxYjUyMGUzNTc3Y2RkZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a952a51e9c244cc94acf72e83194622",
+      "statement": "Only high and critical severities notify administrators, and the teacher reference scale never notifies anyone.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/risk.py#L91-L96",
+          "version": "repo-lines-v1:sha256:aed043ded61ecb315f351d3560b0ca0d9a50631f5192d5ecd75e75d4199c8cff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYyYzUxMjc1MDNiZWZhM2ViMjAwMjYyYzg3NThiODc1Y2ZlZTQ1NmQzOGU5OWZkYjQ3NWNlMDc5ODQ0Zjc4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdmMzk5NTIyMTMxYWQ3NDI5MjkyOTU3NDlkNjI0ZjZkZGZiZjI2ZTljNzhiZGE4Y2NiNmQyNmU4ZjdkNzM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBhNjNiNDI5MDlkOGYzN2IxYmEyYjcwYzc0ZGY4NDJjYTM4ZTZhOTYxYmQzZjhjZTA5YTVmZTNhMGYyYTAzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaa1ae6fe941417d9bd939dae80a0f0e",
+      "statement": "Notification bodies contain the student name, class, instrument display name and rule message, with no question text or per-item answers, and always target the school_admin role.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L175-L201",
+          "version": "repo-lines-v1:sha256:b6d4352e3e8f1c05c6e03501cd25b3d18faecb1f96986ae3eab0c959b7f0dead:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNjI2ODMzZjc5MjYzNTU3NWNjZjUzOWMxYWI4M2JiNWExY2FhNTc3ZDdmY2NhYTQ5N2I0NDhjZWQ0MDJkMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDVkMmM2YjBjYTczNDgyYjAzOTQ3ZDFhNmNkNjE2YjM4MzIyMGVhMmMxODljNmVkNDVlYmIyN2E3MTExNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YTEyN2Y2OWYwZjc4YWFhZWFlNGMyMTc3NDQyNWUyNmQ5NjYxNTk3YTA1MDlmMDE3YWRmNjc3MDBhMzNjZTUifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L321-L347",
+          "version": "repo-lines-v1:sha256:b93e447f48355f9a2ad93bb3533feec528e59e80c2774d4e9b61b7cdae4e657f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMzc0ODNjNDcwNDU3NTA2MzdkOWVmMDVlYWJjMjA5MzZiZTM4YTBmODViYzZlY2JkMjQ2OWQ1MDBiZjBmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NGMzMjdjMTM3NTYyMTgwMTJhMzVjNGM3MTdiMGVhNmMyMDVjMDk5MTYyNDJiOWRmMTFmMDMxZjNhODNhNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxZDhmZmYwZTEyYzI1MGMyZGZjYzc5ZmU4ZjM0MmM2M2Q1ZmYwMGZlOGQzODdlMmMxYmJkMmVmZGM0Y2Q0NjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e03dbe847004a3a94191e3ae43036ed",
+      "statement": "Notification duplicates are suppressed by a unique index over recipient role, referenced student, title and body rather than by a read-then-insert check.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L177-L190",
+          "version": "repo-lines-v1:sha256:12ff9fcc66e75615b025a1d9bb2dc8b8bc98e493123ce65353016245ed263856:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOTgzOTQ5NjM2NjNmYzlhYTkzYTBiODM5MjhhMTVmOTE3OThhMzEyZDNiMTM2YmViMjA5NDVhZDIxMGE0ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5YjE5ZTNmYzQ2MWIyODgwNjBmMjhiMTYxNjkyMzU5MTFlMjcwMWQ0NWJjMmZlNzZhNThhZGNiMWZlODU1OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MzU5ZWFhM2JhZmZiY2NhZTUyYzE0NjIzNmZlYmMxM2U3YTM1MTQxMmU1OWEzOTc5NDVhY2MyM2U0ODU4MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60ab90314658428d943b201d15e5c539",
+      "statement": "The insert uses ON CONFLICT DO NOTHING on PostgreSQL and SQLite, falling back to a plain insert elsewhere.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L348-L369",
+          "version": "repo-lines-v1:sha256:37acc25eb7e38939be1f4a715b512f9cfa38f53b4f1ebc31f288f1948c2cf137:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjY3ZTU4M2EzMTc0ODA2ZjU4YjgzOTYyN2MwMWIyMTU4NjU5ZGRlZTBmZmQ5YTFhNjRkNjQ0NDdkMjQ0NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MDQ3ZWU1OGFhZDA5NzgyN2ZiNjBmMjJkM2VkN2I3NzY0ZDRmOWY5MmRkZjI0YzljODZjMDI4MDdlZmQ5ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjODZmMTRmMWY5MTZiYzU4ZTVkZTk2NWYwM2RhNTEwNzZmZTYwOWE4YmE1ZWJkMTAzNjc4M2M5M2JjZmRkZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNGQyMzBlZGQ3YTM4MjEyNjllMGM3MjU1MDc0MzJjYjc3ZTU4ZDRmZWEwYTFjNGRjODQ5MGQzMDRkMmU0Y2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9762447bb7d4f0596654e0757e07871",
+      "statement": "The notification inbox endpoints are administrator-only and expose list with unread filtering, mark-as-read and an unread count.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/notify.py#L13-L53",
+          "version": "repo-lines-v1:sha256:c3cca97c284de71a93319f6c380413041dd753237ccaf93932bf0f27dedaa83a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMTg2Mjg4ODZhNTc3MjUxMjkwZDNjYzg5ZTM1N2Q4NzA1OTQ1MTNkOTgwYzcyNTczNGZmMjhhNThmYjhhYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZGQwNDIxYjYzOTg2YWJiMWNjYzQxNjI2NWRhZmM0Y2RhYTIwODFjNzk1N2E1MjRiMGUzM2Y4ZGY0MzNjMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e951f05e84954e8f89a0f7742a5fa9ae",
+      "statement": "The shipped MHT rule set flags items 85 and 97 as critical, total score 65 or more as high, and validity score 7 or more as info.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L1-L1",
+          "version": "repo-lines-v1:sha256:a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZkNTkyZTk2ZjllYTBkN2JmOTkxMzE0ZTRmZjVjMTRiZjZlMjNkMzg0MzVhN2Q3OTIzZTE0M2M3NGE3ZTlmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_04675d9170e147fdb59c4d51dcbd5431",
+      "statement": "Administrator clients surface unread critical notifications in a banner at the top of the application shell.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/App.vue#L44-L52",
+          "version": "repo-lines-v1:sha256:7a201f263cc0737f74fd4d6dfc112a0ca1358b0d2631974fcf9107ee4add571a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyMzBmZWYwNTNhYjk5MjJjMDIzZmYxMDFjNGM5OGNlYmUwNTI5OTAwODMwNWI1NmQ2NGM5ZGE1NWMxYmQyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJjZTIyNjRkOGM1MDdjM2UyYTZiNGU0ODYyZTIzYjhjZGZkNTMxNDgyNzI2ZDczOTNlNWZmMWY0MjY2ZDhkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFiOTNlYmQ0YTI4ODhlZjJmNDBkOWM2MzA2ZGJhOTQzMzhmMzgyYzMwN2M5OTkyNjRiN2EyOTc4OGNlNzU0YiJ9"
+        },
+        {
+          "resource": "repo://frontend/src/components/CriticalBanner.vue#L1-L20",
+          "version": "repo-lines-v1:sha256:7f129ba9c2f665138cf4e8646aaeddc1f35b3192b068d3d816cc7e6547cbd73f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNDMzNTYxNDJhMWEyMzRiMWEwMzE5ZmIyNzYzYmU3ZWQxMDhmYjgxYWM5YzNlNmQyNDQ5NmY5MmVhYjk2YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDE2MzY3NmY2OWViOTE4NTRlNTgyODEyZTE5YTQ3MTE2ZTExNTgyNjBjNjI0YzFmNjJkNzQ0ZDAzOTg1M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhOGVhZDZlYjk5YmE1MTZkYWFhMjllYzNkZmE3YzVhYTc3MDIwOThmY2EyYjRjNGFiMTIyNzFmMzY4ZGUzMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0aa28a0881a455d9832d89187b25dad",
+      "statement": "factor_score_gte and factor_score_lte read the generic factor score (falling back to sum or mean), enabling DASS severity and SDQ prosocial rules.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/risk.py#L39-L58",
+          "version": "repo-lines-v1:sha256:09ddca60e0deee83fcedc327037375bce4dd5819e7c3ea4d4d8920c7edf52f31:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZDM0NWU1MjIxZTljODA5NWFjNmJjMTNkNjE1MWYwZjM1NjM3ZGZkNTEyMTExMjQyZmMyNGI3ZDlhZjg3NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZWJjMTkzMWM2YWU5MzM4YjIwZWI4NGI1ZjY5ZWVjZTM2MjI4OTk3Yzk2NTk1MmRjOTAyNDI1NTI5OThmYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmYzFlMjNlNmEyMjZiYzIyYTE2YmJmYTcyY2FjZTg2NWUzODYyMGY3NzNjY2M4MDYzZDUyMzdiNjczMmViMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2NzdjYmIwMTUzZTQ5YzgwOWExOTU4MGYwODg2NWIwZjUyYzllNTMzMzU1MjQxNzAzZDA4YWY3YjAwY2IxNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99319496aae94030972471c9e397a28b",
+      "statement": "PHQ-9 item 9 at 1 or more produces a critical flag that notifies administrators, while its moderate-total rule is report-only.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/risk.py#L84-L90",
+          "version": "repo-lines-v1:sha256:ff849a2848f18c6d5a41d37d9342a1de748b9c9715137a722dfd4f83abcff386:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE2ZmFlZTI0YTRmM2E4ZjA1NmNmZDBkMjY4NzRmZmUxMTlhYTEzNmJjMzdmZGY4YzUzNjI5OTA0Mzk2OTYyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdhZTJkYWQ0NDA0MGZmY2MxNjNlZTUyZDU2YTdmMmQzMDA2NzYxMTU2Y2FmMzAyZTBjOTUwNmRjNGE0YWYxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlNjYyYjQzYWQyOTNlZWIyOTk1ZDM5YzY2NzMwOGVmYTJlZDkxMDkxY2E0ZDE5YTk4YWM2M2MyOWUwMGQzYiJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/phq9.json#L54-L72",
+          "version": "repo-lines-v1:sha256:8eed48c2b2919d84aa3a637060cd5f89d07bcf46e8d2fd275a061238c7d7ef65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NTViNmYyNTE3MGM4N2JhZmEwZDRmYzI2MjVjNTMzMjkxZjEwNDllZjJhZjFkODY1MmFiM2U2YWUwZjY3MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZTkzMGEyMjliOWM0Mzk3ZWI2YjRmOTMyOGE4YTNkMjE0ZTRhNGY3M2ZhZDZmNDcwYjdjNjc4YzU4ZTQzMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNGM1YWM0NzJlYjFiNTMwNWUyM2I2YWJhZmI0ZTkxOTdhOWJhMTVjY2RmOWU4OWZkNGRmNWZjNjAyZDQ4ODgifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L148-L163",
+          "version": "repo-lines-v1:sha256:6d2907d3b1757780f85c91da9de46dcd0f8016136a7a338a6b938ac6a436a2ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNjRhZWMwMTRlYjUyN2JjYjQ1N2IzZmY3NzUxZTIyYWI2NTVkMzBhMDVjM2ZjNDMzYWFiNmZjZjc4NzQyMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZDlhMWYyNDA4NGE0NTViOGQxMGEwODJkNDlkNGNlM2M4YjRlOGY4ZGNlZjVlOTA0N2Q4OGIyYWI4MDFmZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwZmNhYWNlYzBlMjdmMjcwZDM0MWUwNmYwMTkxYWM3ZGJiOGNjZjRmZTI4MTc1NmQwMzY5NmNiZTdlNTBhN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMGJhM2I4M2E5ZjViODg5MTA2N2JkNDM4OTI0NTZlODMxNjRkNTc3MzkzNDBkYTJjNTEwZGI1Yjk5ODQ2MzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b9f57b85d114b2d9dd3fe573d808b7b",
+      "statement": "SDQ lowers proscial risk through factor_score_lte and reports total difficulties at 18+ as high and 15+ as info.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/sdq.json#L108-L117",
+          "version": "repo-lines-v1:sha256:dfcb4ab339878a4d33fb06a28e26dd1ce149b4f4b7c5d80a43cbe39007c17119:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlYmM4NjhjYTVlOTliOTAyNDJkMjEyNmRhMjA2N2Q3ZGFkOTUyNjcxY2YxNjc0YWEzOThiMTgxZTQ3YjQwMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MDQ3MWRlNjRiM2JiMzI3NzZiZWVlODMzMjNiMGY1ZmQ2YTg5NWNlZmUzODQ0YTE4YzQ2NzBlZmY3NDE5ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwY2JhMzlkNDk2MmY4MTY4NDRmOTZhNzk4Y2QzNTkzNzBiYWRkN2NiOWQ1MWM2OThmZjcyNjY3ZTgxOGI0OGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8812c219e00346158cfbab3600ec76dc",
+      "statement": "DASS-21 has no critical rule; its three dimension thresholds produce high-severity flags only.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/dass21.json#L80-L98",
+          "version": "repo-lines-v1:sha256:e5d0453bdd2f2be43eb6616a94df71b03a6b6bb34dd7e298fccb6f3c26114cd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NTViNmYyNTE3MGM4N2JhZmEwZDRmYzI2MjVjNTMzMjkxZjEwNDllZjJhZjFkODY1MmFiM2U2YWUwZjY3MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZTkzMGEyMjliOWM0Mzk3ZWI2YjRmOTMyOGE4YTNkMjE0ZTRhNGY3M2ZhZDZmNDcwYjdjNjc4YzU4ZTQzMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwY2JhMzlkNDk2MmY4MTY4NDRmOTZhNzk4Y2QzNTkzNzBiYWRkN2NiOWQ1MWM2OThmZjcyNjY3ZTgxOGI0OGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f30c6a341444c2298561f1eef0d4cfd",
+      "statement": "The instrument display name is resolved from the scale definition, falling back to the raw id only when the definition is missing.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L326-L334",
+          "version": "repo-lines-v1:sha256:fc2dab0fecc4d2567a18b664cae19df9e5bce2fff172a725d4e5fb8af09cd0ba:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgzNjNhZmVlNjNjOGFmOGM2Njk3NzRhNjAzZGYxYzY1NDFiNmQxOTk2YmY4OWM3MTVmY2MyM2IzOWNmY2M3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAzYThhNzVlZjdkMTkyZjMyYzkzNjhhN2RjOGE4MGEyZGYzMTE5YzJjNGE3OWM0NWE2NGRjMGFlZGVlZTcyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkxYTZjMGU4OTBlZTk0NTRiOGIxNDIzNzE2MDUyZjg2ZDExMDM4ZjVlM2U1Zjk5M2Y4YzNkYzZkMDNjMTNmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWRkMmYwNmM4NWM4ODRmYTQxYmNkYTg0OGQxNzRkZDBkNmVmNDMyYjBkODBjYjk2MmQyZWQ3ODE1N2U3NjExNCJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L229-L237",
+          "version": "repo-lines-v1:sha256:94e8f4ac1cca3952cadefb6acdbf2bf14cf86eeac63f883a8e691d96fab16e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIzYmNhNzAwNGIyZmY0ZDYyOWM4ODEwZjBjMTk1MzkwNjJjYjhjYmQ5YmYxZjRiNTg3N2FkZWZkNGRhODU5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgyOTg3YWRhYzg4YjBlYjM4ZjYxYTc5NzI2M2JlNzFkOTY1YTFjZWNmZWViNWYxNTA4MmVkMTMxNzRmOGZmZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T23:47:39.732Z"
+  }
+}

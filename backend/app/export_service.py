@@ -25,9 +25,9 @@ from sqlalchemy.orm import selectinload
 
 from app.models import Assessment, AssessmentStatus, Class, Result, ScaleDef, User, UserRole
 
-# 只允许导出学生量表；教师量表（teacher_ref）永不进入导出。
-EXPORT_SCALES = ("mht", "mssmhs")
-
+# Teacher-scale data must never enter a class export. Student scales are
+# discovered from their audience instead of a hard-coded allow-list so new
+# instruments (PHQ-9, GAD-7, DASS-21, SDQ, …) are exportable immediately.
 _SEVERITY_LABEL = {"critical": "严重", "high": "高度关注", "info": "提示"}
 _SEVERITY_RANK = {"critical": 3, "high": 2, "info": 1}
 _XLSX_MEDIA = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -39,12 +39,12 @@ class ExportError(ValueError):
 
 
 async def get_scale_payload(db: AsyncSession, scale_id: str) -> dict[str, Any]:
-    if scale_id not in EXPORT_SCALES:
-        raise ExportError("scale_id 必须是 mht 或 mssmhs")
     result = await db.execute(select(ScaleDef).where(ScaleDef.scale_id == scale_id))
     scale = result.scalar_one_or_none()
     if scale is None:
         raise ExportError("量表不存在")
+    if "teacher" in (scale.payload.get("audience") or []):
+        raise ExportError("该量表不支持班级导出")
     return scale.payload
 
 
@@ -138,14 +138,23 @@ async def build_class_export(
                 if current is None or _order_key(assessment) >= _order_key(current):
                     latest[assessment.user_id] = assessment
 
-    # 列顺序（任务书问题 3）：姓名|班级|性别|状态|量表|第几次|有效性(效度)|总分/总均分|评级|预警级别|LLM 测评结论|完成时间
-    # MSSMHS 在「总均分」之后保留 10 个因子列，再接「评级」。
+    scoring = payload.get("scoring") or {}
+    is_mht = scale_id == "mht"
+    is_mssmhs = scale_id == "mssmhs"
+    # mssmhs predates the generic scoring schema and reports means; generic
+    # scales declare their own aggregate (sum for PHQ/GAD/SDQ, mean for DASS).
+    aggregate = "mean" if is_mssmhs else scoring.get("aggregate", "sum")
+    factor_subs = [] if is_mht else subscales
+    show_factors = bool(factor_subs) and len(factor_subs) > 1
+
     headers: list[str] = ["姓名", "班级", "性别", "状态", "量表", "第几次", "有效性(效度)"]
-    if scale_id == "mht":
+    if is_mht:
         headers += ["总分", "评级"]
     else:
-        headers += ["总均分"] + [sub.get("name", sub.get("key")) for sub in subscales]
-        headers += ["评级"]
+        headers.append("总分" if aggregate == "sum" else "总均分")
+        if show_factors:
+            headers += [sub.get("name", sub.get("key")) for sub in factor_subs]
+        headers.append("评级")
     headers += ["预警级别", "LLM 测评结论", "完成时间"]
 
     rows: list[list[Any]] = []
@@ -169,7 +178,7 @@ async def build_class_export(
             scale_name,
             attempt_no.get(assessment.id, ""),
         ]
-        if scale_id == "mht":
+        if is_mht:
             validity_score = scores.get("validity_score")
             row.append(
                 f"{validity}（效度{validity_score}）" if validity_score is not None else validity
@@ -178,12 +187,20 @@ async def build_class_export(
             row.append(scores.get("total_label") or scores.get("band") or "")
         else:
             row.append(validity)
-            row.append(scores.get("total_mean", ""))
-            factors = scores.get("factors") or {}
-            for sub in subscales:
-                info = factors.get(sub.get("key")) or {}
-                row.append(info.get("mean", ""))
-            row.append(_mssmhs_overall_label(scores))
+            if aggregate == "sum":
+                row.append(scores.get("total_score", ""))
+            else:
+                row.append(scores.get("total_mean", ""))
+            if show_factors:
+                factors = scores.get("factors") or {}
+                for sub in factor_subs:
+                    info = factors.get(sub.get("key")) or {}
+                    row.append(info.get("mean", ""))
+            if is_mssmhs:
+                row.append(_mssmhs_overall_label(scores))
+            else:
+                # DASS-21 has no total band; point readers to the dimension columns.
+                row.append(scores.get("total_label") or ("见各维度" if show_factors else ""))
         flags = assessment.result.risk_flags if assessment.result else []
         row.append(_risk_label(flags))
         row.append(_llm_conclusion(assessment.result))

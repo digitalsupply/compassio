@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c34ef4efff3035a6f65042496c47007a5cc45e3a072eb8452f6e8c59e7aa6ac2",
+  "claims": [
+    {
+      "id": "claim_ca0b9770894e4888ba20dd4420d44a59",
+      "statement": "All model calls use one OpenAI-compatible client that posts to the configured base URL plus /chat/completions with a per-call async HTTP client and connect timeout.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L36-L70",
+          "version": "repo-lines-v1:sha256:589000f918d402d144d423f4f5d84791af70b30d1cc990af24ce1b4c4552307e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzOGFiM2UxZWZkOWNiODU0NzQ3NWNhZDJjMjA5NmM1ODU4ZjczMTFmYzM1NzNhZmVjY2U2Y2ZkMDAyNmI2ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNmFmZmJjODNhMmFiMGJjZjlkNTAxMGNiYjY3ZTExODE3M2Q2YWE1M2U3MTZhYzNkNmVlNTUwZGIxMjUyNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NWQyMWU3MDY4YjkzNjI2ZjIzNmE1NjllNjM3NzQ5YmNiODQyMTViZmIyYzczNTEzNjJlNDVmOTE2OTU1ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e54ff0a3391144f38cf186097b26038a",
+      "statement": "Extra headers expand uuid placeholders per request, and the opencode-go provider refuses to send a request when the session header is missing.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L27-L47",
+          "version": "repo-lines-v1:sha256:4cc362dbf98972cc78ec3405b4d73653c58cdf91fbdeed6c7e3e0bf5b38ca2b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MjU1NWI3NzJkM2VmZDU5OGI2YjA5NmM0NzI4MTc1OTQxNzkxYjRkNGRkZGNjY2MxMmY4YzM0MzhiMzJmMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNWM1NmYyMmRlZWQ5YjAxN2ZhODgzN2VmMzI3ZDg5OGQ0MGU2ZmVjMDkyZDcyODZjOGE3ZWZjM2E1OTQ5OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwZGZhNTg4N2UwNzU3YWI5YTEwOTc5MGFmMzZmOGYzMWYzYTg1ZDAxZjE5Y2RiZDdlOTdkYWVjYTc4N2U5NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZDNmYjE2MzFiNWNmNDIwZmI2ZTIyMjhiMWQyOTYyZmRkZjkyYzY3OWMyYTI3Njc5NTA2NzUyODFiNTI5ZmEifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L92-L102",
+          "version": "repo-lines-v1:sha256:2eb978a8b926301d50912d7990df07ffcc11c55c3cab623b750f6eee101010b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOWY0YzczOWYzOTU2MzNiZjA1OWM5YjIxMWUxYTYzNjI4Yjc3NTFiNjc5ZTA0ODAxMWIwYmZhMTZkYjNmODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNTI2ZGJkM2NiZjIxMWExNDMzNjRmMTg3OGQ3ZjM2ZGQ5NmNhY2QyZThhNjY4ZDFkMmQ0OTlkOGYyYmM2M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyYWRiNjMxMzZmYmI3NjMzMGRhZGQ2YWUzOWExMTJhMTQ0YmE0NTQwZjBkMWRkZmI4NzExZDI2YmM4MDYwMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNWFiNWEwY2Q1YTBkNDZjZTc1ZTc0MDEwNjhlOGMyYWUwMjM4NTk4ZTcxZTc3OWYxMjFmMzAxODZlMTE0MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ea9cf1c784b4323812206aaefd0999f",
+      "statement": "A length-truncated empty response is retried once with a larger token budget, capped at 4000.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L72-L103",
+          "version": "repo-lines-v1:sha256:60f1d09479058376d9445ba2c621b3dc5f0e6d029fb05f5e92ed9eb8d5d26f52:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZjU0NWFjM2JkYjE0MDUwY2NhYmY3MzVlMmQ4MTFlMjZhNzI5NTJkOTg5YjQ1ODczNzZmMzRlMDM3NTE2YmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MzM3NTdjNmJiYzZjOWUyOTYzYjQwNDIwNjBiMDAyN2E0ZTI4YzgzZGZmZjhlZDJhMGIyNjA4NDZiZjIyYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNjVhOTAyOGFjY2Y2ZDY0M2FlMmVhNmZhOWZiYjVjYmQ2ZWQxM2NhNGRmY2RiZDljNGEyNDQxZDEyOTdmOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZDBjOTM3Y2I0NzlkODNkNGYzNGJmNTc4ZTEyZDRkZjBhZWVlNjk4MjE3Y2I4MDFjY2ZkYmIyYThmMzFjMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bfdca93ba8e4f13af62a1ca1a186691",
+      "statement": "The billed ping sends a single tiny real completion and does not reuse the chat path, preventing a truncation retry from doubling the cost.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L117-L148",
+          "version": "repo-lines-v1:sha256:a1ae9ac1c390a0c4440e2ab31d6013d32ec015bfbf0e069eaab6f35cfce60027:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNzZjMzJiMGY0YzA5ZmExOTc4YjIxOThlNTZjOGMzNTY3MGZhNTA5ODE2YjdkNTgxMTU2YjQzMWFiY2ZlOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZTkzYTZjNWM2MGE2YTZiNTgwZjU3OTFiMjZlYTAzODA0MDMzYTU2ZTFjNjc0YmNkNTZhNmQ0NzcwYzgwYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNzFhNjY5MDUzZDEzMWZhZThkOTc0NjEwZjdhOGU3MGM5MTI3ZjFiODI3MmUwMTlkZGFkMjUxNWRhODAwMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5ODViNDI4NGQ0MTY1NjlhNzM5ZGVkNmVhNTMwY2ViZDk2Mzk4ZGJiMzUxMjE1MzFlMGJmMzkzYWU3ZWMxNzAifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L357-L374",
+          "version": "repo-lines-v1:sha256:65ee40eedcd37c4db198ee355a3d8068d416dd6dbeb262f27c9a68a03cc90228:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3YjUyNWM4ZThmMTJkYTUwZmZhMTgxYTllODM5M2UyMTUwM2Q5NWU1YTg5N2EwMmI2ZWJkMGRmOTc3N2U1YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiOWU4YTZkMWMwNmE5ODcyODI0ODUxMmEwYTBkNGFlYjQyZjZkOTZmZjI3NDA0ZjFlMzc3NzE5YmM5NDIyMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0N2Q4ZjU2YmJiM2M0N2QxNTQ2OTZkMDRlZTNhMWIzYjI0YzRkZmZiNDkwZjU0ZTQ1OWVmMDRjMGQ4MDQzYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_02224361578948efa4e0ff210d04eff5",
+      "statement": "The reachability probe deliberately omits messages so a valid credential is rejected before inference, making the probe token-free.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L150-L185",
+          "version": "repo-lines-v1:sha256:f53edba642e673f5b383d6bb8c8c0a005e96e2dbab14a17e38436c8b07d8bd62:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZDhiODI3N2U0NWUzZDU3OTRlOWY1NjY2NTMwNTQ5ZTE3MjZjM2Q0NjVlZGQxMTg3ZTAwZjU0MGY4YTMwZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZjNhNmI4MzdkYzM3YzQ1MTgxNjlhNTliZTM1MzY3ZTIwNTJmM2NlNjFhNGFlMDNkNjNkYTY2YWVhMWZmMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMDdmYzZmYzA4ODAxMzBhYmU4OTgyMzVlNDkzODhkZDIwODMzMTljZTMwZWI2Mzc5NGM4MDMwOGM0MDA5YzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L33-L54",
+          "version": "repo-lines-v1:sha256:583ace7c1d1b37032282d4136b4a2dc838a7e88611ce7cd078cfadfade69dde5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZTExNmFiYjRhMGM3NDZjNjM5N2QwOWM4Y2VmNDE5MjliNGMyMTI5OTU3ZGFjZWM5YjhkZTMzNzkyNGNjMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5M2I0OTdlZGNiODU3ZDAyNWQ0YTYzODZlNjA0Njk5OWZhMTY0MGM0ZWU4NzIxYTk5YjZlNzFiNDExMWMxNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiODM1MWM0MzIwODZkZWNlNzI5NTllYjY3NmU1YWM1NjA2YTc1ZjkxOGI1MGJkZjI1ZjY3ZTY4NjFjYjEzZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmZWExZmZlNTEzMTdhYjgwYTAxODliMTA0MjdlZTczZGJiOWE3MDcxZTE2MWYzMWQwZTMwMDZmNzU3NzUzMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_395d17d843f2410fb12a7da2ed0bb3e3",
+      "statement": "Reachability classifies 401 and 403 as auth errors, 404 and 405 as unreachable, rate limits and request-shape errors as reachable, and 5xx or transport failures as unreachable.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L178-L185",
+          "version": "repo-lines-v1:sha256:ef19086bcfbe7e2205e0e87aaed79297b359714e07a6d2ab05e0bef02becc98d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTlhZjFlYWVlYTU3ZTRkMWE1N2ZiNGIwMDA1MTcxNjExZWViOWVjNTMyZjk2YjBkNDNjM2ZkNmE1OWVjNGI2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODlmM2E2YjgzN2RjMzdjNDUxODE2OWE1OWJlMzUzNjdlMjA1MmYzY2U2MWE0YWUwM2Q2M2RhNjZhZWExZmYxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMzNTBhMTM1MzQ3M2RjOWUyNTgxOWVjNjliNjU2ZDVhNWYxYzJlZDVlMDVjZjViMWU3Zjk1OWZmZWNmNzNhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L57-L90",
+          "version": "repo-lines-v1:sha256:40b76f730617ec952b48f4afa50162073d09f672cfb9d207ee6f2c7165d08087:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMjE0ZjFlOWRkM2Y4MTViN2M1NzZmOTMwNjg4NDQ1NjRkZTA3Mjk4N2VjYjczODhhNjYyOGIyYmNkMWRjMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxOTRiMGE3OTZhODM0ZjlkNGZiYmRmZjMyN2FhNmM4MDE4MTRkY2NmMmEzNTVmNjY2ZmQ4YTg4M2EwYzY5ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZTUzZDIzNjQyZGMwNzRhNzUyMTE0NDQ0MjRmMWEwYjQ3ODg2ZjA2Mjk3ZDQ4N2ZiM2NiYzdlNzRkNDFjYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4139508d6d5541389025cefda9d3cf60",
+      "statement": "Provider resolution returns no provider when the LLM is disabled, prefers the active default database configuration, and otherwise falls back to the environment preset with overrides.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/service.py#L10-L46",
+          "version": "repo-lines-v1:sha256:8b0343fa7eef76bb31668a548ef62c07a21e78755b2d6863b30282b39d6ae7a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MGJjZDVhOWI4NDUyNTJlMGIyZGU4NWE3NzAyMjRiZjZiY2U0NTFkOTNkZWY2MTVjZDcxNmQ0YjIwNmFlMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NDdiMDcwNTVkM2Q4OWRhM2Q1NWVkYTYyYzM1MDE4YTIwMTRjNDQzNWU4YjYzNTIzZmFjYjdmOGI0Y2ExNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c12b44adaf2c4fc995230120d3f32664",
+      "statement": "Nine presets ship in code, with opencode-go as the default including the session header, and unknown provider keys fall back to the custom preset.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/config.py#L51-L59",
+          "version": "repo-lines-v1:sha256:3b733027f7d3a2e0b02a6b1f5aed56bf6ab9c6d06baac835858de483ab64fb14:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI4ZDBmZGE3Mjk3NGNhNzY4NGNkNmE0OWNkZmViOTUyMTUwZmVkMTIzZjcxMDM0Mjc0ZTg2NzA4ZTJjZmVjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThjODkxZTc4ZGExOTJmNWNiMWZiYjI5MWFhNjAzNzk5ODlmZjU0OTM2MjBjNzNmNmQyMzlmYzYxNGEyZGU1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjIzZDkzNGI1ZjA2ZTViMGRjMzYwZjRjMjhhZjEwNDQ4NTlmNDMwNWZiNjEyYWVkMThiNmZlZTJkNDJkZjNkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJlMzQ0MjQ1ZWY3MzY4ZjUxYjA5ZGVhOTI5YjY2MzE5MzhjMWU0OWVkNjNhNjQ3Mzk4YWUwOTc0NmE3YThmNyJ9"
+        },
+        {
+          "resource": "repo://backend/app/llm/presets.py#L1-L51",
+          "version": "repo-lines-v1:sha256:f72ef3560326afb74b78e353145c3d7c2cce9e9fa1bf3477d41ab8f4b21e661c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhM2FiYjVkZWYwODc4ZWM2ZWZkZTYwMGViYzM1NDcyNGZkMGJmODQ1ZjliYzRlN2JkNjA2MDg3YjRiMmNkZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMjM2MTE0NzljNWI5NThmMDc3MDJmMGEwMTZmNjU1NzVmOWZiOGFlYWQzYTNlODQxZTA1ZWVlOTlhZDRiMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f92ea40df594fae83174cff43bb2649",
+      "statement": "API keys are never returned in plaintext: serialization keeps only a short prefix and suffix, and updates ignore an empty or masked incoming value so the stored secret survives.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/llm.py#L60-L70",
+          "version": "repo-lines-v1:sha256:3ae6dcdaa6c0ec5cdd185126794e0b44d33c6dc33abf034cbeba98fdd8030a6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YzExZTczNzNlNTQwOGIzNDgzYTllOWY0OTRhZTliNDEyMzc3Mjc2OTExNDY0NTE2MjE5NTYxMzMwODEwZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNGJiNzA2NzAxYTJmMmY5YzkwYWQ5MGIxOWRkZjY3ZDk0MjE1MTgwNGIxZWY3MmVkMDYxYWUwOTU3Y2Y0NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwYjBhMmNiZGJhNTBiMzVlYTM1YWEwYjJkNWRhOGE4ZmU1N2I1NmQ1MDExMzliMzI0OWMxZjVjZmQ3NDY1OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MGNlNDI5OGE1ODNmMTkzNDU1ZTBiNmExZjdkMTJhNjBhYmM3NWU4YTE1OTU5NDQ0MzUzNTIzOWI0MTA3NjgifQ"
+        },
+        {
+          "resource": "repo://backend/app/schemas.py#L179-L205",
+          "version": "repo-lines-v1:sha256:45ae6ab40643299871e995c7771e42d953832e81b5ee9720aec47897c53cac35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmM2JlYTZlM2U1MmU0M2I4MDU0MTQ2NjAzYTVmZWUzMzU4OWZlNGU0ZjE4ZGY2NTM1ZTg0ZjFjMTM5ZmVlMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZGY4MzQwN2Y2MWM3MjU5ZDFmMjYwYWQ0OTUwZDlkNzU1NDg2YTNjY2E1MzVmNjlmYjZhMTIwOTA4NTgyMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NjZlMmZmNjkwODY3OWQ1YTY0ZTAxNmU4ODI5MDYwNzhiZGQ0ZWRkOGU1OTRjOTM1NGE3ZDRiMTE4MDdjOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNzY0Zjg1YmFkY2ZjODdkNjcxZWQ2MWFkYWQzODkyOWRkZGEyMGMzMTEzMmEzMjkwNjlmMjIxYjQ2NjBlZGUifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_llm_config.py#L30-L69",
+          "version": "repo-lines-v1:sha256:9d250afa978df464b1f8bfd448948431c1e9157a3cd9de4015452225d78b4531:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YTAwM2Y4ZmM1NDAxMWZlYWU0MDk3NTg3NWVkYWFkZGVmMzA4M2IwYjFmZGU1ZDNhOWQ0ZDM3YzZjZDEzMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2ZjgyZWVjZTM5Njk5ZWM1ZjI5YTQ3NTM2MmVlNjY1ZWYzNDFjN2QxZDJkNDgyMTYxOWJiMzYxZmU0YzAwMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNWUzZTljMTllMTI1OTNhYjZhYzUwNDY4MDY0NDIxNDYyNDliOGZjN2YxNzIwM2JmZjQ3MDcxN2ZmMzFhMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a711598ea219484b8d0ef15efc7ed25f",
+      "statement": "Setting a configuration as default clears the default flag on all other configurations.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/llm.py#L15-L21",
+          "version": "repo-lines-v1:sha256:567dfcb1366ef6111fb56b8c3ba89600ad707d354c323cd348b02a11fc3429d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg2MTdmYjFlZWVhZWE3ZmU2YmU2NTlmNjE4MGQ5YzBhZjVmZjAwN2QzNzQxNmE0N2EyZWQxYTFkYWU0NWVhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA5MzE2MmUyODc1MTk4NzEzZmU2Y2Q4YjAyOTVkYWM3MmIwMTA5YmI5NGY5N2VjZGMyYjQ0ODgwODJmNWQzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ4ZjhlMGZmMTJhYTdlMDI2YjJhYmVmOWUzMmZmZTYyZmU1MTg5OGQwOWE2NGU4NmY3OTk0M2I5NmFjZDIyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFjZWIwZjAxOTZiNDAzNmJiYjZiYmIxNGI3ZjcyYWIxYzRlYWEzNmVkMTZkYjcxZDE5ZjJkODJjNTNjNmI0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_40a3a203a6384b659ba0a8ace55a213f",
+      "statement": "The admin connectivity test performs a real ping against the stored configuration.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/llm.py#L87-L107",
+          "version": "repo-lines-v1:sha256:caea902cc83460af082050850856cd6063381ef89f70ca9cf0ec4db383b84b62:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZjlkNzBkMzQ5M2Y2NTJhN2RjMThmMzQwMjFiYjY4Yjk0ZTIyMmU0NjRjNWZhMTBiY2NiMWNkNWI0ZTA1N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5Y2RiYTEzZDRlNGE1Y2JiOGFmM2Q3ZmYzOGEwZDBjMTU0NDBhNmM1ZWViOTM2ZjJmMjg0YTJjYjc1ZjM0ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNzgwMjkxYTlmMjYyNWJhZjQwNGZiMGFiMWQxMTJmYmJkNDJkN2QzYjcwYjFmNzc1NmRmODllZDMwZDQxY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T13:48:15.878Z"
+  }
+}

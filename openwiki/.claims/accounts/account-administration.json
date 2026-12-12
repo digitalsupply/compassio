@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:52157e9b6eee5c91b478c385a20251d4f47b0e252f6533c1a622ffe720021e75",
+  "claims": [
+    {
+      "id": "claim_e35069845ae0458ab334d4f8ba9459a6",
+      "statement": "Every account-administration endpoint is guarded by the require_admin dependency, so teachers and students receive 403.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/admin.py#L12-L16",
+          "version": "repo-lines-v1:sha256:9f08b701cbb6526f31d155aba4e4531816644f51c7db34266253fa0b302d8cf4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNlZGY4MDgxNjcxMmQ1NTJjZDdmNGIxM2Q1NGM3YzU4ODc2ODhjZWZlODU3MGRkMTViZWEyNzM4MTQyZWU4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQwYWU3ZGU4YjRkNTM0MGFlYTM5ODE5ZDkyODY2MjQ5Y2Q3MjY3YjQzZjgyZTg5NWJlMjg2Y2YzNWM1NTNmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ4ZjhlMGZmMTJhYTdlMDI2YjJhYmVmOWUzMmZmZTYyZmU1MTg5OGQwOWE2NGU4NmY3OTk0M2I5NmFjZDIyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY5NDBkYjhmZWE1MTFhZDIwOWYyYzM5NmY0MzQ5YTliNDg1OWE1NzU2ZDVjNWUzNmE4ODZmOGQ0MWFmYmQzOSJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/users.py#L46-L52",
+          "version": "repo-lines-v1:sha256:b3088328556a2808fc28d62d46cd55afd1651782898ed06c56c0546117d3c689:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDBhMGVmMmJjMzBjNjUxMjQ5NjBmNDhkNDU3ZWEyOWY4NGI2ZjZmYTBjM2Y5MTRiMmI3NDZjNzFkZmQ1ZWQ2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxOWMyMGEwZWFmZTIzMDQwOGQ5ZGE1MmY0ZGNhMzVmNGMyNzIwZjM4YmI2MmRjYjYzYmUyYjgyZGU3ZDcyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGEzNzQyN2UyNDM4OTZiMzRiODJlOTExMGIxYmZmMmFhNjc5NzVjYTQ2NjEwNzhhMmQ2NzVlMWE5MTUxOThkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY4YTVlZTYwOTdlNDNiYjM0OTVhMGUyNmQzOTQ1NzAzZTU3OWFlMTZkY2ZkNTRlZDU4NDYxMDkxOGNlMGRiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5887a374fca543a580ec3793242b4ea1",
+      "statement": "Creating an account validates the role, the username pattern and uniqueness, the real name, the gender and the minimum password length before writing a row.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L293-L324",
+          "version": "repo-lines-v1:sha256:f46733685da94d470b1431e36614247dc177465bf63b4c666a00b0a60fd42574:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDI0ZDAxNDc2MTRmZWViYjk3ZTA3MzU1NDZmYjQwOGQyYjAxYWZkZmY2Y2UyNWRhN2JiYzMzZTRiYTc5MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhODJlYmU5ZWQ0MDdjM2E2YmE0YjAwMzQyOTJiYWE1MmMxMWNlNWFlMjg2MTA3NDAyZGU0NzkyZWVlY2FjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YzRlOGQ1Y2Q4OWYwNzQ2OTI0NzBkMGQ3Y2Q5NDIxNTc2MzY0NmExOWFkNzUxMTE5YWExMjY0MDYyZmQ3ZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_727250e1e33a4d888a29f6014db681c6",
+      "statement": "Creating a homeroom teacher for a class that already has a head teacher returns 400 naming the incumbent and creates neither the account nor the class link.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L331-L353",
+          "version": "repo-lines-v1:sha256:4a75e5e0f0412baaf3e6cd6acc2eebc1ee78ac8e1c8a383607f5153dc025c13c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOGNlMzA1MWUxNmQzOWY3ZWQxNzA5Njc3NjUwZTJhMGUxZjczMDUzN2RmOGJjNmFhY2E4Y2RkZDRkOGU2ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNmQzNDI2OTM1Zjk5YjkxNjBkODVjNDFkODI0MzU1OGQwZmE3Njg2MTdiN2JjYWU3YzBiZmZkNjJiMDliN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ODI4YjJkMjY1ZjY0YjI4NDc0YTg1ZDM3NDk0MjRiYzc5N2JiNmM1MDc3NDhiNDg3OTk2ZTJkMDE5OTlhMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZWZhM2JiOGUxYzBkYjcyNmY2YjkxYTc5OWE5M2FkYTAyMmVmMjhiMDA5YzFmMzA2OTFlNjAxZjM3ZDgzYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6393b5e8508d4dacbf2662133bd64c13",
+      "statement": "Account creation resolves a class by id or normalized name and creates the class with an inferred grade level when it does not exist.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L216-L235",
+          "version": "repo-lines-v1:sha256:9f99b71e6ea9909ee961f9fd8958cbc0a9ad9773664e6a5924473bcf65cda216:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNWE4N2M5N2UzOWYwY2Y3OTM2MmMyNjliYTYzYmE0OTIxNDYyNmMxNjg4ZDc0OWNmODkyNThlZWZhMWYzMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZWMzZWZiZjY1ZjQ2NDdmZjY1MWZmZTQ5NzEyNjczZTc0YWRhYzhlOTk4MWQxMTdhNWIyOTUwYTI1ZTcyMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjOWI0YzQ2M2JmZjE5OTg1MTFiMDBmMmJjMDJiMmQyOTBmMzAzMjg2NThlMzRlZTgwMGRiYTI1NmQ1Zjc3ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMjA0MTU2YWNiZWE5Njg4YjI1YjEyYjdkMmVmYjg3NDhlN2MwZTE3YzU3MDBmNTNhYjQxNWRlOTZmNzIxMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b647a93146ba41c788ea1f5fbf1817ae",
+      "statement": "Deleting an account removes its results, responses, assessments and notifications, nulls the class homeroom link, the deprecated distribution link and audit actor references, and then deletes the user row.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L379-L413",
+          "version": "repo-lines-v1:sha256:57be5c0a4d09af58c8f63ce555fdd7ae6c14e855a39c48a40d9c31f5b3a271b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZTlmZjk3ZGY1Y2FmMmIzNzQ5MmY5MGVhZmYyODFlNjE1NTc4ODgwMzQ5Mzg1ZjJmZmI5MjJjM2FlZDE3NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMGNmY2U5YTUwYzU1YWY1YjUzMzZmYmNjZTNjODRmNmZmY2QyMDdiZDQ2ZTk4NjgzNjM0YWRmODNmYWJhY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhMzYzYzQwM2JlNWFmYTI3ZTcyMjc2ZGE5YWE3NzFlYjdiZGQxZjZmNjlhOTI2YzJjYTZjNWNlOGZjOWY4M2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be3e9a0917e54bac9c9b190dd3f18607",
+      "statement": "Deletion refuses to remove the currently authenticated administrator and refuses to remove the last active administrator account.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L381-L392",
+          "version": "repo-lines-v1:sha256:aea0fe852e985377d6d9e3f02818155a1430105c2470bec72cb6253a8b68b053:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOTIzNmE4YTQ5ZWMxZjk4YmUwOTJjZmQ2MDgyZDRmMWI1OTU4ZTEyYmRlYjU2M2UzZjgyYjExODg1MjVhNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MjAyMTU2YzJlYzRhNzYzNmU4NmE2YzE3MDVhYjIxMDgzODI5OGFiYjJkNzI4ZjUwMThmMWMzZTBiYzU5NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliZTJiODVhMDQ1N2YxMjg0Y2FlMmNiMzZiOGMxNjUyZGM0MDllMmMxNmI4OTUzZWRhNjY5ZDI2ZGE5NWQyMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ced1b77286349d89fe57effa467e04e",
+      "statement": "Batch deletion de-duplicates the requested ids, continues after per-item failures, and returns both deleted accounts and skipped ids with reasons.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L438-L479",
+          "version": "repo-lines-v1:sha256:6e84e75e782ffd57d2942e9439146ae8116da8e04f89995586458ea94040a391:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNzgyZWM2NDIwNzRjNjAzOWZmM2NkNGM5YTJiMzI3YzFkMTUxY2YyN2E2MjcyYTk3ZTM5OWY3M2JiNTRkYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47a32e6ac8ad494aa16cb04f73f244a8",
+      "statement": "Bulk password reset excludes school_admin accounts and assigns a single shared bcrypt hash to every matched teacher and student.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L106-L143",
+          "version": "repo-lines-v1:sha256:51e4876e893ce92aa68df757080f841b8b259275ace34ecc9c38ac812ebd2186:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5ZTllOGJmM2QwYjgyYTQ0ODhiYWYzYjI5Nzk3ODVmMzJjODgwNWVkMGIyMjNjMjRiNWYyZTdiNzYyNjNmZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2Zjc4OTdmMzk1NGQ1YTZjZWUyNTlmNjJlOWU2MDFkYTk3MjNjYTY0YWRhMzQzYWVlZmNiZTQwMDYwODE1MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZmViODkzZDRjNjUxMjA0MWI2YzBhODA1MmE5ZDZlZTVhMDExYzMzNmQ3NDA3MThiMTAxZWJjYjQzNDQ4MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MTRkMzA3ODg1NjY2ODUzODAwMjE0OWVmMTVjZmIxZTYxMGQ5NDU0MjA2OTNkMzc5ZTg3NGYwMmNkMzA3MjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7489f7900c184076801fd281e6658526",
+      "statement": "The printable roster uses an A4-friendly two-per-row layout with a repeating header, does not pin page orientation, and uses percentage column widths so portrait and landscape both fill the sheet.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/roster_service.py#L15-L63",
+          "version": "repo-lines-v1:sha256:dec8581e6cd942b0caffab30eace64edd525bb77361678efbd40e3f1bb4e7efa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyOGRhMGVhMTI4YzY3OTYwYmExMmE4NDk4YjFmYTY5YjMxZGQ3YzhiNDA5ZWJmODNiNzUyMzhhY2VlMDYxMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMzdhYjI5ZTM2MzEyYzhlYmY4MTkxZDVmZjgyY2JjMjUxZGZhMzU3OGNiNDk5ODFhZTQ2MTQ0MzkzY2RiYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNDM1NTAzYjIzMTM2NjQwZDRkYWFmMTQyYjRmN2M3OTVkMTUxNmEyNDAwZTYwMjczYTk5NDIxMmU1M2Q4ZjAifQ"
+        },
+        {
+          "resource": "repo://backend/app/roster_service.py#L95-L110",
+          "version": "repo-lines-v1:sha256:36f1d4ed0d53d5d418634673b8e34f5ceb14cc669c388701e75bd4e2cfa154a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlY2I3ZDcyOTcxNTNhODQ1OWYzZjE1ZDJhYmE1NTU1YmVlZWMxMDNlNzIxMTEyZjAwZmE2NWUyMDFiNGNhMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMDA2ZThkZDRlMjBjYWNkODVkMTg1MTExMmVhZDllZmMzZDdlZWYzNTAwNjdlZDZjY2I3ZWE1MDk2MTcxNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhYjE0NzY1Nzc4NzA3MDkxYTBhMzBjNTNmOGJiOTA3ZjY2NjFiNzFkYzBkYmQ2NTAyMzI0MWEyMTU2NTNkMDMifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L177-L216",
+          "version": "repo-lines-v1:sha256:4928505dcfa151ca70629fb16a9f6b3036776780bde2c21ee35ac0e19bcd49cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMzY4YzU5ZDVhOTEzMTg3YzFkYTBjYmZhMTZiNzZiNjcyYTQwYTM2YzQ1ZmZmZjk1ZWUyNzhkMDA2YTA2N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYzZjOGQyMDE5NDcyOGJkZDdiNmEyMzY3MDY2YWMwZjU4ZDc4MWE4NjdlN2VjOTE3NDdjZTA5NDZmYWQ3ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f66caf5425604b0bae931157399d26f5",
+      "statement": "Account create, delete and batch-delete operations append audit log entries, and the audit log list is administrator-only and ordered newest first.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/admin.py#L12-L18",
+          "version": "repo-lines-v1:sha256:0718733f58c9af1ffc790affc602d08cd00a740344f5f3f2da7edbecb0144b82:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNlZGY4MDgxNjcxMmQ1NTJjZDdmNGIxM2Q1NGM3YzU4ODc2ODhjZWZlODU3MGRkMTViZWEyNzM4MTQyZWU4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZlNTQ5ODFmY2Y1MjlmM2Y2YWMyZjY3ZGM2OWUwNmY1MGZkY2Y3MDdjNDRkNGUwMzJlYzI1Nzk4YTc4NDg3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ4ZjhlMGZmMTJhYTdlMDI2YjJhYmVmOWUzMmZmZTYyZmU1MTg5OGQwOWE2NGU4NmY3OTk0M2I5NmFjZDIyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/users.py#L212-L213",
+          "version": "repo-lines-v1:sha256:84b1db58d9cd9e5627afa13505df20c112e415a82c4ba04330205a8da84f748e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRhMjgyODI3YWIyNTEzODQ2YzY3M2Q1MWNhM2M4OGFjZDYxODEzNDBhYzBhMGFiZmUzOWQ2MGVlODMzMGNiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE0YzFjNDFmMDgzOTZkMGFlYjljOTNmMjY3N2RlY2E3MzJmNjRjODA4MjQ1OWZmMzNlZmY0M2UyMDk3N2E5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgyNjc2Yzg4OGMxYTRkOWZhNzcyZmNkYzMwMmY3NzNiYzcyOTBlZWJmZjlkYTM2YTM5ZjQ0YzMyMTE5ODM4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE2M2FkYmFjMjY4MmNhMzA0ZjVkOTZiN2E3YjZhODg4YjliNzhlNzhkMmVmNDNiN2E5MmEwZDEzYTkxMGJjZCJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/users.py#L360-L366",
+          "version": "repo-lines-v1:sha256:2063b2ddc4a925097aaece6d0fdd1425cf9f41863505c5770241d2dbfe7db98b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ0N2JkNTJlMjdiNDIyNTRlMWVhOGE2Y2IzYTM1ZDUzZGNjZDA4ZmQ3MDAwNGI3ZDA5NDY0NTZhMDgzYzIwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQwNDdlZTU4YWFkMDk3ODI3ZmI2MGYyMmQzZWQ3Yjc3NjRkNGY5ZjkyZGRmMjRjOWM4NmMwMjgwN2VmZDllZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBhNmVlMDZlNjk1ZjYxODQ3Nzg5YmYzMWNhYTcwMDY1ZWYzNjgzNzFiMTJiYjBiYzNiNWM4NDUyMGNkZGNiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRmYjdmYzNkZDJkNjMzYTMyYzI2NGNjMWVkNWUzOTE0ZjViZDI3ZjY0YmNiZmMxMTQ3ODRjMTgzZWNhYTRmNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2e4b55fbe454cf0bbe2d62b4c7ef72f",
+      "statement": "The printable roster is grouped into class sections with class headings and a final unassigned section, and role/homeroom markers replace a per-row class column.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/roster_service.py#L113-L164",
+          "version": "repo-lines-v1:sha256:95ef58477fa05400e419f67f9948b8c454753cd93ad6c0d86cc4a53d5db7a826:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZTBlMjRhMDA1NWMzOTlkMmQ2MjE1YmMzMjZlZTdiM2ZlMWMwZTMwZTBlMGMzYjQ5MmNlYjJkYmYzYmMwNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzgxYzA2MWI5YTRiZWI5NWY1ZWUyZDk2YjViYmJiYzNlNmIwZmMzNjFlMGNlYjQ5YTZkMjc5NmU4ZjIwYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/app/roster_service.py#L65-L93",
+          "version": "repo-lines-v1:sha256:7b95b5e31412076908907fc67b967b1208fa4a90d9ab951a4f67806d21a3b8a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NDRkMjRiMjE4MWNjZDNmNTE2ZWNkODA0ZjFjMmM3OGE5NWQ5ZmEwZjU0YTY1YmE0MjMxNjAzNzRiZTA1OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YWU2MGEwOWE3ODRiNDdlYTA4NTMxNmJmZjkyYzY4MDExZGQ2NzBkODlmMjhkYWY1ZGE5YmI2YWU0MWJjNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMDFkNzZkOTU3Y2M2NGFlNmZkZjBmMzIwMDExMTRiMjA0NzViYmIxZjc4ZjkzNTFmYTczMzFlMzFlN2Y4ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97ed54b60cf24d1ca27507b232fb3c36",
+      "statement": "The roster endpoint filters by role, class and free-text search before rendering, and the admin screen passes the current filter bar into it.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L147-L170",
+          "version": "repo-lines-v1:sha256:ad7d5881a2ef036605dfcd040122bb64c67442e271c7c601934280ef3ba6f159:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYTU5NTNkOGVmZGY3ODc1OThlZjYwYTdjOGMyNTJmOTlhMmY0Njc4MTJjYTllMDg4MDEwMzAzNzgxZjJiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MTNlZWJmN2JhYThiOTc5ZWY3ODgwZjlhZTQ2ZDUxZDgwYWYyOWY0MzI4ZWYxZDQ1MjY0MWY0OGE1ZjJjMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MTRkMzA3ODg1NjY2ODUzODAwMjE0OWVmMTVjZmIxZTYxMGQ5NDU0MjA2OTNkMzc5ZTg3NGYwMmNkMzA3MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzMzcxYWFmNzJjZjBhYWQ5YzgwNjc3MDMyNmQzZWJhMWE0MjZiNjhhZTg5ZDJkOGI2NzdhOWNhZGMzOTJkZWEifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L218-L236",
+          "version": "repo-lines-v1:sha256:7f624be6a4388f91fa70853aa327ef2b5ee39d0a084907b21a2bcba8b259de5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmY2Q3MDJkNDMyMTYwNzcxYjQ0ODU5OTliNzU1YjNlYzc2YzgxNWY5ZjU3ZWFhY2RiZDJiNTExY2Y3OGIxNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YWYxODI0YTEwNmNjNWFlMmMxYjg4ZjcxZWQzZGJmOGE4OTFhMGJhZjRjYTliZjgxZDkzNjk1Mzk1MzkzZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/admin/AdminAccounts.vue#L216-L235",
+          "version": "repo-lines-v1:sha256:04d36549ffa67ba241acaa70e1f72f256189adf6a9b484ac0905da1bdbe002ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YWMwNDRhYTc2NjY0ZTg3YjhlOWIwZjU0YmEzYWUxYjA0ZjI2MTg2Y2JjMGEzNDljMzg3MTI5MmU0MzI4MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5N2Y4ZDI0N2FlM2VkZGMwMzYxOTNhODA0OGFkNzZkYjFhZTZjMzg2MGQzYjRmZWFkMzdhMzUwZjgxMjQzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZDhiNzA2YTZmZDlkOTdhNGVkMTllMjI5Y2M1YTY2NDE4MjA2YzU2ZWQ4ZDJhMDc4MzRmYzljZTA3ZDQ5NzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce25dffcd16441758b54a3849112b730",
+      "statement": "Passwords and names are HTML-escaped in the roster, so special characters cannot inject markup.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/roster_service.py#L65-L91",
+          "version": "repo-lines-v1:sha256:9d12c847bef771478293798594a7a991e4e3d52ead0004f5053cc6d7d37173e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NDRkMjRiMjE4MWNjZDNmNTE2ZWNkODA0ZjFjMmM3OGE5NWQ5ZmEwZjU0YTY1YmE0MjMxNjAzNzRiZTA1OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYTEwNDkxN2RlZTJlZmVlZTJhOWY0MjMyOTMxZTQ1ODVjNWFkZGYyY2UyYjBmZDE4YTQ2YTQzOGJmYmUyODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YWU2MGEwOWE3ODRiNDdlYTA4NTMxNmJmZjkyYzY4MDExZGQ2NzBkODlmMjhkYWY1ZGE5YmI2YWU0MWJjNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L159-L176",
+          "version": "repo-lines-v1:sha256:287454317d54e42851d3d6f367442e14f6125b56de633f0dc70dcfa32c20a0c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YWIzY2ZiMWVhYWZiMmQ1MTBjZDUxMzJjNTJkNWIxNjA4YTlkYTgwOTk5NzEwMDE4ZWY0OTUyOGU4YmFhOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkOTk0MmRlYjdkYmFiYzExNGIxYzQ4ZDAyZGE0NjM4NmU5YWNhNTE1YTUyZmI3YjNjNDEyZGM2Mjc5MjFiMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYTNhOTg2ZjcwNDRmMjJkOTUyYzQ4OTMwZjA4ZGEyZjkyYTYyZjg1NTA0ZWMwMWFiMmYwNTg4NGY3MzczNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b97d2d762b4249e0a7dfff2c02bc907c",
+      "statement": "A dedicated per-class print dialog lists every class with student and teacher counts, derived from one grouped query over users and excluding classless administrators.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/users.py#L261-L293",
+          "version": "repo-lines-v1:sha256:39cb50518bcd927f8ea87c6aafe75b49b2f8df61f63e5a0fd4870ab566ff580d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZWYzMWY4NTk3NmExZWRjODZkYjM3M2YyZjk4ZDE4NmExYTUzZWY0ZDNlMTg4MjQxZGU2ZDhkYTIxNTY0MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDI0ZDAxNDc2MTRmZWViYjk3ZTA3MzU1NDZmYjQwOGQyYjAxYWZkZmY2Y2UyNWRhN2JiYzMzZTRiYTc5MGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlODU3Y2QyMmE1YTcwNzI2ZDk3ZWJhNmMyMDAwZDVkZmI2ZWUzNjE5NDA3ZTY5YjgxOTEzZmZhZGJjYzc2ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NzJjNjI3YTNmM2RmNjVjODk4NGI5OWQ2NmZiOTg0MmFmZTg4NGIzOWFlMzA4OTFjNWI3MjNlZjlmZDljZDUifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L240-L257",
+          "version": "repo-lines-v1:sha256:34ee4770ab63d9e827b1c0e9813d4d3ea824f3ce9993c8fbe7cdd81fc6ab635d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZTg5NjAyMmJhNDJjOTlkOTRjOWY2ODdmYzE3YmU5YjViNzdmODJkZGU4M2U0NzY3OTNjNjJlNWY1Y2Y0YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYTE2ZmFmMGJlOWJiZmZkMGRlOWI5OTRhOGZjMzdmMzNiNjkyYTAzNjQ2ZGQ0ZWJlNTA0OTcwNTQ5MGUxNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/admin/AdminAccounts.vue#L475-L506",
+          "version": "repo-lines-v1:sha256:673d6b651a0525ae045abd342022531e227828c4c8440b191d4c912b7443f157:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNzNiYTJmNTk2YzJhNDMzMWU5ZDQ5OWM5OGM4ZTliNjkyM2YzZDYzYzY3YjM3ZDJjMTExNjYyMGFkMTRlZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjN2FmM2EyMDRiMzc2ZTFhNGNkNmEzZjlmNmQ3NjkwZTUxMWI1ZWQwZTBjN2EzZjhhNjlkYWZiMTIzNjg4ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MzY0ZjNkYWQxNDQwZTRjY2NhYTBjNDdjMWIzNzhmZmI4YzBlMjgzN2Q5NjAyNGY2Mzg5MDUxMGZiNjc4YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0N2M4MDYxY2ZlNmFiOThhYmM5MDY4N2FkZDBiYTZlZDJmZGNkMmQ4YjQxZTgwZTE1NmU2YTA4OTkwODI4NzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_330b5b9b9d344e88b812561db44a513a",
+      "statement": "Each dialog row prints only its class, and the footer prints all classes; the print window is opened synchronously before the HTML request to avoid popup blocking.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/admin/AdminAccounts.vue#L256-L300",
+          "version": "repo-lines-v1:sha256:0aa4df6dd14fae81035f63116ec8333bd38431ed8a892f548501cfff72a3b2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNWIyM2JhM2JmM2MxMjJlN2QwYWYyZjcyN2E0ZGQ0NTgzNDY3MGE3MTJlMzg4YmI4OWVhMmVhZGZkYWU2N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMzgwZDdiMTA2MjZkODI1Mjc5ODgxM2RiNmVkY2VlYWU0ZDc0MGFiNDdmNGE0YTEzNjlmNDVlMjhiMzY5MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3MjY0NDgxODAxMGExM2Y2NjdjMzcxMGI1NjYyOWFmZWQxYzgyM2YyMDM3NjYxNjA1YTI2ZDRjYjFiNmYzYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MTgxN2Q5ODJkMjJkYmQ1MWIxMDI5MmFiZmY0ZWUzNmQwMzhmNDhkNTRjOGVhZDVhM2JiN2U1NDU4OGI2ZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_587a3ea722704adaae90eb19ffaf3e4e",
+      "statement": "The roster test asserts that the print CSS uses `size: auto` and contains no portrait pinning, so the browser's orientation choice is respected.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L200-L208",
+          "version": "repo-lines-v1:sha256:d645496ec6325c53e1ad1605c67eb72088b70d1efd485184d03bebf398fb4420:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiNTc0NWZjNjYwY2NjYTEwZWY5MDc2ODFlZDExNzVlODcxMmEzNTUzNDdkZjcyMzU1YTEwZTdjZDg2NzM1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZlMjBlMTY4YTY1OTFlZDVjMjNjYTA0OTZjNzI3ZjRiYTMxNGZhZmE5MWU3NWU0YzA1ZjM0MmFkNjk4NmU2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzExNjQ2ZjAzYTM3YTQzZDA5OTg4OTRmMjI3NjNkM2QwZTgyNGQyOGFjYWM2NWE0MDhhNDdiYTAzNmYxMGNmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI2NDIxYmVlYzRjMDRmYWUwZGIxMTgwMDBhNDBhMTYyMDgwNDc1NWJlZjZjZWE4YWRlN2U3ODViMWVjMTQ0ZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

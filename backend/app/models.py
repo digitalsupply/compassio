@@ -27,6 +27,8 @@ class GradeLevel(str, enum.Enum):
     PRIMARY_G4 = "primary_g4"
     JUNIOR = "junior"
     SENIOR = "senior"
+    # 大学/高职：用于 PHQ-9、GAD-7、DASS-21 等 18+ 适用量表
+    COLLEGE = "college"
 
 
 class AssessmentStatus(str, enum.Enum):

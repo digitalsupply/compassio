@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { reportApi, downloadResponse } from '@/api/services'
+import { reportApi, downloadResponse, scalesApi } from '@/api/services'
 import type { ClassReport } from '@/types'
 
-type StatScale = 'all' | 'mht' | 'mssmhs'
+type StatScale = string
 
 const reports = ref<ClassReport[]>([])
 const loading = ref(false)
@@ -13,17 +13,39 @@ const statScale = ref<StatScale>('all')
 const exportFormat = ref<'xlsx' | 'csv'>('xlsx')
 const exportingId = ref<number | null>(null)
 
-const SCALE_TEXT: Record<StatScale, string> = {
-  all: '全部量表（MHT + MSSMHS 合并统计）',
-  mht: 'MHT（心理健康诊断测验）',
-  mssmhs: 'MSSMHS（中学生心理健康量表）'
+// 选项来自题目库（排除教师量表），新增量表无需改前端。
+const scaleOptions = ref<Array<{ value: string; label: string; short: string }>>([
+  { value: 'all', label: '全部量表（合并统计）', short: '全部' }
+])
+
+async function loadScaleOptions() {
+  try {
+    const res = await scalesApi.list()
+    const studentScales = res.data.filter((s) => !s.audience.includes('teacher'))
+    scaleOptions.value = [
+      { value: 'all', label: '全部量表（合并统计）', short: '全部' },
+      ...studentScales.map((s) => ({
+        value: s.scale_id,
+        label: s.name,
+        short: s.name.replace(/（.*?）/g, '')
+      }))
+    ]
+  } catch {
+    // 保留默认选项，页面仍可用
+  }
+}
+
+function optionLabel(value: string): string {
+  return scaleOptions.value.find((o) => o.value === value)?.label || value
 }
 
 // 当前统计与导出口径（页面显式标出）。
-const scopeText = computed(() => `当前统计与导出：${SCALE_TEXT[statScale.value]}`)
+const scopeText = computed(() => `当前统计与导出：${optionLabel(statScale.value)}`)
 
 // 导出文件名/提示里的短量表名（选「全部量表」时禁止导出，无此值）。
-const exportScaleShort = computed(() => (statScale.value === 'mht' ? 'MHT' : 'MSSMHS'))
+const exportScaleShort = computed(
+  () => scaleOptions.value.find((o) => o.value === statScale.value)?.short || statScale.value
+)
 const exportDisabled = computed(() => statScale.value === 'all')
 
 async function load() {
@@ -56,7 +78,7 @@ function pendingOf(row: ClassReport): number {
 
 async function doExport(row: ClassReport) {
   exportingId.value = row.class_id
-  const scale = statScale.value === 'all' ? 'mht' : statScale.value
+  const scale = statScale.value
   try {
     const res = await reportApi.exportClass(row.class_id, scale, exportFormat.value)
     downloadResponse(
@@ -94,9 +116,17 @@ async function exportClass(row: ClassReport) {
     .catch(() => {})
 }
 
-onMounted(load)
+onMounted(async () => {
+  await loadScaleOptions()
+  await load()
+})
 function gradeLabel(g?: string) {
-  const m: Record<string, string> = { primary: '小学', junior: '初中', senior: '高中' }
+  const m: Record<string, string> = {
+    primary_g4: '小学',
+    junior: '初中',
+    senior: '高中',
+    college: '大学'
+  }
   return m[g || ''] || (g || '-')
 }
 </script>
@@ -108,9 +138,12 @@ function gradeLabel(g?: string) {
       <div class="toolbar">
         <span>统计与导出量表：</span>
         <el-select v-model="statScale" style="width: 260px">
-          <el-option label="全部量表（合并统计）" value="all" />
-          <el-option label="MHT 心理健康诊断测验" value="mht" />
-          <el-option label="MSSMHS 中学生心理健康量表" value="mssmhs" />
+          <el-option
+            v-for="opt in scaleOptions"
+            :key="opt.value"
+            :label="opt.label"
+            :value="opt.value"
+          />
         </el-select>
         <span>格式：</span>
         <el-select v-model="exportFormat" style="width: 110px">
@@ -124,7 +157,7 @@ function gradeLabel(g?: string) {
         type="info"
         :closable="false"
         show-icon
-        title="导出请先选择具体量表（MHT 或 MSSMHS）"
+        title="导出请先选择具体量表"
         class="scope-alert"
       />
       <el-table :data="reports" border>

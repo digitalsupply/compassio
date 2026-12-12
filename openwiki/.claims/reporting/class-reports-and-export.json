@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:84203b4b18c8acd9652fe429c867c8013585e2e402b373ceae5f5f797fdee499",
+  "claims": [
+    {
+      "id": "claim_730f560ebf114c9da02b1c8e30c9b89d",
+      "statement": "Class statistics accept any enabled student scale plus the merged all scope, deriving the valid ids from scale audiences and rejecting anything else with 400.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/report.py#L17-L47",
+          "version": "repo-lines-v1:sha256:0693025761e6ad71269d9d1977f5c65d5779bc5d98d2b5e996d80b6edfd43d5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NjNkZjIzZmQ1M2RkYjAyNDUwYzljMTgzN2RkNzJhZTcyMDQzMmYxNzgxNjM3MTI0MzkxMDQ0ZmE3ZmZmZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNTcyY2ViNzRlY2RiNDYwMDZlODc5YmJkOWNhNTY4NGE5YmI1NTM1NGJlOGZmMzI5Y2E4ZWEzNWJjNmJjZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjMTU1NDViZDZmNzQyZWI2ZjE5ZjM0OWVhYjFlZGIxNWIzMDkzZTdlYzA1OGViNGYzMzQyYTExMGJhYThmZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d447b70730fa4f7eb3771dca4f8f31d1",
+      "statement": "Completed counts distinct students with at least one completed assessment in scope, and pending is total students minus completed, floored at zero.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/report.py#L50-L74",
+          "version": "repo-lines-v1:sha256:de9be331318367f11cb8f279b73e5a802617b18ea1b5495c90e0e8b62487a11f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NTI0MWYwZDdmNjk1ODEyMmMzZGU0OWExM2Y5YmFlOTA3MTcxNzJmNjc1YWE5OWQ3NzhkYWQ0YTU5MTcyODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTg3Y2I3YTZiYjUzZWYyOTU4MzU2ZTRiYzM3MjRjYWUyOTAzZDExNDRlOGEyYjZiMTY2MGE2ZDZjZjk3MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMjJhYzlmNWQ1Y2ZhODM1NDdiYmRlZDE5ZWE1NzNmZjIwODA5ZTY2ZjZmZDcxNjRiMWUxZjk2MjIzNzlkYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48d2557fc7bd4da895f196f8a086e5eb",
+      "statement": "Merged scope counts a student as complete when any student-scale assessment is finished, while a per-scale scope counts only that instrument.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/report.py#L40-L48",
+          "version": "repo-lines-v1:sha256:a35b830a75e3fc2d67afd317720d5ec8c6b7c12a71becc87d316eed6984a58fc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk2ZDIzZWEzMDgwNWQ0MzAzYzNlNThjNDY3MzZmNWRhYWIwNjA5OWNjODU2ZDllYjk0MGJmMDNjZmZhMjFkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNjMTNhMTQxNzc1YjZkZjZlZWZjMGI2NmE5MGVmNGJmM2YwNWU3NGM2NGYzYjIxNzJjMmQ4OTVhYzAzNzliNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc0MGNlNmY5NGM5ZTUyMWE1OTQ2ODk4YWRkMDA5MDYxMDRiZTRmZTIwOGZkZWZhMTcwODFhZmM3M2M0ZTY4ZCJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L276-L300",
+          "version": "repo-lines-v1:sha256:673e7c9fee57e0a86d140e067f4316ddb679a0794771c82e6c5e8527f8ba28c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMDRlZjZhZWZhMWIyODczZDkyMGQ3N2MyYWEzNmVlNTc5YWUzNGY3MzM1OWJkNmZlNGI2NjFkYzZhNGQyNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwY2M2YTcyMjYxYTExOTI1ZmFkZmViNWQ4N2I4ZDljNGFlYzlmZjBkNjBlMjhjZGZlMzkxNTdmOGM0Y2ZhMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0MTkxZGNiNTE0NGFlMmVmOGFmMTRiZWIyNjg1ZWM3ZTFkMGVkNDM5OTAwYjFhOTk4MjBmYzFkNDBjOTU5MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZTBlMTU1MDMzNDZhYzZjOThiODY5MTIwNThjNzFmZDM2ZmE3ZjcxMzJmZjE4N2E3ZjBhNjE0MmY2MjFlMWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_645ea669aa2249f7b82c148e04365d5b",
+      "statement": "Class dimension means combine MHT subscale scores and MSSMHS factor means, and assessments marked invalid are skipped from both dimension and risk aggregation.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/report.py#L75-L93",
+          "version": "repo-lines-v1:sha256:cfafd448ad7f7dd66a0e982f9c1d29c5ae5dfad78d1bdea4f8bd37a2293c7e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGRkYzIwMTU5NjAyMzNmYzJjOWFjNzBlYjE4OTFiYWMwMmQxZjdhOWNhYmMwZDA2MzhkNWI4MWM4YmRiNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YWVjNzIyNzEyZjgyYzkxYzE2MzU5MGEzZGMyMDkyZjQzNTYxY2EzZWFmMzIxYmZhNzUzZDAxYTI5MzkzMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwZmVjODVjM2Y1YzU2YjMzYjQ4YTg2MTFhZDNhMWNiOTQwOTRiNDhiMWI3MDFlMzRmZjViZjRmYmVlMGUwNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzMWM2ZThiNDY4MGU5ZWUyNDdiYWJmZTI0NzY1YmUxY2I3NWM4MjA2ZmQ5Zjg0NWEwOGVkNGQ0MWVjMjA1ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24888c24e1ad4a188bb12fb14a56e268",
+      "statement": "Teacher endpoints resolve the caller's homeroom class and return 403 when the teacher leads no class, and reject an explicit class id that differs from it.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/teacher.py#L67-L81",
+          "version": "repo-lines-v1:sha256:8896fc2262b0aae29a981dd665c9646903d24b404e5437fa467bf72ae210db90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MjMwZDA4MmY4MGFjYTY5ODQ3MzU0MjE5MzBmNWJmODc2NzM5N2MxZDM4NjEzNjg2YTc5ZTc4ZTExYTU1ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MGQzMzdiNTU2MTJiNGNmNDlmYjAwMGRhZmJmMTBmY2ExMjE2ZDlmMDAxMWU1MTAxMWM1MjU1NTk3MTIxMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZGVhMGIyYzNkZWM2YzdjMThmMWY2NzA1ZDEwZjJlZWQ1ZDI0N2I3ZGY2MzU0NDkwNjhjMTIwMDA1NjkxYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f78b87acdfbb496c8d30b51fa46d4e03",
+      "statement": "Teacher class results return the most recent completed assessment per student and number attempts across all attempts for the scale.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/teacher.py#L93-L115",
+          "version": "repo-lines-v1:sha256:227f946486d86adeb1317f843ab325b8fb796bb7027410135c17fb2e291eefe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NjQyOTM0MGJhNWZkNzkyMmVkMzljZDYwOWY1MDdjNzVjNTI5MGNjMjdiZTE1MTZjNmU0ZTIxYmFkMWNlYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiOGRjYWRmMzJlYjhjZjUwZWRjYzY1ZDE2MDgyZTliNGU3NTYzNjBhMDdjYWJlMTViMjI5ODA1M2Y2ZDJmNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YjlmNzhlMTQ5YzBkNDY3Y2U2OWRiYzg1OTlkOTFkODhlMDAyMGQzZTIxOTJlMTVlNjMyMWUwOTljNTcyMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxZmYzYjFlOWRmYzY4N2I2MWI4YjlhYjJiNGY4NzJkZjI4ODVlMWRiYWNiYzcxM2Q4ZDBhODA1YWZlNDQ1ZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de79761fe58742ff83a84031ad32d4d3",
+      "statement": "Exports include every student in the class, marking those without a completed attempt as 未完成 with empty assessment columns.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/export_service.py#L160-L168",
+          "version": "repo-lines-v1:sha256:f94663955687eb2e0e6bf7d266dbbc06e527db1de4c0449feea33784027ad186:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZmMmU1OGZlNjhhNWEzOTM2YmVjYWZiOGZmYjIyN2IzZGQ5ZTQyNWMxMWZhYzg5ZTI1MTBmOTEzZjRmZWRhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZhZDA1MmM0NGI5NTNmMGQ4MzI4NmEyZGRkZWMyMTg1ZTdmMTg5ZGIwZTRmNTAyYzZmMDZmMzQ3NTg0NTRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc3Y2VlMTgyYTE1Y2U3NzBkNTYwYmM2NDU4N2EyMWY5ZTJjNTM3N2Q0ZjRmZTA0MWVkMzk1OGQ1YzNhODFmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QwZGQzYWVhZjQ1MTMwZjUxNjU1NDZlMzVhZGI5ZTBiYjQyNzQzNmRlMmRhYThkMDVjYWRmNTRmNGI1Y2U3OCJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_export.py#L186-L201",
+          "version": "repo-lines-v1:sha256:a96bf1aa81035b3ab6387b7c07bf950515734e395d9effb99dc9d5b6e36db84d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxOGMwMGFiYWVlYjMzNmFjZTNiMTQxY2IwNWNiNGU2NGJmMTk3ZTEyNGIyNTNkNTc0NzM0YzI0Yzg1NTk5OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhODBjNTkzZjI3ZDBhODVkOTYyZDIxYzVmYTllODQ0ZTJiZDViNTZkYWMwMzUxZDIzZTQ1ZWMzYTg1MWZlNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNTA5YjM5ODNmZDZjNTAwYWE5ODZjZDAwOWU5NmJiMzc5YWY2NzBmNDVhYTc4MDZlYzdhZGJiMGFkMmJhNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a190708da1d24331b7ee9a507302e8d8",
+      "statement": "Export headers adapt to the scale: MHT uses total score and rating, MSSMHS uses total mean plus factor means, generic sum scales use total score plus factor means when multi-factor, and DASS-21 uses total mean plus its three factors with 见各维度 as the rating.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/export_service.py#L141-L157",
+          "version": "repo-lines-v1:sha256:ee1a172d53a7360ca764ceec926cd3ddb5e10f26ec6f87853178aed2c127b3af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYjc1MzUzMGI5MDU3OTk2YjJhY2RjNTk5MjBmOGZhMDExOWJlYjEzNGM2N2QxMGQ1ZDM4NjBiMGY5YTg4OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOWQ2YjY2OGFhNThkZTRmNDllYjEwZWFiNGZhZmVjZGI0MmY3YTllNDhhNTlmNzViMjJiNjkyZDk0NDE1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMzg5ZTAwNjBmYmE0ZjY5MWNlZjQ5NjBkZWNiODk0OTk0NGQ5MjM2ODRlYjcxYTc4ZTNjZjAxNWNjMDY4ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MDI5OTcxYTA0ZjI5MzRhZjZjZTljNGZhM2ZhOTJkYzJhMjM3YWYyZWRiZmU1ODg5NjIyMTAzZWU2ZmZhNDYifQ"
+        },
+        {
+          "resource": "repo://backend/app/export_service.py#L190-L204",
+          "version": "repo-lines-v1:sha256:095e683fe864b336728a43225ca98d3aa170787f6eca0f3aed7fbe8bc0ca14e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZmQ5NDY0ZWYxZGEwNWNkMDAxMThlYjNmMThiY2VjZTMzMGZlMjg4YzZhYzlmY2Q1ZmJjMTE4N2NjMTNlMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyM2U3YmEwMzdhMjE0MDFjMDZkMDMzNzQ1OThmMjA1NzlhMmViNGRjYmRkZDI5NzgyNTRlM2M0MmNlZWIyNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZWU4Njk1MzgwMDFiY2Q2ZGM0NTQ1ZDQxYTc3YjAzZjAyY2RjMDk1NWY5YzhiZGNiNmM5NzQ3NTAyNzg0YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNTMxNTYyN2MzM2JmNjg2NzkyMzZkMDg1OGVlMGMwZWEzNTAwMGE3MzE2YmUwMmQ3N2NhMzY3ZTE2YTA5OTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_46d8c4edf0f5413ba3596b7adbb72a20",
+      "statement": "Exports render xlsx with a bold header and sized columns, or csv with a UTF-8 BOM, and use an RFC 5987 encoded download filename.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/export_service.py#L216-L257",
+          "version": "repo-lines-v1:sha256:1092aa012d4a2bd17fc4ba421baab896a2c41008ba3a77cc2842fd0ccc3e005a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMzMxMDQ0OTE4Mjc2MGMzMWJiYmU5NmIyYmMxNDRiOTZmY2FjZTBhYjI3NzY0Mjg2MzllNGY3ZmMzNzhiZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MTQyY2FkMDIzNzNkOGUzMTFkZTBlYjJhOTkxYWIzM2ZjYTkyYzI4NmY2MjFlMDBlNGU3YzcwNjI2NjdmNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiYTU5Nzc1YmQ0NzkxNmM2ODM4NTY3OTIxMjQ5MzU5MTI2NjA2NzRhYmE2ZWJhYzJlNDJiYjcwY2Y1MWNkNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MWYxNjg5M2NhNjkyZDg3MjY5ODYzYWYyNDk1Y2UzNmMxOTI1Mzg4Yjc1MmE5ZjAyOGFkZGU1YTkyZjZjM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e918cf295f9c467b9b8834e286c347a0",
+      "statement": "Teacher-scale data is excluded from class reports and exports by student-role filtering and by rejecting scales whose audience contains teacher.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/export_service.py#L40-L48",
+          "version": "repo-lines-v1:sha256:25a5aaf16c1486845b0f6a93b2bef9c5cd2fd24c1265b28d82ee5ae8614d3fe3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU4YjE5MGM2MzUxN2I2NGFhYjI4OWU2YjA5MmU0YmJhMGVjZjc5YWNkNjFhOWMzYzEwZDA2YzA3NjEwMjQxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTViMDFlYjBjM2FkYzBjZjgwZDViZWFhMDJiYjI3ZTU3ZmUyYzcxNGI5NmY2NzQxNGZiNDI4MWYzYjI4NjgwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmFlMmM5NDAxMzMyMmJjMzc5OWViOGYxZTRkNmI4NzBlNTZhYjdiY2ZmMTU5YWM3NTFiZjJmZTI2ZTg1MmY4ZiJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/report.py#L48-L54",
+          "version": "repo-lines-v1:sha256:7ab71439a40912fa7f37c4354b6cd627bea4073ab65bf78a205eb210e0e9e0c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhjZDQwZWFhMTM3YWIwNjU2NzMwYjcxYTEyMDliNjRmMTg4ZGI5MzNiMDIzNGY1NzUxMTg5NWMwMTVkMDE1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQwZGQ1NWQwNGRhNjQ3OTM1N2I3YTk1NmUwYjFlMjQyZTVhYTA4MjM5YWFkOWIzNDA5MGQ4MDg5ZmQ4ZTQ0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZmYjcxZjYyMTJkYmE1MDQ5YWI5NjQxNGU3NDJjNjAyNjIxN2I4MjZiYTllNzMxYTE0YzVhMjE3OTc5ZmY1MyJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/teacher.py#L26-L48",
+          "version": "repo-lines-v1:sha256:b6ff317e259e71cc28a78c3fd0b07c241986acc8c1615c09a0ff1880c6800d9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MzkzNzZiOWQzMDZkY2YyYWFhNTRkYjY4ZDkzMjc2ZDljOTgyMGI4Mjc4NjVkOWI3MzcwMDQ2ZTAzYmUzNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4ZmI0NDcwMzA0MzM0NGU0YTFhNGZkMDlkZmM5NzA1MDI1Y2EwMDgyZGQ5NmM0ODAwNmI1MWI3OTJiNWYzMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45f5e2e810864354ae3c2a8fb5a5acfa",
+      "statement": "The administrator UI builds scope options from the scale catalogue, filters out the teacher instrument, and disables export while the merged all-scope is selected.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/admin/AdminClassReports.vue#L21-L45",
+          "version": "repo-lines-v1:sha256:4f0a67ceb1bfdd9c78e176ea95f94070d61cb80de993cc721b50812fdee633da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMjc5YTJhMmI3ZDEzYTkxZWVlY2JkMTE0ZDVlMmQ0ZmM2YjkyYTkzMmM0ZTRhYmI0YTM3ZDgwZDAzNWNjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNDhiOGVmYzgyOTA2MmJjYzg4OWRjM2QyM2I1YjFiYTk4Y2U3MmZkODExMjk1M2IzM2E0ZTZhOTA2ZGM4YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNzE1MTczMTg0MDQxM2NhNjc3NDQzMDU0ZTAzMWQxNmE3ZGRkYWU3ZDA4ODJmN2NmYjRhY2U0N2I2ZTM2MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxOTkwNmM2MDJmMTA4YzYzNjVlMzg3MDM5MTkyZGE4OTllYTA4YTVlZmY2Y2UwOTQ0YmYwMTk4ODNiNTRhMDcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T23:26:29.559Z"
+  }
+}

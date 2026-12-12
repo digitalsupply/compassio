@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compassio-frontend
+  namespace: compassio
+  labels:
+    app: compassio-frontend
+    app.kubernetes.io/part-of: compassio
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: compassio-frontend
+  template:
+    metadata:
+      labels:
+        app: compassio-frontend
+    spec:
+      imagePullSecrets:
+        - name: harbor-auth
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: compassio-frontend
+      containers:
+        - name: frontend
+          image: 192.168.67.202:8443/compassio/frontend:v0.0.1
+          env:
+            - name: BACKEND_HOST
+              value: compassio-backend
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compassio-frontend
+  namespace: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+spec:
+  selector:
+    app: compassio-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: compassio
+  namespace: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: compassio.xyz
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: compassio-frontend
+                port:
+                  number: 80

@@ -42,6 +42,11 @@ _local_cache: "OrderedDict[str, tuple[float, dict[str, Any]]]" = OrderedDict()
 # Strong references to in-flight prefetch tasks so they aren't GC'd mid-flight.
 _background_tasks: set[asyncio.Task] = set()
 
+# assessment_id -> Future for the currently-running prefetch of that assessment.
+# /next can await these instead of issuing a second (duplicate) LLM call when
+# the user is faster than the prefetch. Popped when the task finishes.
+_inflight: dict[int, "asyncio.Future[dict[str, Any] | None]"] = {}
+
 
 def cache_key(assessment_id: int) -> str:
     return f"{KEY_PREFIX}{assessment_id}"
@@ -152,18 +157,51 @@ async def _compute_next(session, assessment_id: int) -> tuple[dict[str, Any] | N
     return payload, source
 
 
+async def wait_inflight(assessment_id: int, timeout: float = 3.0) -> dict[str, Any] | None:
+    """Await an in-flight prefetch result (already computed, maybe not yet in Redis).
+
+    Returns the payload, or None when nothing is in flight / it timed out.
+    Never raises; callers fall back to the synchronous path.
+    """
+    fut = _inflight.get(assessment_id)
+    if fut is None or fut.done():
+        return None
+    try:
+        return await asyncio.wait_for(asyncio.shield(fut), timeout)
+    except asyncio.TimeoutError:
+        return None
+    except asyncio.CancelledError:
+        raise
+
+
 async def prefetch_next(assessment_id: int, session=None) -> None:
     """Compute and cache the next item.  Swallows *all* errors."""
     try:
-        if session is not None:
-            payload, _ = await _compute_next(session, assessment_id)
+        loop = asyncio.get_running_loop()
+        fut: asyncio.Future = loop.create_future()
+        _inflight[assessment_id] = fut
+        try:
+            if session is not None:
+                payload, _ = await _compute_next(session, assessment_id)
+            else:
+                async with db_session() as own_session:
+                    payload, _ = await _compute_next(own_session, assessment_id)
             if payload is not None:
                 await write_next(assessment_id, payload)
-            return
-        async with db_session() as own_session:
-            payload, _ = await _compute_next(own_session, assessment_id)
-        if payload is not None:
-            await write_next(assessment_id, payload)
+            if not fut.done():
+                fut.set_result(payload)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            # Surface the failure to any /next waiter, then swallow it
+            # (prefetch is an optimization, never a correctness path).
+            if not fut.done():
+                fut.set_exception(exc)
+        finally:
+            # Mark retrieved either way: silences "Future exception was never
+            # retrieved" warnings when nobody awaited the future.
+            fut.exception()
+            _inflight.pop(assessment_id, None)
     except asyncio.CancelledError:  # pragma: no cover - cooperative cancel
         raise
     except Exception:
@@ -200,6 +238,7 @@ __all__ = [
     "clear_local_cache",
     "write_next",
     "read_next",
+    "wait_inflight",
     "prefetch_next",
     "schedule_prefetch",
 ]

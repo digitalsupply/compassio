@@ -1,0 +1,65 @@
+# Availability and resource guardrails for the stateless application tiers.
+# Keep this file in sync with compassio-gitops/base/07-guardrails.yaml.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: compassio-backend
+  namespace: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: compassio-backend
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: compassio-frontend
+  namespace: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: compassio-frontend
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: compassio-quota
+  namespace: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+spec:
+  hard:
+    requests.cpu: "1"
+    requests.memory: 3Gi
+    # Must cover old + new pods during a rolling update; old limits were
+    # 6 CPU / 5.5Gi before the right-sizing change.
+    limits.cpu: "10"
+    limits.memory: 10Gi
+    pods: "20"
+    persistentvolumeclaims: "4"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: compassio-defaults
+  namespace: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 50m
+        memory: 64Mi
+      default:
+        cpu: 500m
+        memory: 256Mi
+      max:
+        cpu: "2"
+        memory: 2Gi

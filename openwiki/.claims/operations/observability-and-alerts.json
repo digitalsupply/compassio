@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d77ca2fd53986822ddfc4d0bc00074b9a9bc84c07956d2ec70152b72f23b0a3d",
+  "claims": [
+    {
+      "id": "claim_01ee1fc34bcf4317bb67ecc9da7f9159",
+      "statement": "HTTP metrics are labelled by method, route template and status, and the concrete path never becomes a label value.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/observability/metrics.py#L26-L37",
+          "version": "repo-lines-v1:sha256:cce1be3220ad4c5775eab44539071b4c048898f3133c868b3766e0fab63dcbe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OGQ1MzhjYmU5NzY1NGRiNGFmNjk5NTU3NzI0NmUwMzRlMWJjMjExNmEyNWIzMDFjMGZlYjY1MDQ0MjEyYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMGUyZTM5OTVhMTFlMTVmMDVjOTAwMzk2MTQxMWRjMWI0OWUyMDc5NjdiNmM0MDFmZjZhNWJiMjE3NmIzZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMmQ0MWNiNmZiYWM4ZmY1MDc3YzI2YjM2NmM5ZWNlYTc2ZDY4NjVjMzNlZTU0MjIxM2UwMzJjZmFjMjI2MzkifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_observability.py#L45-L54",
+          "version": "repo-lines-v1:sha256:1f1d2b28b3572e583a328916625d3f3411dddfa42b59a34aa0585296121c88d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YmE5MzQzMDdjZDlkNzkwYmQzOTNlNGY4MDdlZjUxY2MyZDA3MjI3YjFmYjc1NzRkNmNlNWQwNjM2MDdlMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzM2UzMWE0ZGRiMTNkNzM3NDU1NTI3ZGQ3YmFlMzAyZjg0OTIzODJlNTA3ZDZhOWU5ZjgwZGIyODliZTJmZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1ZTQ1Zjg2NWQzMjE3MmZkY2FkZDM5M2M5NTUzOWNjYzM3NjRiNzk4NzA0N2ZmYmQ4YWRiZjliMWU5M2M1YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5YWE2YjNhNDdlM2ZjODE2ZWVhMjkyN2FjZWUyOWEwMTEwNmFlZWJkNjIyNTY1YmQ3NGIwMWI1OTQ1ODUyYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d08de7bacd74ed89b4f9c21412dd393",
+      "statement": "LLM instrumentation separates request duration by stage and outcome, fallback counts, requests by stage and strategy mode, and token-free reachability outcomes.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/observability/metrics.py#L41-L63",
+          "version": "repo-lines-v1:sha256:62c5d84c223c82d75b24722bec16aeaef29b4c0c840f5c8767ae5b3dda679f71:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMThjMTU3Yjk2MzZhNDVhNzZiNzE2MjA1NjE5M2RlMDE3ZmYyZTRjNWE2ZjFkYTA2Y2NmNzBhMzRiNTk2ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjYTQyNDA4ZTA4NTZlYzQ3YjdhYmQ5NjEzODZkMGJjNjI2ZjRhYzNjNDBhY2ViZDhmZDZhOGUyMmQzODcwODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMmQ0MWNiNmZiYWM4ZmY1MDc3YzI2YjM2NmM5ZWNlYTc2ZDY4NjVjMzNlZTU0MjIxM2UwMzJjZmFjMjI2MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZDcyYTkxNmExNGU5NmViMGE2OTNmZDk0NDE2Y2UxYmE2MjNjZTJhOTljNzQ2YmFlMWMxZDI2NGI4MmU0YTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7ab8eaa97aa401cb11331712924f058",
+      "statement": "Cache metrics distinguish hits, writes and misses with a reason label, while the student-wait histogram is recorded only for real foreground model waits.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/observability/metrics.py#L194-L206",
+          "version": "repo-lines-v1:sha256:b9f8553b6b55d6d62a85b725bacb88949486ed0ee1253ec7de075b13308da537:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNDgwODMxNjc4NTYxMTZiNzA2ODIzNThmNGI3NDY2ZDdlMzRhMWJlZTkyNzZlNTQyN2E0NjI3MGY3YzE3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNjJlNThlYTBiMGZkMTk1YmEwNzY2MTNiNjMwZDU5ZTY3YmQ0NzBiYjE5ZTk3YTIwYzkwMjM2NmU1YmEwZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMjhmMzA0MGRmYmViNjhjYzk0NjA4NDdiODVkYjU5ZDNlMGFkNzA5Nzk5NzFhNzM0YzQ5NWEyMTBiOWViN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NTcyNWU5ZDY0YTYyMzkyZjM4MjQ4YmQ3NDk3NzI0Y2FhYjFmYTU0NmRmNTQ1MGFkNzk5Y2Q2YmE2ZDZjNDgifQ"
+        },
+        {
+          "resource": "repo://backend/app/observability/metrics.py#L78-L94",
+          "version": "repo-lines-v1:sha256:4b33aa60e689165b0e87812ea071740be33169daea3b52b8a3aaf163502e3faf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYTJlYzAxM2RjOGE0YzE3Y2Q2ODlmNjQzYWE1YTc5YjI0MWZmYTk5NzU5YjhjZTVkODFjOTM2YmVhYjAzMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyZmJmMTA2ZmVlZDY0OWU5Y2RlM2FjYzZiZWRmMjlhOThhYjljYWUyYzJmMmIyYzU3MjE3ZjQ5MTQ3ZmM4YWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3237d1bd9a4c4346b384c8ef12748507",
+      "statement": "Business metrics cover assessments started and completed, items answered, risk flags by severity and imports, plus a per-role user gauge and dependency gauges.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/observability/metrics.py#L97-L147",
+          "version": "repo-lines-v1:sha256:670faa77aa9e25dab59d9290066a2707fbde3bb476df3a51534cafdde4f95c1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZDljODcwNDRmZDQ2NmRmMzVlYzBjY2VmMTQ2NDVhMWJjNTQ3ODA0YjFmMDE0NmVhZWI5ZTc4YWViOTFmNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNjJlNThlYTBiMGZkMTk1YmEwNzY2MTNiNjMwZDU5ZTY3YmQ0NzBiYjE5ZTk3YTIwYzkwMjM2NmU1YmEwZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNmNmYzhkNGVkYjA1ODg1NDcxZmU3MWRlYzg3ODEwNWRiZWE0OWViMTIwYTNmMjVjMDFhNTQ0OGU5N2U5YzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_504812d448ba44b18a033edf5d97ba7e",
+      "statement": "Logging emits one JSON record per line with timestamp, level, logger, message, trace and span ids, promoting a fixed allow-list of extra fields.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/observability/logging.py#L20-L63",
+          "version": "repo-lines-v1:sha256:9d9a7ab5d5fbad7a7402a746d3956f0cacfcaa4d024160cf0f08a3cff8863282:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNjk1ZTVhOWQ3M2E0YzRkZWRmZTA5ZWQwMzZkMjQwMzdiMDQ3YzZmN2U5Y2RlYzAwNmU4MTdkNzhhMjA3MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiNzUwMmViNmMzMDZhNDVlMjNiYWU5NDc4YzEyZWFiZDIxZDljOTRkZTE2NzBiNmY0NjE4ZTY5ZTM4M2ZjNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZGUxZjRjNDAyMDdmNmQ1ZjM4M2RmNjkxYmYxOWJjYTcwMTI2ZmQ2YTE0MzVlNzg3MjA2ODgwN2MxYzM1ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMGE3YjM5ZjczMjc5YzUwZDMwMzg1YzQwMzY3MDIyZjlkNTBlMWZiODNhOWUwZGM2NDE0YTU0ODA1MTE1YzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2cc10b4c6b78432fb5b99c279d760afb",
+      "statement": "Logging setup is idempotent, can be disabled by an environment variable, and removes uvicorn handlers so output is not duplicated.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/observability/logging.py#L66-L84",
+          "version": "repo-lines-v1:sha256:a51cb7bf7c30d4f1aeddb824835edb62504a6dbadbdcdb938246e762d17c2ead:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNWRjNzE0ZTYwNWY4Y2U3MGI0NjQ3MzJhOWVjZDFhN2NkOTk3ZWUxYTM1ZTVlZmM1YTdhOTI4NzcxMjBlNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNGMzMWFhZmQ2MmUxOWJhODAxMTBjNGYwYWJlNmVjMjA3ZDk1ZjEzYTUwYmQ1YjRkNDA0YzdlYTBjYzkwYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZGI4MWNmYjdlMjdiMzlmYzQ3YTk2ZGM2ZDM4YTFjY2U5MDNiYzhkOTMxNDlhMTA2YTFjZDMxZWYyZDY3Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZmU5MTgyZjQwNjFhZGMzM2FmYmQ1MTM3YjMyZDJlZTFjZTRkMzYwNGQyYzA1Mzg2MmEwN2YzNTA2MDVmNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_18448fa3579946dbb7877ed21d70734c",
+      "statement": "Tracing is disabled unless an OTLP endpoint is configured, and every initialisation and instrumentation step is best-effort so observability cannot block startup.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/observability/tracing.py#L21-L101",
+          "version": "repo-lines-v1:sha256:79eae6f21a4424621adb60a671b813934be5c8aa02c79197ff4d98e6c2edd71a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjOTU2OWI1YmJmOTg0ZDVmNmE0ODJhZjBmNDBlNmE0YTQ0N2VkYzVmYWJlZTAxODJmMGJiODk3NDhiNGIwOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYzAwOWZjMjlkZmJkYmZjZTE5ODFjOGY4YzAyMDI3MzM1ZDVhNzE2NmM4ZDgzMzkwMjU2NmIzNTg5ZmE1OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1YmExNTIzMTlkNDI2YTM5ODI1NTYxYTRjYTVhYTBlODNkZjgxMzcxOTljNzIxM2Q1M2ExYzRlYmZlYTk0MjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_71ed52ea27a64e9fa443dff83e5bc0db",
+      "statement": "A ServiceMonitor scrapes /metrics from the backend http port every 30 seconds, selected by the prometheus release label.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/04-observability.yaml#L5-L23",
+          "version": "repo-lines-v1:sha256:6f87389b40bd41ba117e055ba4ffed71e6c36e41055cf98a3c78a834a55378c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNWZkYzdmZGFiMzk5MTQ1N2UyNGZjOGQ5MGM0MjVjYzg0YmQxNGNhOGEyOTEwOGI4YTFkZTg0OTYzODA4NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5M2NmZmE1MWMwZTVkNDlhOTdkZDgwNjkyZjk3NzYyYTMwNjhjNzQ2MjQ3Y2QxYzBiNDM2NDdhMzRhNWM5NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMGQ1ZDBmZDllOWJmYzVmMjJmNzU2NGVjZDJmMjlmYTZlNzQzNzRhMjYwYWMwYjQ4ZDUxYWRkNDk5MDU4NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NzM5NjNiM2I3ODRkMzEzYzI1ODNmODYxMGZjZTVhZmMxMGRiYWUwZmY0OTAyMzg1NTM1NjliYTQ2YmI2MzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db33bb991e964196b8c5bf874255ece5",
+      "statement": "The prefetch-ineffective alert requires a miss ratio above half, recent LLM consultations and healthy Redis, so rule-path misses and Redis outages do not trigger it.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/04-observability.yaml#L72-L88",
+          "version": "repo-lines-v1:sha256:a81d3d0dacee67f7abe5b67cdc9f8b259faabad16726adcc19a843688cc0f476:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4Y2NlNjZiYTk2MmI5OWE2Y2ZiNjYwMGVhYTZjZjY5MjYxODRiYzQ5YTJkMjk2M2E3ZTAyOTBhMWQ2OGFhOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYzAzZGYzMWU3MWZjYmIzNGYwMDFmNjRjNDhlNTM3MzUyN2UwZDY2ZjhlMjA1YWZhYmJlMGZjYjU1YzYxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZWU1NWI4NzMyOGMwNzY2NzI4NjQ0YjU4N2ZmYWIwY2FhMjhkYzc1MDc1ZWYyMzNkYWJjMDVlMDRjYWEwMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NDhkMzczYTQ5NjI4YWFlYjhhMTRiMjkwN2Q1MDVlZGMwNDVmMDcxZjFlZjFlYjA2YWFlOTg5ZjE0NGM0NTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_13e3a67bcb724d7b8e5d5d21d82e093b",
+      "statement": "The student-wait latency alert requires both a P95 above two seconds and at least five observations in the window.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/04-observability.yaml#L58-L71",
+          "version": "repo-lines-v1:sha256:d6d3251f479e79c6cb1a4129a2e1fe6b44d9e0502c442421b9cc5d33f44e3c69:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjOThiNTc5ODU2ZTQ3NDIzYTExNDc5ZjM1YzQ5ZGQ5ZmZlOTMwYzlkYjkxODQ3OWMzNDlkYmNiN2U1ZDY3NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOGRlOTg2YmEwNjVjZTY1YTZjMzBjYjQ4YzFiYWM3M2RmNzhhYmY1ZGY0MTg5MzRmNGEwNTNiOTA3ODU5NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYmI1OWRjMzQxMTZhYmNmNjRkYjEyMGJmMjUzMTliMWNhYWUwMGM5ODkxMDZiMDE0ZGEwMTQ3MjViMDFmNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MTdhYjJlZWQ1ZjdmMmYxMmRjYzk4OWNlNjhjODgyZThlZGM5NTdiYThhODA1YTkxN2IyMTMxYjEwN2I3MWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e120ab3c2c242fbb661e22c38b175a0",
+      "statement": "The Grafana dashboard is shipped as a sidecar-discovered ConfigMap with panels for next-question latency, cache results, LLM duration, fallbacks, dependencies, traffic and risk flags.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/05-grafana-dashboard.yaml#L1-L77",
+          "version": "repo-lines-v1:sha256:a2b9aaa7a962b432d7d72c68879dba4cc94bf0fede94135491fdfba763882ba2:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NTA5NTVmZmY5NzRiNzE3YTllYzVkNTgwZjUwNzMyYTQwMzQ3ZjVmMWRjNTVkYTc3N2E2ZGI3YmJkMzg5MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T13:48:15.878Z"
+  }
+}

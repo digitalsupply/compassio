@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import get_db
 from app.models import Class, GradeLevel, User, UserRole
 from app.observability.metrics import import_created_total
+from app.roster_service import render_roster_html
 from app.schemas import ImportCommitResult, ImportPreview, ImportRowError
 from app.security import hash_password, require_admin
 
@@ -49,7 +50,11 @@ def _normalize_class_name(raw: str) -> str:
 
 def _infer_grade_level(class_name: str) -> tuple[GradeLevel, bool]:
     name = _normalize_class_name(class_name)
-    # 先看明确的学段关键字
+    # 先看明确的学段关键字（大学/高职优先，避免“大学”被其他规则误判）
+    if any(k in name for k in ("大学", "学院", "本科", "专科", "高职", "研究生", "硕士", "博士")):
+        return GradeLevel.COLLEGE, False
+    if re.search(r"大[一二三四五]", name) or re.search(r"研[一二三]", name):
+        return GradeLevel.COLLEGE, False
     if "小" in name:
         return GradeLevel.PRIMARY_G4, False
     if "初" in name:
@@ -354,6 +359,7 @@ async def commit_import(
                 "real_name": acc["real_name"],
                 "password": password,
                 "class_name": acc.get("class_name", ""),
+                "role": acc.get("role", "student"),
                 "is_homeroom": bool(acc.get("is_homeroom", False)),
             }
         )
@@ -378,35 +384,10 @@ async def commit_import(
     if created:
         import_created_total.labels(kind).inc(created)
 
-    roster_html = _render_roster_html(kind, rows_for_roster)
+    roster_html = render_roster_html(
+        rows_for_roster,
+        title=f"{'学生' if kind == 'students' else '教师'}账号名单",
+    )
     return ImportCommitResult(
         kind=kind, created=created, errors=[], roster_html=roster_html
-    )
-
-
-def _render_roster_html(kind: str, rows: list[dict]) -> str:
-    if kind == "students":
-        header = "<tr><th>姓名</th><th>用户名</th><th>初始密码</th><th>班级</th></tr>"
-    else:
-        header = (
-            "<tr><th>姓名</th><th>用户名</th><th>初始密码</th>"
-            "<th>班级</th><th>是否班主任</th></tr>"
-        )
-    body = ""
-    for r in rows:
-        if kind == "students":
-            extra = f"<td>{r.get('class_name', '')}</td>"
-        else:
-            mark = "是" if r.get("is_homeroom") else ""
-            extra = f"<td>{r.get('class_name', '')}</td><td>{mark}</td>"
-        body += (
-            f"<tr><td>{r['real_name']}</td><td>{r['username']}</td>"
-            f"<td>{r['password']}</td>{extra}</tr>"
-        )
-    return (
-        "<!doctype html><html><head><meta charset='utf-8'>"
-        "<style>@media print{body{font-size:12px;} table{width:100%; border-collapse:collapse;}} "
-        "table,th,td{border:1px solid #ccc; padding:6px;}</style></head>"
-        f"<body><h2>{'学生' if kind=='students' else '教师'}账号名单</h2>"
-        f"<table>{header}{body}</table></body></html>"
     )

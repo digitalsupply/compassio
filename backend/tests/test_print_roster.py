@@ -2,7 +2,8 @@ from html import escape
 
 import pytest
 
-from app.models import UserRole
+from app.models import User, UserRole
+from app.security import hash_password
 from tests.conftest import auth_token, create_class, create_user
 
 
@@ -170,3 +171,87 @@ async def test_print_roster_escapes_html_special_password(client, db):
     assert roster.status_code == 200, roster.text
     assert escape(raw) in roster.text
     assert raw not in roster.text
+
+
+@pytest.mark.asyncio
+async def test_print_roster_is_compact_two_per_row(client, db):
+    """60 名学生应压成 30 行双栏表格，并使用 A4 打印样式。"""
+    cls = await create_class(db, "九年级(8)班")
+    hashed = hash_password("Roster123!")
+    for i in range(60):
+        db.add(
+            User(
+                role=UserRole.STUDENT,
+                username=f"s_compact_{i:02d}",
+                password_hash=hashed,
+                initial_password=f"Pw{i:02d}0000",
+                real_name=f"学生{i:02d}",
+                gender="男",
+                class_id=cls.id,
+                is_active=True,
+            )
+        )
+    await db.commit()
+    await create_user(db, UserRole.SCHOOL_ADMIN, "admin_compact")
+
+    token = await auth_token(client, "admin_compact")
+    roster = await client.get(
+        "/api/admin/accounts/print-roster",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert roster.status_code == 200, roster.text
+    text = roster.text
+    assert "@page" in text and "size: auto" in text
+    assert "portrait" not in text, "orientation must not be pinned by CSS"
+    assert 'class="user"' in text and "width: 19%" in text
+    # 60 名学生压成 30 行；管理员属于“未分班”单独一节。
+    section = text.split("九年级(8)班（60 人）", 1)[1].split("</table>", 1)[0]
+    assert section.count('<tr class="pair">') == 30
+    assert text.count("<table>") == 2
+    # 一行两生：成对行里同时出现两个用户名。
+    first_pair = section.split('<tr class="pair">')[1].split("</tr>")[0]
+    assert "s_compact_00" in first_pair and "s_compact_01" in first_pair
+    assert "学生59" in text
+
+
+@pytest.mark.asyncio
+async def test_print_roster_can_target_one_class(client, db):
+    """按班级打印：只输出选中班级，标题带班级名。"""
+    class_a = await create_class(db, "九年级(1)班")
+    class_b = await create_class(db, "九年级(2)班")
+    await create_user(db, UserRole.STUDENT, "s_class_a", real_name="一班学生", class_id=class_a.id)
+    await create_user(db, UserRole.STUDENT, "s_class_b", real_name="二班学生", class_id=class_b.id)
+    await create_user(db, UserRole.SCHOOL_ADMIN, "admin_class_print")
+
+    token = await auth_token(client, "admin_class_print")
+    roster = await client.get(
+        f"/api/admin/accounts/print-roster?class_id={class_a.id}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert roster.status_code == 200, roster.text
+    text = roster.text
+    assert "一班学生" in text
+    assert "二班学生" not in text
+    assert "九年级(1)班" in text
+    assert "九年级(2)班" not in text
+
+
+@pytest.mark.asyncio
+async def test_class_print_summary_counts_students_and_teachers(client, db):
+    """按班级打印弹窗：每个班返回学生/教师人数，管理员不计入。"""
+    cls = await create_class(db, "九年级(9)班")
+    await create_user(db, UserRole.STUDENT, "s_sum_1", class_id=cls.id)
+    await create_user(db, UserRole.STUDENT, "s_sum_2", class_id=cls.id)
+    await create_user(db, UserRole.TEACHER, "t_sum_1", class_id=cls.id, is_homeroom=True)
+    await create_user(db, UserRole.SCHOOL_ADMIN, "admin_sum")
+
+    token = await auth_token(client, "admin_sum")
+    resp = await client.get(
+        "/api/admin/classes/print-summary",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert resp.status_code == 200, resp.text
+    row = next(r for r in resp.json() if r["class_id"] == cls.id)
+    assert row["class_name"] == "九年级(9)班"
+    assert row["student_count"] == 2
+    assert row["teacher_count"] == 1

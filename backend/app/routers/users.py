@@ -1,7 +1,6 @@
 import random
 import re
 import string
-from html import escape
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import delete as sa_delete
@@ -148,6 +147,7 @@ async def bulk_reset_passwords(
 async def print_roster(
     role: str | None = Query(None),
     class_id: int | None = Query(None),
+    q: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     admin=Depends(require_admin),
 ):
@@ -156,6 +156,13 @@ async def print_roster(
         stmt = stmt.where(User.role == role)
     if class_id is not None:
         stmt = stmt.where(User.class_id == class_id)
+    if q:
+        like = f"%{q}%"
+        stmt = stmt.where(
+            (User.username.ilike(like))
+            | (User.real_name.ilike(like))
+            | (User.phone.ilike(like))
+        )
     result = await db.execute(stmt)
     users = list(result.scalars().all())
 
@@ -170,29 +177,31 @@ async def print_roster(
         )
     )
 
-    header = "<tr><th>姓名</th><th>用户名</th><th>密码</th><th>班级</th></tr>"
-    body = ""
-    for u in users:
-        password = u.initial_password or "已修改"
-        class_name = u.cls.name if u.cls else ""
-        body += (
-            f"<tr><td>{escape(u.real_name or '')}</td>"
-            f"<td>{escape(u.username)}</td>"
-            f"<td>{escape(password)}</td>"
-            f"<td>{escape(class_name)}</td></tr>"
-        )
-    doc = (
-        "<!doctype html><html><head><meta charset='utf-8'>"
-        "<style>@media print{body{font-size:12px;} table{width:100%; border-collapse:collapse;}} "
-        "table,th,td{border:1px solid #ccc; padding:6px;} .note{color:#666;font-size:12px;}</style>"
-        "</head><body><h2>账号名单</h2>"
-        f"<table>{header}{body}</table>"
-        "<p class='note'>初始密码首次登录后需修改；已自行修改密码的显示为“已修改”。</p>"
-        "</body></html>"
-    )
+    # Compact, class-grouped print document (two students per row, A4).
+    entries = [
+        {
+            "real_name": u.real_name or "",
+            "username": u.username,
+            "password": u.initial_password or "已修改",
+            "class_name": u.cls.name if u.cls else "",
+            "role": u.role.value,
+            "is_homeroom": u.is_homeroom,
+        }
+        for u in users
+    ]
+    subtitle = ""
+    if class_id is not None:
+        cls = await db.get(Class, class_id)
+        if cls is not None:
+            subtitle = cls.name
+
     from fastapi.responses import HTMLResponse
 
-    return HTMLResponse(content=doc)
+    from app.roster_service import render_roster_html
+
+    return HTMLResponse(
+        content=render_roster_html(entries, title="账号名单", subtitle=subtitle)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -245,6 +254,39 @@ async def list_classes(
             head_teacher_name=c.head_teacher.real_name if c.head_teacher else None,
         )
         for c in classes
+    ]
+
+
+@router.get("/classes/print-summary")
+async def class_print_summary(
+    db: AsyncSession = Depends(get_db),
+    admin=Depends(require_admin),
+):
+    """Per-class counts for the "print one class" dialog.
+
+    One grouped query keeps this cheap for a school with dozens of classes.
+    Administrators (no class) are excluded, as are classes without accounts.
+    """
+    classes = (
+        await db.execute(select(Class).order_by(Class.name))
+    ).scalars().all()
+    rows = await db.execute(
+        select(User.class_id, User.role, func.count())
+        .where(User.class_id.is_not(None))
+        .group_by(User.class_id, User.role)
+    )
+    counts: dict[int, dict[str, int]] = {}
+    for class_id, role, count in rows.all():
+        role_key = role.value if hasattr(role, "value") else str(role)
+        counts.setdefault(int(class_id), {})[role_key] = int(count)
+    return [
+        {
+            "class_id": cls.id,
+            "class_name": cls.name,
+            "student_count": counts.get(cls.id, {}).get("student", 0),
+            "teacher_count": counts.get(cls.id, {}).get("teacher", 0),
+        }
+        for cls in classes
     ]
 
 

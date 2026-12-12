@@ -1,0 +1,106 @@
+# Compassio 可观测性接入（LGTM 全栈）
+# - ServiceMonitor: 让 monitoring 的 Prometheus 抓 compassio-backend /metrics
+#   注意：Prometheus 的 serviceMonitorSelector = {release: prometheus}，namespaceSelector = any
+# - PrometheusRule: 业务可用性与 LLM 质量的运维告警（走 Alertmanager）
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: compassio-backend
+  namespace: compassio
+  labels:
+    release: prometheus
+    app.kubernetes.io/part-of: compassio
+spec:
+  namespaceSelector:
+    matchNames: [compassio]
+  selector:
+    matchLabels:
+      app: compassio-backend
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scrapeTimeout: 10s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: compassio-alerts
+  namespace: compassio
+  labels:
+    release: prometheus
+    app.kubernetes.io/part-of: compassio
+spec:
+  groups:
+    - name: compassio.rules
+      rules:
+        - alert: CompassioBackendDown
+          expr: up{job=~".*compassio-backend.*"} == 0 or absent(up{job=~".*compassio-backend.*"})
+          for: 5m
+          labels:
+            severity: critical
+            app: compassio
+          annotations:
+            summary: "Compassio 后端不可抓取（5 分钟）"
+            description: "Prometheus 无法抓取 compassio-backend /metrics，或实例不存在。"
+        - alert: CompassioHttpLatencyHigh
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(compassio_http_request_duration_seconds_bucket{route!~"/metrics"}[5m]))
+            ) > 2
+          for: 10m
+          labels:
+            severity: warning
+            app: compassio
+          annotations:
+            summary: "Compassio 接口 P95 延迟 > 2s"
+            description: "当前 P95={{ $value | humanizeDuration }}，重点排查 LLM 调用与数据库。"
+        - alert: CompassioNextLlmWaitHigh
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(compassio_next_llm_wait_seconds_bucket[10m]))
+            ) > 2
+            and
+            sum(increase(compassio_next_llm_wait_seconds_count[10m])) >= 5
+          for: 10m
+          labels:
+            severity: warning
+            app: compassio
+          annotations:
+            summary: "学生读题时真的在等 LLM（P95 > 2s）"
+            description: "近 10 分钟在前台 /next 上同步等待 LLM 的 P95={{ $value | humanizeDuration }}，且样本数 >= 5。命中说明检查点阻塞了学生读题，需扩容/降频/提高预取命中。"
+        - alert: CompassioPrefetchIneffective
+          expr: |
+            (
+              sum(rate(compassio_next_cache_total{result="miss"}[10m]))
+              / clamp_min(sum(rate(compassio_next_cache_total[10m])), 0.001) > 0.5
+            )
+            and
+            (sum(rate(compassio_adaptive_llm_consulted_total[10m])) > 0)
+            and
+            (compassio_dependency_up{dependency="redis"} == 1)
+          for: 15m
+          labels:
+            severity: warning
+            app: compassio
+          annotations:
+            summary: "预取失效：未命中且确实在等 LLM（Redis 正常）"
+            description: "miss 占比 > 50%，同时确有 LLM 检查点被咨询且 Redis 正常，三者同时成立才判定预取失效——单纯 miss（规则毫秒级兜底）不再告警。"
+        - alert: CompassioLlmFallbackRateHigh
+          expr: sum(rate(compassio_llm_fallback_total[15m])) > 0.2
+          for: 15m
+          labels:
+            severity: warning
+            app: compassio
+          annotations:
+            summary: "LLM 回退频繁（>0.2/s）"
+            description: "结论/选题走了模板回退，检查模型可用性与 max_tokens 预算。"
+        - alert: CompassioRedisDown
+          expr: compassio_dependency_up{dependency="redis"} == 0
+          for: 5m
+          labels:
+            severity: warning
+            app: compassio
+          annotations:
+            summary: "Compassio Redis 依赖不可用"
+            description: "预取缓存已降级为进程内缓存，重启会丢失。"

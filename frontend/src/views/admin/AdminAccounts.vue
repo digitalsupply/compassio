@@ -214,19 +214,93 @@ async function batchDelete() {
 }
 
 async function printRoster() {
+  // Open the window synchronously so browsers treat it as part of the click;
+  // fetching first would lose the user gesture and may be popup-blocked.
+  const w = window.open('', '_blank')
+  if (w) {
+    w.document.write('<p style="font-family:sans-serif;padding:16px">正在生成名单…</p>')
+    w.document.close()
+  }
   try {
     const res = await usersApi.printRoster({
       role: filters.value.role || undefined,
-      class_id: filters.value.class_id
+      class_id: filters.value.class_id,
+      q: filters.value.q || undefined
     })
-    const w = window.open('', '_blank')
-    if (w) {
-      w.document.write(res.data)
-      w.document.close()
-      w.print()
+    if (!w) {
+      ElMessage.error('浏览器拦截了打印窗口，请允许弹出窗口后重试')
+      return
     }
+    writeAndPrint(w, res.data)
   } catch (e: any) {
-    ElMessage.error('打印名单失败')
+    if (w) w.close()
+    ElMessage.error(e.response?.data?.detail || '打印名单失败')
+  }
+}
+
+const classPrintVisible = ref(false)
+const classPrintLoading = ref(false)
+const classPrintRows = ref<
+  Array<{ class_id: number; class_name: string; student_count: number; teacher_count: number }>
+>([])
+
+function writeAndPrint(w: Window, html: string) {
+  w.document.open()
+  w.document.write(html)
+  w.document.close()
+  w.focus()
+  // Let the document layout before opening the print dialog.
+  setTimeout(() => w.print(), 50)
+}
+
+async function openClassPrint() {
+  classPrintVisible.value = true
+  classPrintLoading.value = true
+  try {
+    const res = await usersApi.classPrintSummary()
+    classPrintRows.value = res.data
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || '加载班级失败')
+  } finally {
+    classPrintLoading.value = false
+  }
+}
+
+async function printOneClass(row: { class_id: number; class_name: string }) {
+  const w = window.open('', '_blank')
+  if (w) {
+    w.document.write('<p style="font-family:sans-serif;padding:16px">正在生成名单…</p>')
+    w.document.close()
+  }
+  try {
+    const res = await usersApi.printRoster({ class_id: row.class_id })
+    if (!w) {
+      ElMessage.error('浏览器拦截了打印窗口，请允许弹出窗口后重试')
+      return
+    }
+    writeAndPrint(w, res.data)
+  } catch (e: any) {
+    if (w) w.close()
+    ElMessage.error(e.response?.data?.detail || `打印「${row.class_name}」失败`)
+  }
+}
+
+async function printAllClasses() {
+  const w = window.open('', '_blank')
+  if (w) {
+    w.document.write('<p style="font-family:sans-serif;padding:16px">正在生成名单…</p>')
+    w.document.close()
+  }
+  try {
+    const res = await usersApi.printRoster({})
+    if (!w) {
+      ElMessage.error('浏览器拦截了打印窗口，请允许弹出窗口后重试')
+      return
+    }
+    writeAndPrint(w, res.data)
+  } catch (e: any) {
+    if (w) w.close()
+    ElMessage.error(e.response?.data?.detail || '打印全部名单失败')
   }
 }
 
@@ -293,7 +367,13 @@ onMounted(() => {
         </el-select>
         <el-input v-model="filters.q" placeholder="搜索用户名/姓名/手机号" clearable @keyup.enter="load" />
         <el-button type="primary" @click="load">查询</el-button>
-        <el-button plain @click="printRoster">打印名单</el-button>
+        <el-tooltip
+          content="按当前角色/班级/搜索筛选打印；A4 双栏紧凑排版，约 60 人 1–2 页"
+          placement="top"
+        >
+          <el-button plain @click="printRoster">打印名单（当前筛选）</el-button>
+        </el-tooltip>
+        <el-button type="primary" plain @click="openClassPrint">按班级打印</el-button>
         <el-button type="success" plain @click="openCreate">新增账号</el-button>
         <el-button type="danger" plain @click="bulkResetPasswords">批量重置密码</el-button>
         <el-button type="danger" :disabled="!selection.length" @click="batchDelete">
@@ -391,6 +471,40 @@ onMounted(() => {
       </p>
       <p class="hint">{{ credDialog.hint }}</p>
     </el-dialog>
+
+    <el-dialog v-model="classPrintVisible" title="按班级打印账号名单" width="560px">
+      <p class="hint dialog-hint">
+        选择某个班级单独打印：A4 双栏紧凑排版，约 60 人 1–2 页；名单只包含该班师生。
+      </p>
+      <el-table
+        :data="classPrintRows"
+        v-loading="classPrintLoading"
+        border
+        max-height="420"
+        size="small"
+      >
+        <el-table-column prop="class_name" label="班级" min-width="200" />
+        <el-table-column label="学生" width="80">
+          <template #default="{ row }">{{ row.student_count }} 人</template>
+        </el-table-column>
+        <el-table-column label="教师" width="80">
+          <template #default="{ row }">{{ row.teacher_count }} 人</template>
+        </el-table-column>
+        <el-table-column label="操作" width="110">
+          <template #default="{ row }">
+            <el-button link type="primary" @click="printOneClass(row)">打印本班</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-empty
+        v-if="!classPrintLoading && classPrintRows.length === 0"
+        description="暂无班级，请先导入师生名单"
+      />
+      <template #footer>
+        <el-button @click="classPrintVisible = false">关闭</el-button>
+        <el-button type="primary" plain @click="printAllClasses">打印全部班级</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -421,5 +535,9 @@ onMounted(() => {
   color: #6b7280;
   font-size: 13px;
   margin-left: 8px;
+}
+.dialog-hint {
+  margin: 0 0 12px;
+  margin-left: 0;
 }
 </style>

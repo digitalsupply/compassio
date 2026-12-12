@@ -7,16 +7,21 @@ from sqlalchemy.orm import selectinload
 
 from app.db import get_db
 from app.export_service import ExportError, build_class_export, render_export
-from app.models import Assessment, AssessmentStatus, Class, User, UserRole
+from app.models import Assessment, AssessmentStatus, Class, ScaleDef, User, UserRole
 from app.schemas import ClassReport
 from app.security import require_admin
 
 router = APIRouter()
 
-# 班级报告可统计的学生量表；教师量表（teacher_ref）永不进入统计。
-_CLASS_REPORT_SCALES = ("mht", "mssmhs")
-# 允许的统计口径：all（合并，向后兼容）+ 单一量表。
-_CLASS_REPORT_SCALE_CHOICES = ("all",) + _CLASS_REPORT_SCALES
+
+async def _student_scale_ids(db: AsyncSession) -> list[str]:
+    """Every enabled scale whose audience is not the teacher self-assessment."""
+    rows = await db.execute(select(ScaleDef))
+    return [
+        scale.scale_id
+        for scale in rows.scalars().all()
+        if "teacher" not in (scale.payload.get("audience") or [])
+    ]
 
 
 @router.get("/classes", response_model=list[ClassReport])
@@ -32,11 +37,12 @@ async def class_reports(
     - `all`（默认，向后兼容）：合并 mht + mssmhs（任一量表完成即算完成）。
     非法值一律 400。
     """
-    if scale_id not in _CLASS_REPORT_SCALE_CHOICES:
-        raise HTTPException(status_code=400, detail="scale_id 必须是 all、mht 或 mssmhs")
+    student_scales = await _student_scale_ids(db)
+    if scale_id != "all" and scale_id not in student_scales:
+        raise HTTPException(status_code=400, detail="scale_id 必须是 all 或已启用的学生量表")
 
     scale_filter = (
-        Assessment.scale_id.in_(_CLASS_REPORT_SCALES)
+        Assessment.scale_id.in_(student_scales)
         if scale_id == "all"
         else Assessment.scale_id == scale_id
     )

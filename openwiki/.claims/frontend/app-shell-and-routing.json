@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:bff88866c128c6b27fd73254023ab4b9c1c422a4433ae33e8d6b89d5875ffbf7",
+  "claims": [
+    {
+      "id": "claim_aa68f646d26c460fb46ea068cb139774",
+      "statement": "The Vite build runs a TypeScript check before bundling, and the dev server proxies /api to the local backend on port 8000.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/package.json#L5-L9",
+          "version": "repo-lines-v1:sha256:d53081f2fbeb3d0c647b509b332ecd7ba974a22da8b629e275b785d03d1ea451:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2ZDgzMDkwYzZmYjkzNDYzYWQ0ZjJmODVmOGNhNTU3NmY3ZTg1ZTEyMWQ5NThhNTM3MThlMjFkOWY3NmU2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkYjc5Zjk3ZTU2Y2M3MTA4MDg2ZWYwY2Y1Y2MzOTNmNWRkNzBmYWI4Njg5ODE5ZDc1ZDNlMjE4ZWI1ODhmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc5YzQyZTE2YmNjMDU5M2VmOWRkNzIyNjRhMDFhYzA3ZjdlYmRjZTQxODI1N2JhNzE1YzViZjlkYzJlMDFlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYyMjdmMDM2M2Q5MjYyNzE5OWNiZjI5MThhOTBkYTdjODVmZDczZmQ5OTdmNzE2N2JjNjA0MzhkNTMyN2U3MiJ9"
+        },
+        {
+          "resource": "repo://frontend/vite.config.ts#L8-L20",
+          "version": "repo-lines-v1:sha256:a87226194ae0d8a1b2c7e7554a4a7af02c3aa5606fdc68cba78bcdf401843077:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDE2NjczNmQzOTZhNmE5NTYxNjA2MGZmNDI0NmEyY2E2YTk4ZjRmZGIzNzQ4MDViM2MxNmJjYjZjNWZmZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNDg0ZGMyNjU0MWU1YzNiMzY2YzhjYzM1MTIwZDc3MjhiNDY3ZDU4OTJkNDBmMjY2MzVkNjlmYjNkZDYyZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ZTI0NDc3MmNlNTY4Njc0NTNhZjRhYmJkYTIxZTI4YjQ2ZmY2MGRmNjljOGQ3NDM1ZDhlM2JmY2FkZTIzZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_089324455d754b069a4b2437c9b0df2f",
+      "statement": "The entry module registers all Element Plus icons globally and installs Pinia, the router and Element Plus with the Chinese locale.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/main.ts#L1-L21",
+          "version": "repo-lines-v1:sha256:35a0f2424ddda7f713669c52415fc8429cb2b96ea7a2708cf30548a8a52c5123:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZjNmODhkNTlhNTE3Y2UwYzAyODg3YjAzMGFjZGEwMjAxMzJlM2I0MGQ4NTk3MzUzNGMyNjM1MGIzMTU1NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDllZmRmYWVkYThjM2NjYTZjOGVjNDA5MmZlNjA5MDdjNzY5Njc3MTE1MDI0Yjc5NTRmMzdmNDk2ZjRjN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_839b58997e66414183dbef8ef6ebe61d",
+      "statement": "The app shell renders the header, an administrator-only critical banner, a router view keyed by full path, and the footer.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/App.vue#L45-L54",
+          "version": "repo-lines-v1:sha256:781b2c4e69cc070fbd1769d762f0c50aee7174849f75cbb8c6756a292d6e2dc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMTRhMDdiNmQwNWQ3NmFiZmEwM2VkZTE5MjZjMWUyZTc0NzI3MzEyNzlkODU4OGU4YzYzYzU2ODliNTAwNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MjI4NDBlZDVlYzU4YTM2MmYyMGI3MWI4YWViNjc1ZDdlZmI5NzQzOWM5MGMzZjYxNTVhZmVjNjUyODU5NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1YTQyMmI2ZjJmNTk2ODIzZDVkYWYwYTA5NjQ3MWUwODlhYTIzYzYwN2FiNDhlMDY5ZWQ4YWQwOGZjYTI2YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNTA1YTRkNjdiZmQ3NDZkOWFhNDhhYjAzZjQ5ZDc5OTEzNWMxYmE2MzZmNjU4Y2NlMDMwMDk0OTQ1YjNkYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5eb488afb5954b24a932e44883557232",
+      "statement": "Administrator sessions poll the notification endpoints every five seconds and stop polling on logout or unmount.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/App.vue#L16-L42",
+          "version": "repo-lines-v1:sha256:9a155e8441d5226091ecd6f2c7e30d4c1670f95a75c4278784580a8ee8f2ecf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MDU2Y2E3ZjhhOTgxODMyNjE1ZTJkOTNkZWUwYTUxMjBiOTczZDAzNGNjM2EyZDIyNzkyY2ZiZjk0OTdjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMGVmYWYyYWExODNhMTczN2RjMzk4NDA5MDVlMGRhZjZmZTA0MGRhNGU3YjA1MWViNTRiZWI3ZTZiYTU0NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMDFjNzEyMTcxNDE5YTY5MjM5YjQ5NjQ5Y2ExMjhhNzMyNzIwNmM4YWQ4NjFlYzU4MGQ3MjBhNGZjMGQ1YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ZTdhNjZlNTRkNjUwYmQwNzJhOGFkNDk0YjgwNTVlNzIyYmMxMmRhYjJhYzRkMDJiZDE3OTBiYTM4YmU4NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae2888c5b2994007aa4daff07c44ac85",
+      "statement": "Header navigation is derived from the authenticated role, and the header hides itself on login and password-change screens.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/AppHeader.vue#L13-L44",
+          "version": "repo-lines-v1:sha256:ddd1cc5d75be1d41d6cd767d8669e00684a294aa60ac9db2674b299e1d533734:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZjUwNWJmOTY3YjFiMjE2ZTYwN2FhZGJmNDU0MjY1MjcwM2IzMWZiMDIyYTkyMzA3NjZmYTE2NmU0ZWIyMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3ZWI2NmNmYzU2NmM4MTNhM2I0NWY1YzQ1MDdjMGJkYjU4NTQzYTg4NjMwM2E2ODZmZTU4YzU4NDA5ZTU2OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMDIwMWRkNjA1NTk1M2M1NzkxMTc4N2VhNDc1NTljY2QxMjZlODQyMTVlNDA1ZGE0ZGM5MzJmYWI3OGQ1ZDQifQ"
+        },
+        {
+          "resource": "repo://frontend/src/components/AppHeader.vue#L56-L65",
+          "version": "repo-lines-v1:sha256:10f4edcab4784dbbbbc0597fc4662241ef529eda3b52dd0967263a90ccdfc7b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMTRhMDdiNmQwNWQ3NmFiZmEwM2VkZTE5MjZjMWUyZTc0NzI3MzEyNzlkODU4OGU4YzYzYzU2ODliNTAwNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZmE5ZmMxZjY3ZmM3ZTcyYmYzMGY5MzAzNjljNDBhZWYxYjBhMzQxMTk5ZDMwY2JlNWYwYzNlNGJlYTUxODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NWEzNmZhMGE5NmI3ZDdjZjNlMDE1ZDc0YzE3MDZjODAwY2JlM2Q2MGVkMzNmOWZkOGJjNjI3OGMyMTY3OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNjQ2NWRlYTMyOWJmZDRmM2M2Y2IyOTZlMWRjMjJkNWFkMmQwYzg4Nzk5MzRiYmFjMzM2NGUwOGI3NWZiZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87c140bb16da402e9d768e1637f01791",
+      "statement": "Routes carry either a public flag or a single allowed role, role screens are lazy-loaded, and unknown paths redirect to the landing page.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/router/index.ts#L6-L104",
+          "version": "repo-lines-v1:sha256:8cfe1238e14af3c5238059fdeacda9b657dcc7ec91afa339e6b2882a430ad30e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYTg3NTQzZTkwMTcxNmU1ZDkxYjA2MGJkNTc4MGViMWMwYjM0MDY0N2MwNWIyNTA0MTAxNWQyOWM3M2JkN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2NThkYWI5NDRiYWFjNzBiZDMxZTk4YmU0MmNiNDE1MmI1YTI3NTljYmU3OGRiMmQyMzgyYmQ2MGZjMGMyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NzJlYWEzNWExZjViNzQ4Mjc0YjI0ZTM5NmU5MDkyNzdkYmNlMjY5YjJiZTQ0OWIwZTQ2OTE1Mzg4M2E0YWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a04d7429342145c19d7a5cafd6483184",
+      "statement": "The navigation guard clears a token/role pair that is not valid before doing anything else, which prevents the redirect loop caused by dirty local storage.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/router/index.ts#L106-L133",
+          "version": "repo-lines-v1:sha256:6f8c8a632021c4c829e329d52d113b2b7cf13594e6e278ef118df935509491ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNzNlNjhkNzBmZmNjMDE3Y2U0MDI4ZmM1MWRhNjY4ZjJhMjNiZTRmNjczODUxZjhjMGUwZDBjZGY4N2YyOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOGJkODUwYzNmMGI1ZjI4ZjI3NDY2OTE4MjQ1YWE3NTcwMjJmM2U5Y2Q3ODI5ZmQ4OWJiYzZjNmY2MzhhMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMjE2YjBmNTAwNzJkZDczYmQwYzIwMWZlMzk1NzhiMmRhNDhiYzc5M2U0MTgyY2UzNjI0MmViMGVkZTFhMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0be25cddf4d4b55a7b5a70475ae359a",
+      "statement": "The auth store persists the token and role under compassio_token and compassio_role and treats a session as valid only when both are present and the role is known.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/stores/auth.ts#L9-L43",
+          "version": "repo-lines-v1:sha256:cc4f418a576eb480d20095276ef373fab95a61e061d26c00c5e4cc6dbf522f45:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYTU0Mzc4NzgyNTcxZDE4ZDhiYmYwZjczNTczZmU4M2JhOGViOWI0M2Y2M2E3MGI2ZDMzMmZkY2Q1ZmQ3ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxM2Q5Y2JiMmQ3Mjg3MzJiMDhiNDFkNWI1ODk0Zjg2NGYxZjI2YzUyMTE3MTBmODhmMGM5OWZmODQzODYxZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ZGNlOGE2NjQ0OTAwMjBmYjM0ODc4ZDlkNTdmNDY2ZmMzYTNlZWI0YTllYWYyNzhlODI5NjM4MTkxM2IyZmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8915583587e54d3ca51153753af6ba38",
+      "statement": "The axios client injects the bearer token from local storage and redirects to login on 401 except for the login and change-password endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/api/client.ts#L3-L32",
+          "version": "repo-lines-v1:sha256:7b8429fb4a8e11a357c11e894f5d249659696a63d59c18bbf2efc6ba2a860b65:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZGJmMGI5MDA4OWZmOGZjMmRjZmI5ZTY0OTdiZGVmNjcwNDc0ZGJjYmRhZTc2Zjk4NjdmZTkzZjA2YzAwODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYzdjNGJkZmUxOWJhOTc3YWRjMDBjMGVlZTA0YjZhYzk5MjhjNzQyMDhlYTZmMGY0MGNkNGMyZjZkY2M4NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZTk1MGRjMjlmOWFlZWQ5NjE5Yzc5MGI2Yzk3NzYwMGE3NjMwNjIyNzc4YTRkNjFlZmNlY2MzMWEzOTVhZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26905b3ff4e14b5fa31aa6441c708777",
+      "statement": "The notification store derives unread critical alerts, competes polls by id, and plays a short beep when a new critical notification appears.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/stores/notify.ts#L11-L68",
+          "version": "repo-lines-v1:sha256:b7bfa57d1a5a2cc64b898f57ed4896788400ca7a17d4701def430d7a54eae339:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNzMwNjVhMDdmMTQxNzNiODgzNzYzYmY0ZTY3M2Y3NWY1MjEzOTJkYTk4ODhjZjQyMGVhYzNjN2QwNjQ0OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NzgyZmE5MDBmZTA3NjA3M2FmMjhlOTVhZjAxZWNlZDczMzRiYjhmOTEyZWQxMjAyYjQzY2NiZmQxODExZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMzcxNDgyYzhhYTA1NzA2NzJlZmQ4ZmEyMjA2ZWU2M2UzMWU0YjFjNDhlZjc0ODU3MzQxYTgyNDg0M2JjY2IifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T13:48:15.878Z"
+  }
+}

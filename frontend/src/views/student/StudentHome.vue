@@ -91,7 +91,16 @@ function resume() {
 }
 
 function responseTypeLabel(t?: string) {
-  const m: Record<string, string> = { binary: '二选一作答', likert: '五级程度作答', choice: '多项选择作答' }
+  const m: Record<string, string> = {
+    binary: '二选一作答',
+    likert: '五级程度作答',
+    choice: '多项选择作答',
+    likert3: '三级程度作答',
+    likert4: '四级程度作答',
+    likert4_freq: '四级频率作答',
+    likert5: '五级程度作答',
+    likert6: '六级程度作答'
+  }
   return m[t || ''] || '逐题作答'
 }
 
@@ -113,12 +122,18 @@ onMounted(() => {
       <template #header>
         <span>可用量表</span>
       </template>
+      <p class="scale-hint">
+        量表由学校按你的学段自动匹配：综合筛查覆盖多个维度，专项筛查聚焦抑郁、焦虑、压力等单一主题，可按需完成。
+      </p>
       <el-skeleton :rows="3" animated v-if="loading" />
       <div v-else class="scale-list">
         <div v-for="scale in scales" :key="scale.scale_id" class="scale-card">
           <div>
             <h3>
               {{ scale.name }}
+              <el-tag size="small" class="tag" :type="scale.item_count >= 50 ? 'primary' : 'info'">
+                {{ scale.item_count >= 50 ? '综合筛查' : '专项筛查' }}
+              </el-tag>
               <el-tag v-if="scale.completed" type="success" size="small" class="tag">已完成</el-tag>
               <el-tag v-else-if="scale.in_progress" type="warning" size="small" class="tag">进行中</el-tag>
             </h3>
@@ -178,6 +193,12 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+.scale-hint {
+  margin: 0 0 12px;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.6;
 }
 .scale-card {
   display: flex;

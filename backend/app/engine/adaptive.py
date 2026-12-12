@@ -54,13 +54,17 @@ def _risk_weight(scale: dict, sub: dict, answered: dict[int, int]) -> float:
     if scale_id == "mht":
         # raw score approaching 8
         return min(total / threshold, 2.0)
-    if scale_id == "teacher_ref":
-        # higher is healthier; risk when mean is low
-        mean = total / len(answered_items)
+
+    mean = total / len(answered_items)
+
+    # Direction comes from the scale/factor config: generic scales can mix
+    # directions (SDQ's prosocial factor is healthier when higher).
+    scoring = scale.get("scoring") or {}
+    factor_cfg = (scoring.get("factors") or {}).get(sub["key"]) or {}
+    direction = factor_cfg.get("direction") or scoring.get("direction", "score_high_is_worse")
+    if direction == "score_high_is_healthy":
         gap = max(0.0, threshold - mean)
         return min(gap / threshold, 2.0)
-    # mssmhs
-    mean = total / len(answered_items)
     return min(mean / threshold, 2.0)
 
 

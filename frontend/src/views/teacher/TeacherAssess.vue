@@ -36,12 +36,31 @@ function done() {
   router.push('/teacher/reports')
 }
 
+function responseTypeLabel(t?: string) {
+  const m: Record<string, string> = {
+    likert6: '六级程度作答',
+    likert5: '五级程度作答',
+    likert4: '四级程度作答',
+    likert3: '三级程度作答'
+  }
+  return m[t || ''] || '逐题作答'
+}
+
 onMounted(load)
 </script>
 
 <template>
   <div class="page">
     <h2 class="page-title">我的测评</h2>
+
+    <el-alert
+      v-if="!sessionId"
+      type="info"
+      :closable="false"
+      show-icon
+      title="教师端仅提供教师自评量表；本班学生的量表结果请在「本班学生结果」中查看。"
+      class="role-hint"
+    />
 
     <div v-if="!sessionId">
       <el-skeleton :rows="3" animated v-if="loading" />
@@ -50,7 +69,7 @@ onMounted(load)
           <div>
             <h3>{{ scale.name }}</h3>
             <p class="desc">{{ scale.instruction }}</p>
-            <p class="meta">共 {{ scale.item_count }} 题｜{{ scale.response_type }}</p>
+            <p class="meta">共 {{ scale.item_count }} 题｜{{ responseTypeLabel(scale.response_type) }}</p>
           </div>
           <el-button type="primary" @click="start(scale)">开始测评</el-button>
         </div>
@@ -75,6 +94,9 @@ onMounted(load)
 }
 .page-title {
   margin-bottom: 20px;
+}
+.role-hint {
+  margin-bottom: 16px;
 }
 .scale-list {
   display: flex;

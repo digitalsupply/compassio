@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7fe0a172732a49b81427228708f1dba1ace33e0b4458bf1fecff600ccc109cbe",
+  "claims": [
+    {
+      "id": "claim_f4f2e4f0df9644ca9b1088fd65922751",
+      "statement": "A GitLab push webhook is accepted only when the token matches the webhook secret and the event is a Push Hook.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/04-eventlistener.yaml#L28-L39",
+          "version": "repo-lines-v1:sha256:967c06b7117bd97137cddae0bca1553daf370ab6bf7be7e911be22e1bfed0db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyOWYxNGFiYWI2NTQ2ZGQ1MThiMjFmODgwNGQ4NDk1N2Q4YjkxMjFkYWFiYzliOWEyNTA4MzVlMzZmMWYzODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NjgxOWY1YWM2Y2IyNDNmYWU2MjI5MGViYWNhMDFlMmFmMTY3OGE0ODk3NWEyYjU2OWJiMGM1ZGJkMTkzNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ODBlNWVhNmUxMGRiNTI5ZWJjOGNlZDQyYWI2M2I4YWY0NTNjY2U1ZDNkMjQ3MDM3ODZiM2RlNDk5NTcwZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2YzA1ZjJhNzY2MWM1MTM1OGNlNzFlNWViYWJhYjQ3MWM5MDgwMjIwMDYzM2Y1ZjU3NGU5OGQzMDBiODIwMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_761f53c3ce704b4497d8fdd2f0135b38",
+      "statement": "The CEL filter only restricts the webhook to Push Hook events on main; build-path detection moved to the pipeline's diff-based check-changes task to avoid GitLab's 20-commit payload limit.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/04-eventlistener.yaml#L33-L49",
+          "version": "repo-lines-v1:sha256:48f009d65d0a5553ac979a83a921980d26437b7c1200981ae6214813eb11021b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNjNmNDljMDhjNjM5Y2RjZGQ4MWEyZjQyOThkYWRlMjYyOWVhMTkwYTFmNDU2MTgwNWExYzU0NjNhZDljODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NGE4YjJmMDdhYzcwZmU4MTE2YTc3ZTUxNDhhMzRiNTQ2ZmIxY2EyYzQyMmZmOTg3NWI5MjEwZmIwZjA5ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwYTA2ODQwNmFhNDc0ZDM0Y2MyMjQ1NDg4MjhmZDEzODMxNmU3ZjM5NDkzMWFiNTM5MGE5MmQ2ZTU2ZjQ3MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZmFmNzEyMzYyNDZhZmZjYTczMTI5NGZjNjBjZjRhYmUwYzc5MGJjODA1ZDY4MDk0Mjk3YzU0NTgxYTI5NzgifQ"
+        },
+        {
+          "resource": "repo://cicd/08-check-changes.yaml#L1-L12",
+          "version": "repo-lines-v1:sha256:77422e7ffcaa043894b9cf78e94743233dfde83e20505dad4a868cb2592611c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNTljYjI2MjM2YTlkYjU2MmQyMDM1ZDg5NzNjMDgxMDI4MjlkNGFkZmM0YjUzNDhlMjY3MzJiNTVlMzNhZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNmY0ZGRhM2VhZWMwMzBmNTUyODI4MWFlYjI1OGRmYzRiOTAyMDhlYjllNWRiZDkxZGJlY2EzMWRiZDFhNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYzU2NGZkODllM2MyZjZjNjNmOTI0MzZhOGQ3MWQ4OWRiMjI3NDUxYmRhYTgwNzMyNGFmNTI0N2U5MzQyZmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a84e42ecf9a04448808850fbb37c3cf4",
+      "statement": "The trigger template creates a PipelineRun whose image tag and revision are the checkout SHA and which also carries the previous tip as git-before for diffing.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/03-trigger.yaml#L10-L18",
+          "version": "repo-lines-v1:sha256:97a93a93f71211dec9b10d2bfe66ee8ca286b70ef1a0b2d9f8d4999963678eda:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc3Yzk1MTljM2E2MGFmYTZiMzZkZDMyNzAzYjdlODA5NmIxMGQ3YzkyMGY5YmEzNTU3MjUwMjNmYzBkNjMyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGZhZjVlNGU2OTA5MmIxMzc3MTQyMWRkOGU0YmExODRkOWEzYzZkMmQ1NGRmM2E5Y2M3YWI1MDA3NDUxZmU0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYwYmZkNjg2MDMyYTMxODY1MzQxM2FiMzIzMWYyMDFiMWI5YTkzOWE2ZDBiNTBjMDhlNmIxNTNmNWQ3ODdmYiJ9"
+        },
+        {
+          "resource": "repo://cicd/03-trigger.yaml#L38-L53",
+          "version": "repo-lines-v1:sha256:24c157e2af79b688ec9a9336ef4158a010f51a1740efac8f56b77c4d4546270d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzY2MwOGU3MWI1YzVmMDkyYjlhNzJiZTZiOTU5ZjZiMzNiZGFjMThlMmQzYTdhMWI1NzU2ZTBjY2UxMmU0ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYjU0ZDQwNzZkNmMxNTFhNmMwMTgyNjExNGEzZDQ5N2E4NjJmNGQ1MTlhMTRlNmMwNWM0NTVjMWFiMWViZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMWUwZDAxMTExMGQ4MDhjNTQ3MzAzZDJkZmNlYzE5MGIwN2JiMDIyMmNkMDI5YjhiNmMyMTU4MDU5NDY4MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YmUzN2M2OTFkOTM0ZDRhZGQzMWIxZDlkMjY4NTBkZWFhNmUxN2RhODczZmZiZDhjNWE5ZTM2ZWI1NDRlY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1ad5b5258cf482abb987a621a7d7e0c",
+      "statement": "The pipeline clones once, runs check-changes, conditionally builds backend and frontend in parallel, and promotes only after both builds succeed.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/02-pipeline.yaml#L33-L110",
+          "version": "repo-lines-v1:sha256:18e057d05ec6a54783888bb2af9f10fafe32e18767c04a9e75242fe75a8f2749:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNDY4NzMwY2Y2NmFhMTMxOTkyNDFiZTJkYmFkNTFiNTRjYWJlZDk5ZjRhM2MzYzczNjdmYzllYWMxZmQxNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZDU2ZTczN2E2OGRhZDhjMDkyY2JjNTFiNjMwMjM5ZTEwNmRjMzU5ZWQ3M2ZiZDY3MDJhZGM2MGQ0ZWRkMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYmFiNTBmNDNjNTQ1NjkxMzE0NzQ3ODc3ZDg5MDc5MDA5NDExMzk0N2E5MWM3YTYxODJmODRhYzE5MWJiYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ODM0MWQ3YTE2MGI4Njg5YWE5OWQ4YmVkODJkMmYxNDMxZjRiNWNlMGE5ODg0MmQ4YmQ5YzBmZDlmMTJlNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eeb731f3138749488ebb9fdb33156be1",
+      "statement": "The build task mounts Harbor credentials and merges the Harbor CA into the trust store before running buildctl against the cluster BuildKit daemon.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/01-tasks.yaml#L112-L140",
+          "version": "repo-lines-v1:sha256:b2a339d43f2efddacf2afbe6dd94716c82eb87e7d97bf36a791e516dc85189d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMTRkZmVhNjc0ODVmNTdmNWUzODBjMDQ4ZWQyZTJkNjlhZjg0ZGUyYWZiMTdlNzRmNmQ3Y2FlMjA0YWQwMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMGJjNjNiNjBhZDY0M2NhMWNiYzRjNGYyNjc0ZGQwMDFkYjJjODNjM2NhNWFmMDk0ZTI3ZmNkZWVhM2Q0YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMGQwYjAyZGZiNThhOGJiODdjYzBlNzg2ZjRhZDRlNmE0N2RhMTU1MGQxMGRkM2VkYWEzNGQ3OWQzYzBiZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMTY3M2NjMTRhYWUzYzBkYTAwYWU5Nzk2NTkwZDQxMTVjZGY1YTY5ZDBhZmQ4NzdiNTllMjkwN2NhMTI2ZWEifQ"
+        },
+        {
+          "resource": "repo://cicd/01-tasks.yaml#L141-L149",
+          "version": "repo-lines-v1:sha256:13751966172ac106ba265780d6adb7a0ba89125cbc7d9881de3555eed03f11df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZlMWY5NWJiMTdjMWU4YTA4ZjFjZDE2NjA5OWZiNWU5NjliZTdmOGZjZGJjZGI2MmRiMDZiMzVkNjFmNjNiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUyMTNlMDA1NjFlMTE3OTgwNGJhYzI5NTMzOTFiYWYwZmNlZjhmMmM0ZTMxZmEzNjk4M2JhMGRkMDcwNTY1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFiNjY2NTI2MWY3ODdjNzYzMmMxYWMxZmEzZDc5MzYwOWQ0YjhjZDI3M2M0ZjVmYmVkNjNmODlhNzQzNWEzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzYyNjg4ZWZiMDlmYTU0ZWU5YmZlNTliMmFmNjJlYjFhZGY1ODdmOTc4ZjZmNTk4NDBjNWFkZmQ0MzQ0NGQxOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_50b82ae7af5f48e58793910e113e839e",
+      "statement": "BuildKit is configured with Docker Hub mirrors and the Harbor registry CA, and runs as a single pinned replica with cache preparation init containers.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/06-buildkit.yaml#L11-L17",
+          "version": "repo-lines-v1:sha256:43ddd48a500019730e7e0ff46f9b3bae03950218896b4b2272afade3581d7516:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE4MjZjOTQ3NzM2YjdkOGVkMTJiNzdhMjExOWI5MTdmNTkxYmNmMzcwYTQ0ZjQwMTFiNGFlZWE3MmJiYzJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA3ZWFkZmU4YTczMTg5YzQ2YjlmMDU4NTkxZWM0ZmRkOTgyZWYxZWE1MDk2NGM5OTRmMzcwZWViYWE4NDI1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmVhMjEyMDI3ZDllMjFmYTUzZGEwNGYyMDBkNzFjNzFmNThjMjBiN2JjNTRmY2YwNmUxYjgyMTZlMmU1YmQxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIxNmU0Yjg5YmQxYjQ5YTMzMWEzOTZmNTJiZGNjMjZiNTI2NGM1ZWNhOTQwYTg1NDAyZTkyMTkzNmMyOTNmYiJ9"
+        },
+        {
+          "resource": "repo://cicd/06-buildkit.yaml#L27-L67",
+          "version": "repo-lines-v1:sha256:0edc4e3db06f10a747a722b21749e39061b4f282a7788b0a213154ba7193b950:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYmM5N2Y1MjQ4ZjBhZmJlNTcwMzgzMDU5ZDhmOThkMDQ3YWIwNzg3NTlkMjk4ZTIxMTVlOTgyOWU4YzcwMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZGI1NjU0MGE4MDU0NjJlYTliOGVkNDIxNTY2NjdlYmNhZTQ3YmZmYmE5N2VjNDk2MjQ1MTkwZTU1ZjE3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ZGNiNjI4NzQyNzUyOTFjMmNhODFlNjBjY2IwODI1ZjU1ODA3Yzk4YzgyZTg0MGM5ZGU2MTY2YmI3ODA4YzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8453430a15a94354a8963ca1f72920e5",
+      "statement": "Promotion rewrites every newTag line in the prod overlay, commits only when the file changed, and pushes to the GitOps repository main branch.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/01-tasks.yaml#L68-L84",
+          "version": "repo-lines-v1:sha256:a4aaee70ecab160708242be05063944eb5b2eef1cd04539a55b174d1176acace:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzN2ZhNTJkNTJmODk2NmE3MWRhZmE4ZmU5YTBiMDk0MTBiOWM5NGU3NmU0NDI0MWI1MTdjM2U3NmZiOWU1OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YmZmMmVjNjg0M2UzOTBlMmE3ZDEyYmE5NTBiNWFkMDRjNGVmNzI1ZjFmYjYyODkwOTYzYzA5MDNjZmYxN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNzE2ZWRjMjk5YzRhZGRhNjg0MjMzMzA5ODdhNmEyZDYwM2JkNDFhYjQ5ZDczYjdjZDczN2MwOWUzMjM3YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNzUwMTcyNmRlY2M0NjllN2MwNGU5NjQzZDA1MjVkODM0ZTI3NzY5Y2VlNGE5MjQ0N2ZjZjRiYTRkMjQ1NGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_801186a53fbc4407a6d0781e9ba45916",
+      "statement": "Argo CD syncs the GitOps prod overlay automatically with self-healing enabled and pruning disabled.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/05-argocd-application.yaml#L8-L24",
+          "version": "repo-lines-v1:sha256:03206b95293646d85ceacf41ac6b5fb17c86dc1ffcc92c296d3cc4b34d1b119e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MmY5Nzg3OWJjY2E4NWIyZThjZjE1YmJhZGY3YTg4ZGY1MWE3NjZiODA0MGU0OTBhNjk1NzVjMTQ4N2E2Y2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczYmQ4NWFlMzJhMzQ5OGM2NjE0MjBkZDc1ZGZmMjc5MjE1NGI3N2NkOGFkMGVjZGE4MTVhODRhZDIzNGU1NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68476a77b0784df6a263aa92cff32b8d",
+      "statement": "A daily CronJob deletes finished PipelineRuns older than the retention window while skipping unfinished and keep-labelled runs, relying on garbage collection for dependent resources.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/07-cleanup.yaml#L113-L143",
+          "version": "repo-lines-v1:sha256:867bfc29ffcbe6ef9e16acb7f99bba7e2426d4c85cea09eb09d201282f8289cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZTlkYTYwYzRlZDcxYmE3ZWZlOWI5ZWEzNzFjMmJlODZhYzQzMmE4YTExNjg3YjE0ZGI5YzEwNDE4MzQ5MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMmQzNDI0NTZjYWY3MWI3ODY0NjI1OTdiMDQzMTk5MTc0M2M0NTA5Yzc4Y2I0MjQ4MzNhZjJmZTgzMjk0ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NmI2ZjYxZWFmNTgwZGVkMzM5OTI1ZGE1NTg4YjUyNzY0NTA2OGIzZmNkYjhkYjdlZGE4MGQzN2Q0OGQ3MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMzZmMDg0NTJmMmY1MTQ3M2ZjNTViNDMyMzM4Y2Q0NzNkNzliNmY3YTQ2ZTg0ZWFlZmZjZmQzY2RhYWU3OWUifQ"
+        },
+        {
+          "resource": "repo://cicd/07-cleanup.yaml#L145-L156",
+          "version": "repo-lines-v1:sha256:e9d15bbf304fef2cc0d4b2e78e8a181cf89e99de5184b6c4ef507b70f2ffde71:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDQ0MjdlMmJjNWQzM2U2NzFiMTU3ZmFhYjAzNDdjYmZlYjYxYjI3NGI5YjcxMTZjZTkzNjM1MThiZWNlN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MTVjYzJjZTllMjM0MjhiMjUwZjRiNGExMWJjYjgxNzQyMDE5YjljMWJlZWFjZWM3ZWU0YmEzYTFmZTRmMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMDBhZTI3NDg3N2IzM2I2MzRkMjJmZGUwMGY5ZDI2NDZlZWQxNTQyZmZmNDkwMjVhMmU5MjBkZmJhMTRjMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZTAwZmFmZmI4YTdjYjM3MmE5NDIxY2M4NmNkMjJlMmY2ZDFmNjA2Yzg2NjM2OWM0YWExMGY3ZWU1ODdiYzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75f2fef73da84761877761a1c376a64e",
+      "statement": "Application Dockerfiles pull base images from the internal Harbor project and use Chinese package mirrors to remain buildable without external registries.",
+      "evidence": [
+        {
+          "resource": "repo://backend/Dockerfile#L1-L21",
+          "version": "repo-lines-v1:sha256:7be091e0435698c13135633f11be9e00b9de70e115fb2af6fb8825a3699f3a1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTZjYTAwYmNkYjhmYjQ5ZTA0MTgwZTA2MzQ0NDZmZTU3NWI5MDJiZTg0M2MxMjA0ZTA2NjZiZDdkYzY3MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NDg5YjZhOWJmZWY5NDc5ZGQ4M2UwMmNiNjEyYzdiMThlNGRlNzdlMWY5NWEzYWUwOGU2MmZlYTZkOWEzOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NDdiYTFlNmEyYmNjMTg1YzE3OGVjY2E2NGIxN2E5NGJkZjkyNGQ5NDUzNWI3YTIzZWFhYmUyZWQ5MDI2MzUifQ"
+        },
+        {
+          "resource": "repo://frontend/Dockerfile#L1-L18",
+          "version": "repo-lines-v1:sha256:acbb9452d134a6eb401c42b185feb5cafd489a6d851cd650304599737a0e719b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmODg5NTQ3NGI3Mjc3ZjZmMzAyZmY1YmRkMGMxOTY0ODA1MGJhNjYwMmY2ZjMwZWQ4Mzg2MzlhZjRkODczYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTA5OTBkYzMwNzI2ZDRmMmJmN2E3ZjA1YWQ1YjJhZDI5NjFkNGRjYmIwZTEwY2Q4NTMxYTM0NjY5N2RiY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkZDcwMjYzMmQ5NWY1NmNiOGE1MGM1ZWJjYzc5MmE5ZDM1YmU1YzNjMjIxODc4MjNjYTZkZGVkNzJlNmM1YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e7e60c5e6374eaab3b8d78f41df783d",
+      "statement": "The check-changes task caps its changed-files result at 1200 bytes and its reason at 200 characters because Tekton's termination message limit is 4096 bytes.",
+      "evidence": [
+        {
+          "resource": "repo://cicd/08-check-changes.yaml#L148-L156",
+          "version": "repo-lines-v1:sha256:ba8660a2672a6441adeb32d648bdce2a6752f09a5f7ae6f0b9ccd13f7e531215:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRmNjFmOTVjZTY5ZDY5NDIyM2I0NjlhNWVkOWZlMmMxZmE1ZjZlZjNmNTg0YmVmYzkyYTcyODdiNmQyOGJmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFjOWUxNGQ0ZWMxOTRiZTU3MDYyZTg2Mzk0ZWI4NTRkMDQyMWVkMTM2NjljMzRlZmFkY2UxYTMzNzU2NDYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI4MTlhNjA1YjYyMTE3NWNlNDE0MTY1ZDYzNTcxMzExOThlOGEyMTA1YWMwZWQwZmEwNWQ2OTEwNjVkZTA4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY2MTU5MmQwMTJhZDM4MDcxMjExNWQ3Y2M3NzRjNDgyYmQ4NGZlN2QzMDI1NjZiOGFkMDg1NDVjNjRjZmI2MSJ9"
+        },
+        {
+          "resource": "repo://cicd/08-check-changes.yaml#L74-L100",
+          "version": "repo-lines-v1:sha256:7abc4c11a836023160f1ec5a9d466262e08ea265014d663411f223bc09286123:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5N2UxODBkNjZkNDAzNTc5ZTg1YzMwY2ExMTE2OTlkMjI1ZmNjNzQ1ODliN2RlN2M5NjY1ZGVkNDU0YzAyOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MjVhNmYyYjNhOGZkZjcxMjZkNTRiZmYyZWIzMzM2NWY4YTcxZDFiZjNkMThkNzljMGI4YzJkYjFhYTU0YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNmVjZDQxY2ZiNjc0YzAwMjE5ZTIwMDQ5OGRhN2I2OGRiZTg1NmEwYTUxYmEzNGNjMTA2NTJkYWViMGFhOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYTkxODZmNDYwZDE1YTcwY2NkMTFkODdhYjI0OTI3YzJkMmUwMmY2YjZkYjA3ZDhiMDkyYzA5M2Y0MzYyYTMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

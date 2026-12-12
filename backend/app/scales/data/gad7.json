@@ -1,0 +1,72 @@
+{
+  "id": "gad7",
+  "name": "广泛性焦虑障碍量表（GAD-7）",
+  "origin": "Spitzer, Kroenke, Williams & Löwe (2006)",
+  "version": "1.0",
+  "audience": ["junior", "senior", "college"],
+  "response_type": "likert4_freq",
+  "options": [
+    {"value": 0, "label": "完全不会"},
+    {"value": 1, "label": "几天"},
+    {"value": 2, "label": "一半以上时间"},
+    {"value": 3, "label": "几乎每天"}
+  ],
+  "instruction": "在过去两周里，您有多少时候受到以下问题的困扰？请根据实际情况选择最符合的一项。",
+  "items": [
+    {"id": 1, "text": "感觉紧张、焦虑或急切", "subscale": "anxiety"},
+    {"id": 2, "text": "不能停止或控制担忧", "subscale": "anxiety"},
+    {"id": 3, "text": "对各种各样的事情担忧过多", "subscale": "anxiety"},
+    {"id": 4, "text": "很难放松下来", "subscale": "anxiety"},
+    {"id": 5, "text": "由于不安而无法静坐", "subscale": "anxiety"},
+    {"id": 6, "text": "变得容易烦恼或急躁", "subscale": "anxiety"},
+    {"id": 7, "text": "感到似乎将有可怕的事情发生而害怕", "subscale": "anxiety"}
+  ],
+  "subscales": [
+    {"key": "anxiety", "name": "焦虑症状", "item_ids": [1, 2, 3, 4, 5, 6, 7]}
+  ],
+  "scoring": {
+    "method": "generic",
+    "direction": "score_high_is_worse",
+    "aggregate": "sum",
+    "total": {
+      "bands": [
+        {"max": 4, "level": "normal", "label": "无或极轻微焦虑症状"},
+        {"max": 9, "level": "mild", "label": "轻度焦虑症状"},
+        {"max": 14, "level": "subthreshold", "label": "中度焦虑症状"},
+        {"level": "high", "label": "重度焦虑症状，建议尽快转介专业评估"}
+      ]
+    },
+    "factors": {
+      "anxiety": {
+        "bands": [
+          {"max": 4, "level": "normal", "label": "无或极轻微"},
+          {"max": 9, "level": "mild", "label": "轻度"},
+          {"max": 14, "level": "subthreshold", "label": "中度"},
+          {"level": "high", "label": "重度"}
+        ]
+      }
+    }
+  },
+  "risk_rules": [
+    {
+      "id": "gad7-high-total",
+      "severity": "high",
+      "condition": {"total_score_gte": 15},
+      "message": "GAD-7 总分≥15，提示重度焦虑症状，需重点关怀与专业转介"
+    },
+    {
+      "id": "gad7-moderate-total",
+      "severity": "info",
+      "condition": {"total_score_gte": 10},
+      "message": "GAD-7 总分≥10，提示中度焦虑症状，建议持续关注"
+    }
+  ],
+  "license": {
+    "type": "free_to_use",
+    "note": "GAD-7 可免费用于临床与研究，无需授权；本条目采用公开中文版措辞，仍建议使用前由心理老师核对原版。"
+  },
+  "sources": [
+    "Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. Arch Intern Med. 2006;166(10):1092-1097.",
+    "中文版 GAD-7 在青少年群体中的信效度研究（公开文献）"
+  ]
+}

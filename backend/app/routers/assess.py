@@ -16,7 +16,7 @@ from app.engine.conclusion import generate_conclusion
 from app.engine.risk import evaluate_risks, should_notify_admin
 from app.engine.scoring import score_assessment
 from app.llm.service import resolve_provider
-from app.next_cache import read_next, schedule_prefetch
+from app.next_cache import read_next, schedule_prefetch, wait_inflight
 from app.observability.metrics import (
     assessments_completed_total,
     assessments_started_total,
@@ -38,6 +38,7 @@ from app.models import (
     User,
     UserRole,
 )
+from app.scales import scale_order
 from app.schemas import (
     AnswerRequest,
     FinishResponse,
@@ -66,16 +67,20 @@ async def _get_scale(db: AsyncSession, scale_id: str) -> ScaleDef:
     return scale
 
 
-def _can_access_scale(user: User, scale_id: str, payload: dict) -> bool:
+def _can_access_scale(user: User, payload: dict) -> bool:
+    """Audience-driven eligibility.
+
+    Teachers may use scales whose audience contains ``teacher`` (currently the
+    teacher self-assessment); students may use any scale whose audience contains
+    their class grade level; administrators use none. This replaces the former
+    hard-coded ``mht``/``mssmhs``/``teacher_ref`` allow-list so new instruments
+    only need a JSON file.
+    """
     audience = payload.get("audience", [])
     if user.role == UserRole.TEACHER:
-        return scale_id == "teacher_ref" and "teacher" in audience
+        return "teacher" in audience
     if user.role == UserRole.STUDENT:
-        if scale_id not in ("mht", "mssmhs"):
-            return False
-        grade = GradeLevel.JUNIOR
-        if user.cls:
-            grade = user.cls.grade_level
+        grade = user.cls.grade_level if user.cls else GradeLevel.JUNIOR
         return grade.value in audience
     return False
 
@@ -86,9 +91,7 @@ async def list_scales(
     user: User = Depends(get_current_user),
 ):
     result = await db.execute(select(ScaleDef))
-    scales = result.scalars().all()
-
-    # 一次性取回该用户的全部测评，按量表聚合完成/进行中状态（问题 2）。
+    scales = sorted(result.scalars().all(), key=lambda s: scale_order(s.scale_id))
     assessments = (
         await db.execute(
             select(Assessment).where(Assessment.user_id == user.id)
@@ -114,7 +117,7 @@ async def list_scales(
     out = []
     for s in scales:
         payload = s.payload
-        if not _can_access_scale(user, s.scale_id, payload):
+        if not _can_access_scale(user, payload):
             continue
         entry = stats.get(s.scale_id, {})
         out.append(
@@ -143,7 +146,7 @@ async def start_assessment(
     user: User = Depends(get_current_user),
 ):
     scale = await _get_scale(db, req.scale_id)
-    if not _can_access_scale(user, req.scale_id, scale.payload):
+    if not _can_access_scale(user, scale.payload):
         raise HTTPException(status_code=403, detail="无权使用该量表")
     # 断点续答：同一量表已有进行中的测评则直接复用，避免重复开测
     existing = (
@@ -219,6 +222,19 @@ async def get_next_item(
             source = cached.get("source")
             used_cache = True
         # else: stale entry -> fall through to recompute
+
+    if not used_cache:
+        # Backstop for fast users: if the prefetch is still computing the next
+        # item, await it instead of issuing a second (duplicate) LLM call.
+        # The payload is validated exactly like a cache hit below.
+        pending = await wait_inflight(id)
+        if pending is not None:
+            pending_item = pending.get("item_id")
+            if pending_item is None or pending_item not in answered:
+                chosen = pending_item
+                transition = pending.get("transition")
+                source = pending.get("source")
+                used_cache = True
 
     if not used_cache:
         provider = await resolve_provider(db)
@@ -319,10 +335,16 @@ async def _maybe_create_notification(
     db: AsyncSession, assessment: Assessment, flag: dict
 ):
     user = await db.get(User, assessment.user_id)
+    # Admins see the instrument's display name, not the raw scale id
+    # (e.g. "PHQ-9" rather than "phq9") for every scale in the catalogue.
+    scale = (
+        await db.execute(select(ScaleDef).where(ScaleDef.scale_id == assessment.scale_id))
+    ).scalar_one_or_none()
+    scale_name = scale.payload.get("name", assessment.scale_id) if scale else assessment.scale_id
     title = f"{flag['severity'].upper()} 预警"
     body = (
         f"学生 {user.real_name if user else ''}（班级：{user.cls.name if user and user.cls else '-'}）"
-        f"在量表 {assessment.scale_id} 命中规则：{flag['message']}"
+        f"在量表 {scale_name} 命中规则：{flag['message']}"
     )
     severity = (
         NotificationSeverity(flag["severity"])

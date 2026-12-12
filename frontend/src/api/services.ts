@@ -100,8 +100,17 @@ export const usersApi = {
     client.post<{ username: string; temporary_password: string }>(
       `/admin/accounts/${id}/reset-password`
     ),
-  printRoster: (params?: { role?: string; class_id?: number }) =>
+  printRoster: (params?: { role?: string; class_id?: number; q?: string }) =>
     client.get<string>('/admin/accounts/print-roster', { params }),
+  classPrintSummary: () =>
+    client.get<
+      Array<{
+        class_id: number
+        class_name: string
+        student_count: number
+        teacher_count: number
+      }>
+    >('/admin/classes/print-summary'),
   bulkResetPasswords: (data: {
     role?: string
     class_id?: number
@@ -132,6 +141,8 @@ export const reportApi = {
 }
 
 export const teacherApi = {
+  scales: () =>
+    client.get<Array<{ scale_id: string; name: string; item_count: number }>>('/teacher/scales'),
   classSummary: (scale_id: string) =>
     client.get<TeacherClassSummary>('/teacher/class-summary', { params: { scale_id } }),
   classResults: (scale_id: string) =>
@@ -155,6 +166,7 @@ export const llmApi = {
 
 export const scalesApi = {
   list: () => client.get<ScaleDefOut[]>('/admin/scales'),
+  sync: () => client.post<{ added: string[]; total: number }>('/admin/scales/sync'),
   reload: (scale_id: string, file: File) => {
     const fd = new FormData()
     fd.append('file', file)

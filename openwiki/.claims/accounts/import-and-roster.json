@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f96fbacc8d4f7cf470255a0503fa6e4cdb525dd464b39d6ce0d88df135c39659",
+  "claims": [
+    {
+      "id": "claim_61efbeb095064ee3abb445e3db41dfef",
+      "statement": "The import API exposes an unauthenticated CSV template download plus admin-only preview and commit endpoints for teachers and students.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L191-L225",
+          "version": "repo-lines-v1:sha256:2ae845217d1f54f1b6462fb03dea806cfd77bc2d13fdac9e3db91e4e70f1e5c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ZGQ0MzE4MjM1NDM5YjhmNDM2YTUxOTNiYWVhY2ZiMTYxZDhmNmRmN2E5Yzc5YTZkOWNlMzY5MDkxYmM5NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MGFlN2RlOGI0ZDUzNDBhZWEzOTgxOWQ5Mjg2NjI0OWNkNzI2N2I0M2Y4MmU4OTViZTI4NmNmMzVjNTUzZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YmIxYzBhMmIyMTkwMzllNTcxYzhhNjAxYzZlMThjNTJhZDllOTU0NGNiOTg0M2ZjZmMwZWRhZTZkNTk2MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlZTUzYzQ0MGFiZmEwNjUwOTI1Y2Y3YzI0ZTA0N2JjZDA0MGJjZjFiMDEyNjAyMTM5NzlhNTUyNzU4ZGYwOTgifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L323-L330",
+          "version": "repo-lines-v1:sha256:46bd3ea09491e5694851ec08c312dd5f6b02537b450a570b1d1f4ae8e132ca72:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY5ZmZjNDY2OTA1ODM2NWE5ZWJhZDg0ZjNiNDE2MTQyMTA4OGUwMzExMTZmYTk1YTc4ODAxMzBjY2M5NzYwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ3OGM1YzUwYjgwMGMzNjA2M2ZkOTdlMzI0Y2JmZmFmMTdlMGZkNGQzYTRmMTRlYjQ5MmU2NDIyOGIyZTUxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZlMWRlODZhNzBhZGM0MTgyMmUzNjQ3N2EzYmI5YzViNDY1YmQ5MzgzYzE1OGQzMjdhNWM2ODJjNDM2ZWE0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b9fc28bb569461cb2b34e55d232642a",
+      "statement": "Uploads are parsed as UTF-8 CSV via DictReader or as XLSX with a worksheet chosen by title keyword, and other extensions are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L149-L177",
+          "version": "repo-lines-v1:sha256:2dc2923aab5a860d89b70eeccc48fcbfa311bee0eb5ddb668adfeda6f28297ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTJhNmU2Y2UxMmU3MDdkNjNmNjMzYmIxYmI1Zjg2NzUyNDI4NjMyZjI5MDUzNDlkODcwZTY0Zjk5ZTY5ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYzY3MDM4OWEyZTk0MzgwZDUxNTYxOTM0ODlkZGEzZmU2ZmU5YjQzYWMwZjgyNWE2NWExZjJhZTY4OTZkNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZDY4MzhlNmRhZWE0ZjBjOWRhMjc2NmU4M2M3MTVkN2ExMjVlYmVjZmUwMjI0ZGRkNjUyYzMyZjc5MDQwZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2dcd3d13e4be42c1a7bfc1b067a12686",
+      "statement": "Class names are normalized (full-width parentheses and junior aliases); grade level is inferred with college keywords and 大一/研一 prefixes first, then primary/junior/senior keywords and numerals, defaulting to junior with a warning.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L285-L287",
+          "version": "repo-lines-v1:sha256:8e907379dd03f9cfd0cf9ce2e3f405a70c701a27e81fa95668eac2e4da9622e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZjNjJhNGE5ZTc4ZDFmNzAyYWMwMGJkYjY3MzY4YmUwNzI2MWFlODk0ZTUzZjllMTZjYWNhZjI3NjMyNTJiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY3MGUwMDVhYzA3NmEwMWY3MmViYmQ5M2E0ODI5YjQxZGIwM2VhYzczNmU4NzFiZjZlZjI3YTRiZjc5M2YzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzkzMzU4YTEwMGFlMDk1YTk2N2Y4N2MyMGZhY2ExZmVmNWQ3NWM5OTAwM2RjODAwZWFhODFjYmFjNTY0ZjU1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ2Njc3NTM1MzM0ZGJjODhiN2E5MTUxMzg4ZGIyMDQyMjI0MGVjY2UwZTRiMDdhZjNlNmEzMDRkM2U0MDc2NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L39-L69",
+          "version": "repo-lines-v1:sha256:def1b0ea9d8307080bf3c0e311788726cf2f3faba48ec5f2a3acf7cc01d3eeb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmN2EyMTM0Mjg1YjEyOGNmNWQ0YmViNTVkYzNmOWQ5OWYwYjAyYTBmMmU1NzNiY2QxMzc5NWE3MjcyODM4NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWEyNTJmMWY0OTdmZTAzNjliYmQyZjI1MTEyMDMxYTk0MDg1NDExMGM5N2RiNTcxZTY0M2FlOWQ5NDI3OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiOWIwYjA3YmIwNzBlMzA3NmQ2NDAxNzMwNTAyMjVlMjk0ZWM4Yjc5OWRhYzk4MWQ4NmM5NDZjMDQyNDU5NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3OGYxNzAyYzY0YTVlNzA4Njk4ZGNhYWFmOGMxOThkMzUxMjkyZWM0Yzg5ZmEyZWJmODc3YjNkMWYzM2RiYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59541b3224e746d58c3409550aa73146",
+      "statement": "Teacher usernames are built as t plus pinyin and student usernames as s plus class id plus pinyin, with numeric suffixes resolving collisions at commit.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L180-L189",
+          "version": "repo-lines-v1:sha256:7063bd68d1fe3c304fe776769b5207b101a06df53c5011fe886d81ca58ab3acc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYmQyNzNjNzYxY2FkOTg2NzllOGRkYzJlNTg3YzFjNDA0ODAyMDU1ZmFhYTk3ODZlOTRjOWMwZmY5YWE2M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NzZlZTMzOTI0N2IxNGE0ODM0MzZlYjQ5YjgxYjEyZDdhNjhlNzcxMzcwOTc4YzczNjBmMWE1NzQ1ZWE1YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmOTM5ZTRjYzk2MWFhODEyYzZlMzE0Zjg3MmVmZGM3Zjc2ODYwZDk5OWQ2ZmI4OTNlMDUyMWUxMGZhMzg3OTUifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L265-L265",
+          "version": "repo-lines-v1:sha256:13310771593c0be2df4fbc86b8c3f1756672ec289ccd98332a18e31ee720b181:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMzMTA3NzE1OTNjMGJlMmRmNGZiYzg2YjhjM2YxNzU2NjcyZWMyODljY2Q5ODMzMmExOGUzMWVlNzIwYjE4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMzMTA3NzE1OTNjMGJlMmRmNGZiYzg2YjhjM2YxNzU2NjcyZWMyODljY2Q5ODMzMmExOGUzMWVlNzIwYjE4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzZTg2NTYxMGQwZjFiN2U3ODExMmViODljMmIyZWI4NDlhNTc2MGEyYzRlMGNiOTM5ZGIxMTE0ZWM3NzY5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc4MDdlMDE1NzYyNjVlYWM0ZDQ3NjgzM2ZhZTEyZTJlNTBkNzkxZTlmZTMyZTE0Mzk3NDU0ZTEwMDEwODYyMSJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L298-L298",
+          "version": "repo-lines-v1:sha256:9828c1aed37ae216283930015e062521bf291ee9fbc45e377e2a1d3d3b360dce:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTgyOGMxYWVkMzdhZTIxNjI4MzkzMDAxNWUwNjI1MjFiZjI5MWVlOWZiYzQ1ZTM3N2UyYTFkM2QzYjM2MGRjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTgyOGMxYWVkMzdhZTIxNjI4MzkzMDAxNWUwNjI1MjFiZjI5MWVlOWZiYzQ1ZTM3N2UyYTFkM2QzYjM2MGRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI4OTAzZTVkMjdlMWY0ZmIwYTFkMTJjZDdmMmMzNDVmZGQ2NTBiYjYxNWZmM2VkYjVhMjI3NTQzMjg4YzE5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc4MDdlMDE1NzYyNjVlYWM0ZDQ3NjgzM2ZhZTEyZTJlNTBkNzkxZTlmZTMyZTE0Mzk3NDU0ZTEwMDEwODYyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_15d6f5c6b7434c0d9e894e361abb89b5",
+      "statement": "A student's homeroom column resolves by exact phone, then class-scoped unique name, then globally unique name, and falls back to the class's existing homeroom when blank.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L109-L145",
+          "version": "repo-lines-v1:sha256:281399a02d4545db13697dd19c2cc926d2327ef55a44a73ec95384e32c8b9cac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMjVhNWI1NjgxMDQ1ZDJjMDg1OWFjOGY1ZjBmZWI0YjViZmZlNmZmMWY0NWZmYTBkOTkwMDE3MWFiOGJmOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1YjQxMTM5M2RiMjI2MmRmMDUzMDg2NWY3NDI1MmYxZjA3OGQ3MDMwNWJlZWNjNGQzYzE5NTVhMjFiZDhiNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMzc5ZTFkZTI0YThjMTZmZjcxMjY1OTI1NGNkM2JjOTNkYmNjMjQxNGRjYmU1ZjEwNGFjODIzZWMwZGFmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d791327260c4b87b654421f4619ecfd",
+      "statement": "Commit re-runs preview validation and rejects the upload with HTTP 400 when any row error exists, so partially valid files are never written.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L323-L332",
+          "version": "repo-lines-v1:sha256:c1e3c3c47632e70546136f58cf58455699eb94f9fc367525f11e9365f471cd66:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOWZmYzQ2NjkwNTgzNjVhOWViYWQ4NGYzYjQxNjE0MjEwODhlMDMxMTE2ZmE5NWE3ODgwMTMwY2NjOTc2MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0OGI3ODcwOGM1Mjg1M2UzNGIzMWNjNzRiNDA3OGI3ZmVlMWM1ZjQxMzNlNDVmMTMzN2Y2NDE2ODFkMmJkNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOWM3NjZlNjUxMGYzNzNmM2Y1MzU2ZTJjM2JmNjUwN2JmZDQ4OGNjOTUyNGM2Y2YwNjNjNjY5OWU0OTJhMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81e1f89cb92247289883da33606bd138",
+      "statement": "Commit links each imported homeroom teacher to Class.head_teacher_id and links a student's homeroom only when the class has none.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L368-L380",
+          "version": "repo-lines-v1:sha256:01ff40dd79fb9170be8e1c8a14a0678d5621cc0ea2af591e853066ee503fd486:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzODQ3NGE2NjA1YTUxNGNlMWU4ZTMzMmM3Nzg0NjFiNmQ1ZTFkYTNiYTg4YmJhZmUwYTlkMWZjNGQ4NjY0MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZmMyMzI2ZmE3MmYzMjZhMTQwMzhiMzlkNDNhOTI1MDI3MjY5NGYwZjI2ZDFlZWQ4Njk5MGFjN2VkNjY4ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMzkyYzFlMTdlYjQ0ZTQ2ZTJlMTEwZTJiMGQyODFhNjA0NjViYmNhZDY3MzEzNWRiNmJiZjE4ZmZhOGFlMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NDAzNzlhZGU3ZGMyNDhhOTMwZjU4ZDU0NDUxYTFlZmYzODE0NGQzYWYwNjNhMTc2NGY2M2JkYzM3MmY3OGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2ad027051844b5dae64a0dd2bce8b10",
+      "statement": "Every imported account gets an eight-character generated password stored both as a bcrypt hash and as the printable initial password.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L24-L28",
+          "version": "repo-lines-v1:sha256:47d6f748bf2e0ebd46d2e9570a7a413154dd3b982292caa1545578ccc5f88bec:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVmMDYwMGEyNjQyYzAwNDgyZjBhZWFmY2VmMTRkNzkzMmM0M2JlZjBjYmM0MzQ5ODYwNDMyMzZjYWIxMDlhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ3MGU1ZGU2MzkzODAwYTZhZTY5ZTMxZDk2ZjA4NmU4YTc0MTc0ZGIxMjE1NmU3YWEwZjYwMDlhYzNmN2M5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE0ZjhhNmViYTZmMGU5NTYyZmMxZDM3ODQzMTQ4YmMwZjZiYmFiNGE3ZTQ4YTBkZjQwMjdjMDY4MmQ2MGJiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxMjAzYzI5ZDQ1NmE4OGViYzc0N2NiYzJiNWI3NzcxMjU1NDQ5ZDY3ZGMxZTk3ZWUzMWFkMTE3ODhkNjIwNyJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L337-L352",
+          "version": "repo-lines-v1:sha256:50e683618900ccc75002e07ef0fbefd717a7fc0cfce05dca6d0dec61bd11b09e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMDU1OTUyODYyYzc5Njc3ZDM0NTdhOTAwZGZiMDZkYmExMGEzMTQ2NjViMDIzOThmYzk3MzUzNzNmYjhjM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjZGFlOGZjZTdkMzVmZTkwZDc5YmNjNDg0NjQwYTk5NzE1MjNjNTY2NjAxZTMxZmZkMDRmNzNhYWZhNjg2N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjNGQ2ZWFlMDVhNjU3ZDUzZDkxYmRjMzQ4ODI0MDRmNjI5ZDBjMzZhNDNiNDY0NDFiOGQyNjYwNmFiMTA1OWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b3c9c6a20074229a191e01671891b6d",
+      "statement": "The commit response renders the newly created accounts with the shared compact roster service, two per row and grouped by class, with values including plaintext passwords HTML-escaped.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/roster_service.py#L65-L164",
+          "version": "repo-lines-v1:sha256:6b4a9ca73ff472813506cbe0691947560a5b5a202fdd15a07cbb2ef959b73142:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNTQ0ZDI0YjIxODFjY2QzZjUxNmVjZDgwNGYxYzJjNzhhOTVkOWZhMGY1NGE2NWJhNDIzMTYwMzc0YmUwNThiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzOGFlNjBhMDlhNzg0YjQ3ZWEwODUzMTZiZmY5MmM2ODAxMWRkNjcwZDg5ZjI4ZGFmNWRhOWJiNmFlNDFiYzQyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L387-L393",
+          "version": "repo-lines-v1:sha256:446a476793e898ea26bda73b8c2f92f4045d98c5ccdaea4d4fdef257230219f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ2MDhhMTU2YmRhNGI2OTgwNTE2OWEyODVkMGVkYThkNDNkZjM2Y2M1YTIzYTU2YTJkYTI3MDczYzVlZmNhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY0YzcxOGEwZjk1NzQ2MGFjNTRmODMyYTRhYWIzMDhmNzkxOGQ0MDFlNjUwY2E0MjcwODNiMWY1ZDc5YjE1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_import.py#L26-L30",
+          "version": "repo-lines-v1:sha256:e6e1da104f176fc04b1ca331633b6345977d87504d75b3b7b4fbd0045b418cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ExMDEwNmMxNGY2MWQyODIyNDFhNTY1YTBkNjhkNzVkNDZhZjUxN2QxMmJiZjljZWY2NzJjNmIwZThjOWIxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VmMGEwYjk4ZmUxZDQ5NzQ5NTMxYzYwYTI2YjhkNTU1M2RkMWYzYTZhY2JmZDA1MWMyNDZkNmYxOTc4MTY5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGMzZWZlYjMzZjdkMTYxZGU3Mzk3Y2ViOGI4MTc4NmNhOWRlMjA2YmRhM2U1ZWYwNDY0NWY0ZWJiZDdkNGZkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UwYmFiMTEwMDg2OTE2MWRmMTI1YmJiNmFmYTk1ODg5MDkzYzAyYzczMGNkMDg2ZjBjMjczNjYxNTE5M2VjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_26e74b78942d4dcba14fe533e06ac022",
+      "statement": "Import has no cross-run deduplication: a repeated upload creates new accounts whose usernames only differ by a numeric suffix.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:ca3687bb083f532b6a26683eb3036e6fb741346d50d96a56cf46fc5a19c13159"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L180-L189",
+          "version": "repo-lines-v1:sha256:7063bd68d1fe3c304fe776769b5207b101a06df53c5011fe886d81ca58ab3acc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYmQyNzNjNzYxY2FkOTg2NzllOGRkYzJlNTg3YzFjNDA0ODAyMDU1ZmFhYTk3ODZlOTRjOWMwZmY5YWE2M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4NzZlZTMzOTI0N2IxNGE0ODM0MzZlYjQ5YjgxYjEyZDdhNjhlNzcxMzcwOTc4YzczNjBmMWE1NzQ1ZWE1YmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmOTM5ZTRjYzk2MWFhODEyYzZlMzE0Zjg3MmVmZGM3Zjc2ODYwZDk5OWQ2ZmI4OTNlMDUyMWUxMGZhMzg3OTUifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/import_.py#L334-L366",
+          "version": "repo-lines-v1:sha256:91e122534b187341fb63b6517ba59aa0f0045c4fbea350d3e3c5aa016dd0d834:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YzcyMjcxYmYxMTFhYmJjNWY1MmY3ZDA2MjM1ZmYwNjIxYTQyNDRhMWI5ZDc4ODhhNzZkMGZhNjBlZGMzZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkY2RmN2I1Y2Y0ZmQ0NDZjOGM2NDg5ZDU0ODEzZGE5OTY1MzY2OTRlM2UwMDQ5OTI3NmZhODJjNDI5N2Q4ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZTFkZTg2YTcwYWRjNDE4MjJlMzY0NzdhM2JiOWM1YjQ2NWJkOTM4M2MxNThkMzI3YTVjNjgyYzQzNmVhNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiN2E2ZjZiNTQyZWNiODExMzk3ZDE3Njk4NjdjYjJiMjVkN2Q1N2NhODE5YWMxYTlhMzdiZjMyNzVhZTYyOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75af7126afc64a3bb66fa8a3a5be8704",
+      "statement": "A class name without an explicit college marker, such as an admission-year prefix, still falls back to junior with a warning, so college classes must be named explicitly.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/import_.py#L51-L69",
+          "version": "repo-lines-v1:sha256:e76b1149fdb17558588fa1318444755b06a166bfa3ab5ea79c6966ca7dd7f02c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNmJjOWQyYzE2MmQ2MDBiMDNlNWNjODkwOWZhYWM0MzAwNzc4ZTU5MDNkNDEyZmJlOGVkYTZiODI1ZWY5NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWEyNTJmMWY0OTdmZTAzNjliYmQyZjI1MTEyMDMxYTk0MDg1NDExMGM5N2RiNTcxZTY0M2FlOWQ5NDI3OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0ZmYxODQ1YmQ2ZmY2MzljMzVmZDNiNTE3N2RkYzNjZWQwY2QyNmRjNjc1OWIwMzlhZjlhN2FjZDE2ZTc1MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3OGYxNzAyYzY0YTVlNzA4Njk4ZGNhYWFmOGMxOThkMzUxMjkyZWM0Yzg5ZmEyZWJmODc3YjNkMWYzM2RiYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6974a87b4564dfba4b2cc3173e370cc",
+      "statement": "The import roster and the account print roster share the same renderer, so both print two accounts per row with a repeating header, class headings and no pinned page orientation.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/roster_service.py#L113-L160",
+          "version": "repo-lines-v1:sha256:bf5f56d9ea9064c800112f598ca8cba8f9e3dbac2bcd68b7a45e3fd696bc6359:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZTBlMjRhMDA1NWMzOTlkMmQ2MjE1YmMzMjZlZTdiM2ZlMWMwZTMwZTBlMGMzYjQ5MmNlYjJkYmYzYmMwNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMTU3YzBlZDQ2ZTI0NmI2OGExOTRjMGNiNjZmMGM2YWQyYzU0ZGJmNzFiMTQxOTM3MjNiNDg2ZjVmZTg3MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzgxYzA2MWI5YTRiZWI5NWY1ZWUyZDk2YjViYmJiYzNlNmIwZmMzNjFlMGNlYjQ5YTZkMjc5NmU4ZjIwYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZjkwZjhkYmY4YzRjNjY3MDIzYjA5ZDU0NjkwNzJhY2IwMTVkMjY2MDQ1ODZkYmUwMDQ2OGYwY2IyYTlkODYifQ"
+        },
+        {
+          "resource": "repo://backend/app/roster_service.py#L15-L63",
+          "version": "repo-lines-v1:sha256:dec8581e6cd942b0caffab30eace64edd525bb77361678efbd40e3f1bb4e7efa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyOGRhMGVhMTI4YzY3OTYwYmExMmE4NDk4YjFmYTY5YjMxZGQ3YzhiNDA5ZWJmODNiNzUyMzhhY2VlMDYxMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMzdhYjI5ZTM2MzEyYzhlYmY4MTkxZDVmZjgyY2JjMjUxZGZhMzU3OGNiNDk5ODFhZTQ2MTQ0MzkzY2RiYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNDM1NTAzYjIzMTM2NjQwZDRkYWFmMTQyYjRmN2M3OTVkMTUxNmEyNDAwZTYwMjczYTk5NDIxMmU1M2Q4ZjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

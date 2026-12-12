@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2ee587ac6a8763e93fe2115eabdd36affba7a71f0f1fb048d53d07678f39b2fd",
+  "claims": [
+    {
+      "id": "claim_c46fe3195711424e89d7c33e3b505ee7",
+      "statement": "Seven instruments ship: MHT, MSSMHS, SDQ, DASS-21, PHQ-9, GAD-7 and the teacher reference scale, each declaring its audience explicitly.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/__init__.py#L7-L17",
+          "version": "repo-lines-v1:sha256:b2eaa79b110109cc8a0019fa6c5d2a9cceec60874b5f021c240a25c0065312ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0YjhiMjdmZjA4YjM5MDYyMjAzM2M2ZjZiYzBlZGVmODBhNjFlNWI1MzUxZTg3Y2U1YTMzNTEwMmIwNDUwMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYmE0ZTFhNmNjYjJmYzlkYTE3Y2VlOGU4MzQ1ODI3NTIyZGUzM2M1NTk2N2I0MzI2YmQ2ZGJmMjg2YzNiODkifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/dass21.json#L6-L6",
+          "version": "repo-lines-v1:sha256:78a2af15734b4d7640b6facd2e125c322de9aba8bde7197d4f934f73ad7aa1eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhhMmFmMTU3MzRiNGQ3NjQwYjZmYWNkMmUxMjVjMzIyZGU5YWJhOGJkZTcxOTdkNGY5MzRmNzNhZDdhYTFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhhMmFmMTU3MzRiNGQ3NjQwYjZmYWNkMmUxMjVjMzIyZGU5YWJhOGJkZTcxOTdkNGY5MzRmNzNhZDdhYTFlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA1MWI5ZjU1YTRjYTllYWI1M2VmODQyMTEyNmFjYzZmZjEzZjQ4YmI0NDA2ZWQxMGI5NGI0N2E1OGRhZjNmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY2NTVlMDNlYzY4NTg1OTVjZDI5MzFlYzlmOGFjYmYzNmU3N2NhMjg5MjFiZjA1NTgyNGRjYWU5NDgyMTdmOCJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/gad7.json#L6-L6",
+          "version": "repo-lines-v1:sha256:79f69ebff335a8cc2a4f29d78f690f3d535dd1e35f9de7d560f95b308cfc2e49:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZlZDlmYThhMWEzOWViZTU1ODY0ZmExNzA3NTMxMTFmNTRkODE0ZWZmNDFhM2Y3NWRkZTgzODZjMDVmODk1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk2MTcxOWE3ZTFlZmRjYjg2MjBjZjkxZDA3MjIxZjQwMWYxMDRlZTE5N2RhZmRiMjBhYjVmNjFjNThmNzY4NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L6-L6",
+          "version": "repo-lines-v1:sha256:f081e174d0850f6d2999735499b15f5a5d0a57ed79026d2d360a2d7d6f5a910c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4MWUxNzRkMDg1MGY2ZDI5OTk3MzU0OTliMTVmNWE1ZDBhNTdlZDc5MDI2ZDJkMzYwYTJkN2Q2ZjVhOTEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4MWUxNzRkMDg1MGY2ZDI5OTk3MzU0OTliMTVmNWE1ZDBhNTdlZDc5MDI2ZDJkMzYwYTJkN2Q2ZjVhOTEwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgzYmZmMjE1MGNjMzdjZGI3Y2RkNGI2MjhlNWM5OTEwYjhlYTM3ZDdmMzUwYzcyN2IxMTU4ZWJlMDZmMWUzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWY2NmI0MWY2NDZhOTUzMDgzZmExNDkzMmE3ZWZkNWMyNWQyYTNmOTMxMzJjNzY4NWZlOTA4MDJmYjdhNDFiZSJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mssmhs.json#L6-L6",
+          "version": "repo-lines-v1:sha256:36bb24b297afa8a7560733f7f373f44d69b34437f8a61ee0533ebe21c8886f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVjZTQ0NTc4ZTZmODFhOGM2ZmM0OGZiNWY2NzMxODdmODkxYzYyMTRlMjcwMzQ1Yzc2MTI4YjFlMTMwM2E4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNmZmM1MjNlZjAyMWQ4NzgzYzQzZDkxZjEyYmZjOGRiMDAzZDFjMTdkZDA5ZDM2ZjQ1ZjljYjAwZDA3OWY2NCJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/phq9.json#L6-L6",
+          "version": "repo-lines-v1:sha256:79f69ebff335a8cc2a4f29d78f690f3d535dd1e35f9de7d560f95b308cfc2e49:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc4YmI1NjdhNjQ0MTE4ZDc0ZDk0OTVjYjcyZWY5ZGRjOWFmN2IwNzk1ZDc5ZjJhNjZhZmI4MTNlOGVjM2E4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk2MTcxOWE3ZTFlZmRjYjg2MjBjZjkxZDA3MjIxZjQwMWYxMDRlZTE5N2RhZmRiMjBhYjVmNjFjNThmNzY4NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/sdq.json#L6-L6",
+          "version": "repo-lines-v1:sha256:36bb24b297afa8a7560733f7f373f44d69b34437f8a61ee0533ebe21c8886f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZjNDQzNjgyYWQ2ZGYyZDcwODkwM2I3ZjI2MTUyNzljNWUyN2MxZTUwMDIwYThlMWU3YzA2MWM4OWYzZjUyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg3YjM3Njc3M2Y1NWQ5ZjkwNWJjMzk5YzhhODY0NzNiYTE1ZDY5YTRiMDY3OWUzODBjZjA4NDRkODRhMTNkZiJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/teacher_ref.json#L8-L8",
+          "version": "repo-lines-v1:sha256:ce52e3bb19791204afda579a3f3d970ee70e4637f4c8a3c5bd0f912d12a0d6b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U1MmUzYmIxOTc5MTIwNGFmZGE1NzlhM2YzZDk3MGVlNzBlNDYzN2Y0YzhhM2M1YmQwZjkxMmQxMmEwZDZiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U1MmUzYmIxOTc5MTIwNGFmZGE1NzlhM2YzZDk3MGVlNzBlNDYzN2Y0YzhhM2M1YmQwZjkxMmQxMmEwZDZiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc1MTkxMzZhZTAxMTUyMWI2ZGRhZjIzODIzNDhhNDljNzI4MDdhYTMxZWQ3MWI0NGM4NGIxMmI1NTk5MGJlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZkMTY4NmJlMGVlYzZlNmYwYzAwOWRjNTA1MTkzNTU1NjRlMTU5ZDc1ZjAxNzVlYTBlMmE5YzliYmNmNmM2YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_041e243dfd74472e8bdb64a7291ac944",
+      "statement": "MHT is a 100-item binary instrument with a ten-item validity scale that invalidates at 7, total bands at 55 and 65, and subscale bands at 3 and 8.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L25-L77",
+          "version": "repo-lines-v1:sha256:f78d6cd670a80bfa78ad490ea3493b10f94038c0ec8c86447c73b1bbb784303e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYjhmMzE3MjUzZjI1NDMzMmIyOTMyYmJlZjY3YWNjYzg3OGE5NmQyYjljYTg1MmVlNjg2YmM3N2I4YTg4Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NmU0MjVkOThmMmY4ZWRiMmFiZWEzZDZiOTkyYTY2NDRiMzdjNDVjMTcwODRhZjk5NWE2OWIxNjNlMDFiMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2Mzk1MDMyYTZiODUyMWI1ZmE2ZWQ5OTc2ODVmYWIyMDM2NjZhYTI0N2M4ODhhNDRhNDY5NTg3ZmY0OWE1ZWMifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L105-L146",
+          "version": "repo-lines-v1:sha256:81d7f37e5458c3599c90fcbbb5953fcabadb9d7d39d9ee79be8d2ba97852cfd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMzBmZTIwZjgxNjYzMjliNjAyZGIyZjMyNjY3ZGRmMDYwODc5YTAxZjE4ZDQ3MWQ0MTI0MjVkNGQ4NTM3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmOWI2YzdjMGI1OTRmYzk3N2JiNmE3OGJjMTM5YmQzMWViYTI4YmRkYzM0M2JhMDQyZWFlNjE1YmM1MjgyYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f02af0b0adc34b4d8423813e1fef22d5",
+      "statement": "MSSMHS is a 60-item ten-factor scale scored by factor mean, with item 30 and factor thresholds driving risk.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L80-L119",
+          "version": "repo-lines-v1:sha256:8f5642547addcfb9b9314223a84131c20b14cedecb86959e130cfe202e8df261:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZWNmMDJjMWRhZDZhM2FkZDBkYTUzN2I5ZmM2M2NmMTM4YzRmZjE5NzljOWIyMmYyM2E3MGI1ZTkwMzkyNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxYzUyNTY0Y2NlMjUyZTUyYzk4YWNkZDU2NDE2YjljNTAxZTI0NzIzYWNlNTAxZTk0NDU5YTcyYmE1YzY3NWEifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mssmhs.json#L60-L105",
+          "version": "repo-lines-v1:sha256:90d88e1a9c94a438430d32efaccab34b7e5871149812f77b553db52ddd87f226:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YzgzYmMzZTUwYWU4ZDgwZDg1YTc5YTExNDMyMjAwMmQ5NmQ2YTkwZWY2YWNjZDUxMDdmYTU1OWViZWYyYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NTAwN2RkMzQ4ZjYzODAwNTlmYzZiYzI3ODU0ZmFiZGQ4ZjgzMTkzZDhkM2M0ZTc3YmM2OTgyYzg0ZGZjMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6dc48966f5234908b574f0ac66adde8b",
+      "statement": "PHQ-9 has nine frequency items with bands at 4, 9, 14 and 19, and item 9 at 1 or more triggers the critical rule.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L217-L292",
+          "version": "repo-lines-v1:sha256:b16af77f9a14fdc3638286e337827468c3165e280c31b961e6ca452229c14480:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2RiMjVhMjZmYzZlMDRlNzYxN2ViMzBlZmFmZmU3NTdmZmMyZTMxOGVhZWRkY2E4OGZjNzg5YTM0MWY2ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYzI2NzRkYzVjNTcyZGZmOWUxZGI0ZDJmZDU2ZmE5YmZhNmIwYjA1Mzc3YjZiMTFjMWUyYjBlZmE2ZDQyN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwOWIxYzhiMmI1ZDBkODVkMzlhMjE2MGNmNzQ5ZGUwMDBlYWQyMzQ2NjBlNDY0YzEyYjM5ZTM1NzU1M2U2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMzc2NjBjMzYzZDY2MWJhNTQyYTJhMDQ2YzAxMjMyNWRiNTZiMWYyOTFiZTRkZGVlNTZlMDE0OWVlYTUxYTQifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/phq9.json#L30-L68",
+          "version": "repo-lines-v1:sha256:3c0755ce5fa37b0d6c9871ae16def5dc5a1cdf01e09110c4c30f2f3b64097a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYjA4ZTBjYTI4MTZkZDAxYTViOGQxMzBlZmFhY2UxZTU5YzUxN2QwNDY1ODVmYTMwOTE2NzllOTk0MjgzODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYWQ2M2M1OTZjZTgzYzQ3NGZmNTQxMTNkMWRkNGM2NmQ0MDE2YmYxMDI4MzhkZmFiNmU0ZjU4OTUyMjFjYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZTE2NTZmOTg4YzBjMTI1N2ZmZjRhYzAxZDNiMDlhMTJhODA0OTYxMTRmY2QwMzdmM2EwMTM2NWJjNzJiNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NjIzODc4MjY1MzRlOGRlY2RhMWMzNjI5MjM3MjA3YzY1M2NjZTRmMTI0OTQyODkyMDBhMmVjZjkzMGY2N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83883e90684d416180340004d2637718",
+      "statement": "GAD-7 has seven frequency items with bands at 4, 9 and 14, and a total of 15 or more is a high-severity rule.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/gad7.json#L28-L60",
+          "version": "repo-lines-v1:sha256:9097ef7e755467e6fc116bd0c6b558f1441041ec28e81f4e2fc1890c4bb4cc18:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYjA4ZTBjYTI4MTZkZDAxYTViOGQxMzBlZmFhY2UxZTU5YzUxN2QwNDY1ODVmYTMwOTE2NzllOTk0MjgzODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYWZkYjkwZjJkYzEzZWIwYzY5MjdhNjE0ODBhNWEzODQyMzlhYzMxMWVmYzgzZDU3MjE0MTQzNDA0YTE4MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NWZiNDk0MDg0NmVlMzNiODNhOGE4ZjQ4NTcyYTAxNjA3ZWNiNDM2NTAyYTFmZjI2MzUzOTljYWU1NzQzYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxZjdlZWNiODdmMmJiM2EzMTQ0NTc1ZGQyMWIwMjFmOTYxNjE5YmE3ZTYxYmJjYWNlYTU4YWQxODVhMTQwMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ab540e74bd948fdbf5d5fc821ef44d5",
+      "statement": "DASS-21 scores three seven-item factors and doubles the raw sum to the standard score, applying separate cutoffs per dimension with no total band.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L217-L292",
+          "version": "repo-lines-v1:sha256:b16af77f9a14fdc3638286e337827468c3165e280c31b961e6ca452229c14480:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2RiMjVhMjZmYzZlMDRlNzYxN2ViMzBlZmFmZmU3NTdmZmMyZTMxOGVhZWRkY2E4OGZjNzg5YTM0MWY2ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYzI2NzRkYzVjNTcyZGZmOWUxZGI0ZDJmZDU2ZmE5YmZhNmIwYjA1Mzc3YjZiMTFjMWUyYjBlZmE2ZDQyN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwOWIxYzhiMmI1ZDBkODVkMzlhMjE2MGNmNzQ5ZGUwMDBlYWQyMzQ2NjBlNDY0YzEyYjM5ZTM1NzU1M2U2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMzc2NjBjMzYzZDY2MWJhNTQyYTJhMDQ2YzAxMjMyNWRiNTZiMWYyOTFiZTRkZGVlNTZlMDE0OWVlYTUxYTQifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/dass21.json#L45-L79",
+          "version": "repo-lines-v1:sha256:1fc05ddad1807a81045a0c92e42d9b7b1af80d617834d608c4db48c2e3545e89:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMWQ0YWJlMGQwY2Q4NzY2ODllYjJiNTM5MTRlNDg3ODM4ZDRiMzA5NDEwNmU2OGY1N2I2NmE4ODU4ODU3ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwOTZiZmE5NzhlMGZmNjBjY2I2NGZiYjAyY2M3MjExNDY3OTY1ZTM2YzU3ODg5MTEzMTEyNzhmMDFlZDY2ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YTQyZTUwYTc3NjY1ODQ0MjEyM2Q4NDdmNTI0MjJkOGJmNzI4OTQxM2JjZWNjODc3N2QyNmNhYTM4MTc4ZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24db9cfe66de4b2e94f7fa11203cf885",
+      "statement": "SDQ uses 25 three-point items, five reverse-scored items, four difficulty factors plus prosocial, and a total-difficulties score that excludes prosocial.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L217-L292",
+          "version": "repo-lines-v1:sha256:b16af77f9a14fdc3638286e337827468c3165e280c31b961e6ca452229c14480:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2RiMjVhMjZmYzZlMDRlNzYxN2ViMzBlZmFmZmU3NTdmZmMyZTMxOGVhZWRkY2E4OGZjNzg5YTM0MWY2ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYzI2NzRkYzVjNTcyZGZmOWUxZGI0ZDJmZDU2ZmE5YmZhNmIwYjA1Mzc3YjZiMTFjMWUyYjBlZmE2ZDQyN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwOWIxYzhiMmI1ZDBkODVkMzlhMjE2MGNmNzQ5ZGUwMDBlYWQyMzQ2NjBlNDY0YzEyYjM5ZTM1NzU1M2U2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMzc2NjBjMzYzZDY2MWJhNTQyYTJhMDQ2YzAxMjMyNWRiNTZiMWYyOTFiZTRkZGVlNTZlMDE0OWVlYTUxYTQifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/sdq.json#L18-L52",
+          "version": "repo-lines-v1:sha256:a5309d2f47fca6ef295204fbe1d27d202b4e6dc7f24c2e55a2af281e92fe74b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NWYzOGQzMTNlY2FiODQ5NWZjNzFhMWI4NmIyNWNlYzRiMGMwN2E0Nzc0ZjcxYWI3ZDZlZDVjY2U2OWNmY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYjZmNDQwMDBkNmUzMTM3N2JlZmY4NTc2ZjgwNjg4OWY2OGYzMWY3ZjU3NDlkYTgzNmZlMDAzMmNkM2YwZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5ZWZiMjgxZDQxYzU3ZmJhYjQ1NWM0N2M5NmM0YTg5ZDg3OWQwYzkzYmY3NTY1NTJhMDNhOTc0YjE4ZDdkNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZWJmMGM2MDEzNzg4ZmEwMTRiYTA0YmE2ZTg4M2UwMWQ1MWViY2FhYTM3OGVhNDc4ZjA3ZDMwNDZmOGY4YzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f162af26684e4201bf9073ea85533ccd",
+      "statement": "The teacher scale is a 60-item, six-point reference instrument with reverse scoring and healthy-direction bands, explicitly not a validated original.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L122-L170",
+          "version": "repo-lines-v1:sha256:933d29f23e775cffbf513b7aa8b8df5ef180a3773f31c973996b2db1d5ddc309:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiODdiZTU0M2NhYmJhMDMxOGRjNGU0ZDU0NzUzOTA0MDZkOWM5MWFhOWMyOWY2OWE3MTI1YmEyNmY5YjgxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ZjVmNTBmYTI5N2MyZDUxYmFlZThmN2NmMjI3MmZlMDNlZWEyM2U2NjBjN2Y4YzYyMmJhODY4Mzg1YThhNmEifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/teacher_ref.json#L1-L12",
+          "version": "repo-lines-v1:sha256:9ac0eb369baa8d9edce5540a97041a54a55593d88b8a11874556c832024c0465:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNTNjODliMjFkYjk3ZTE5NGJmZjRhMzMyODliMjg2ODVjZjM4NzYyMjZhYTUzMGE4YmIyZjY5MGRjOGU0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNjFjOGFjOTc5ZThhYThkZTliMzY1OTkxZjU2MzM2OGQzNTRkMTA2NDE4OWE2ZGQyNjFhZTFmYzQzYTYzNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f69114b09974d0ca65e6eb1cbeadbf5",
+      "statement": "PHQ-9 and GAD-7 declare free use, while SDQ and DASS-21 declare non-commercial free use and require confirmation for commercial deployment.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/dass21.json#L100-L103",
+          "version": "repo-lines-v1:sha256:c0aa4fc3d3397dba39821a751ccd9e5340555e3715aadaabe1c6e9a2a4604767:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNlOGQ3MGM2NDAzMDk3ZWQ0MDdiZmUzNjNjNjI1MjA2OTBmMmZjZjE1ZjI5YTZlZGYyNWEwN2I3OTUyYWYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQ5Zjk1MDA2ZDYyMjRjYTk0ODFjZTI0MzIxYzVlMTNjYjBiYWE1NWI0NjkzZjMxODhjMzhmZTljMjI2NmJkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTIyMzhlMzU5MjhjYmRiZTBiNDlkMjQ5YmMyOWEyYTM2NDgwMmY4MWNlODkyY2Y0YThhNjZmNjA5ZDIxNWY3ZiJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/gad7.json#L64-L67",
+          "version": "repo-lines-v1:sha256:7632cd9b16d493c0820f129472a8577b3e847682c8d95b9bcc03a66e54e0d044:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNlOGQ3MGM2NDAzMDk3ZWQ0MDdiZmUzNjNjNjI1MjA2OTBmMmZjZjE1ZjI5YTZlZGYyNWEwN2I3OTUyYWYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFmN2VlY2I4N2YyYmIzYTMxNDQ1NzVkZDIxYjAyMWY5NjE2MTliYTdlNjFiYmNhY2VhNThhZDE4NWExNDAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWJjYTg3ZGI0NDZlOTk1ZTdiZWRmNTIzNTViYmMyYzllZmIzNmZlOTUzZmI1YjEyYjk3YmM1YzEyZWY0ODRkNCJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/phq9.json#L74-L77",
+          "version": "repo-lines-v1:sha256:7aafc819a0cca5ba7cbc8e4e195cf15891e765af435ebb2ff6bafab080f6ef1b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNlOGQ3MGM2NDAzMDk3ZWQ0MDdiZmUzNjNjNjI1MjA2OTBmMmZjZjE1ZjI5YTZlZGYyNWEwN2I3OTUyYWYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDFjMjMxNTBjNzlhYjY2ZmZkODNiMjZkZGUzOGUwZDAxOGNiNGZjODg1YWZmMjkxY2VkMDhiMWZlOGI5YzczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY5M2VhZDhiYzNjMjY2NmQ2ZWYwNTRhZDI1ZGE0NjNkNTczMDljZjU1ZDc4NDhkYjA1YmI4ZTdhZTAxYTc4ZCJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/sdq.json#L119-L122",
+          "version": "repo-lines-v1:sha256:510550f144f3e255b9293be8456b4a722f5d7c4fd7ec2e80ff1f4788493b8249:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNlOGQ3MGM2NDAzMDk3ZWQ0MDdiZmUzNjNjNjI1MjA2OTBmMmZjZjE1ZjI5YTZlZGYyNWEwN2I3OTUyYWYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVjYTMxYTc5MWVkMjExMzljODRlYjA5ZTliZjc5YmM4YjBiNjJhZGYyOWQ2ODdjNzkyODg5MTQwZDljY2FmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzljODMxNzNjM2UwNDRhODliYjI1NjJiZTFlYmM3OTdlMmEwYmI0Mzg2NGY2NzQ4M2JiYzdiNDdiZjkwZDY5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_40c8c90dfb2a4fbe83987ec9a217cce7",
+      "statement": "Adding a JSON instrument requires no access-control, export or dropdown code, because those layers read the catalogue and filter by audience; startup or the admin sync inserts the missing row.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L69-L86",
+          "version": "repo-lines-v1:sha256:afc564089b00f343082d066aeac5929abf5f5060b62c6286033f5934848da3f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMDQxZTE4YTIxMjkxZTA2OTA0NGI1NzRlN2I0OTQyNjg0NGVmODc4OGE0ZGM2YmM1NzBkODdhYjNlMWJhMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YzFmZTc2N2FjODk0NWFkODgyNDg4NGE4ZmQ4ZjlmZjU0MTY5NTgwYzc2MzFmNGJkYmUzNTljNzU2NDU0OGEifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/scales.py#L38-L52",
+          "version": "repo-lines-v1:sha256:e963a137f0499c5d8d81fa41a66ccdc80262ceefba932a8d5502533a4950c233:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OThkNTk1MWM5NTY4NGZiMjE5MTE2ZGFjNjRmZjllNTNhOWViYzRhYzQxYTU2NWM5ZWYwOGNkN2JjNDM4NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Mzc2N2I4NDY1ZDNjOGQ0NGE3YjQ1YzE0ZDU3YjkzM2M5YWUwZjJiY2YxNDBlYjQxMTFjZjM4MTVkYmFlNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmOWVlZmRmMGUxYTFiYzAwMTc5YmZlODU5YTFkOWZmNWQ5Y2Q4YTFlMDQ4MDFiYjI3ZDU5MjUzMWM4MGZlYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5NjQ0MWExZDYwNjAxYWFkNGQyM2NlOWVlYzYwMTZhYjM5ZTM2MzAwM2JhMWQ0NDk0NjQ4ODljMDMzOTcxNjAifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/service.py#L33-L58",
+          "version": "repo-lines-v1:sha256:e59f798e39b30d412f85da28c86fbe339285333a25f599e163cc77a61620a86b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmODBjY2JlYjVjMGRjMjI5MzE2ZWQ4MDUzOGMzYmUxYjhmYmJkYTJmM2ZlMGYwYzNmOWQ0YmEwYTY1OGU1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzM2Q0ZGVkYzIyOGMyYTZlMmQ0YjYzNTdmZDI1ZWFiYTYwZDc4YjAzYjZmOWUwMzA2MDIyYWZmMDJhZjI2YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExM2Q2MGE1MTRhNzBjOWI0ZmNjMzMwMTg1OGI0MjM0ZmM2YmE4MTBkMTlhNDE5YzY3ZDYyNGI3YmFiNDM4MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MDgzOTNhMTcxNjI4Njk0OWQ1NWYyYzgxZjY2Mjg0NjY2YzE3MWVkNmUzMTgzMzRkODY4ZDA0NjM0ZWZhMGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

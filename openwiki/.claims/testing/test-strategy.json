@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:94be0ec845e679d010e92cf0385e878976699dea0b95c5f5fcfc7abdc94b49ab",
+  "claims": [
+    {
+      "id": "claim_e98ca570ee3d404e88f76ad144c7b24c",
+      "statement": "The test harness sets SQLite, test secret, disabled LLM, disabled tracing and disabled prefetch before importing the application, because settings are cached.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/conftest.py#L1-L35",
+          "version": "repo-lines-v1:sha256:3f2941cee3c863daa58f22365a84a8fd5231a0b1d5f15f12e4c01ea64f2da5bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjdhZGZmNTI0ZTA2MTYwMjJlYWRkOGY0YWYyMWEwNzc4YjI5ZmM0Yzc3YmRmZWZkMWFmY2UyY2JmNWU0YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0NDYyYjMxNzFhNjk4MjJkNzMxNDlmNTQ3M2VmN2U0N2Y2NzhhYjFjNzE0OTMzMmUwZTI1NmFkYjk1NDg0NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMTIxNzhkN2I2YzAyNmFmNDkyNGExOTdjMmY0NGNlNjg5YTZmMzk3NmMyYjljMWJkNGJkYjU4NjZlNjYzZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72a38139d82840e08b856b1a70caba95",
+      "statement": "Each test gets a fresh in-memory database created from the models, a session, and an HTTP client over the real ASGI app with the database dependency overridden and scales seeded.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/conftest.py#L38-L72",
+          "version": "repo-lines-v1:sha256:060ff87d16827f529759cfc5fc886ef5bceff7279e572f907acf4a9cf1354d65:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZTc5MDVlZDk1MDgxNWI0YWVjMzlkMDE1ZGNmZjdlMTUyNzQxNDQ3NDZhZDQxZTExZjQzMWI5YWY4MzYzZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzNTE3ODYwMDNlZDQ3ZmRmN2EzOGI2ODY2MTMwZDJmZDMzMTU4YTNmZWUwZmEwYTI4YjQxOTQyYjgyOWY0NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZmMxMDY2MmRhNjRmMGYyYzMzMTYzNGE1YmI2OWU5ZDdlZTQwY2JiNjY5Nzg0ZDY1MzBkZTI5OTQ4MGE3MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_adbbb208179c44aab929e56cc38070db",
+      "statement": "Pytest is configured for automatic asyncio mode, a session-scoped fixture loop, the backend root on the path and discovery limited to tests.",
+      "evidence": [
+        {
+          "resource": "repo://backend/pytest.ini#L1-L7",
+          "version": "repo-lines-v1:sha256:8fb640a97e2fc52a0fefcaf29d14c7606dbe3a05415aba5e9c58dda0230e512a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODI1MGQyMGY0MmI0MTlhZjQwNzA2NDkwZWFkNzhhYWJhYjlmZWJhOTNlYWIwOWEzZjYyNmUzZGU1MjU2ZTFmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NmIyMGY2ODk1NmMzYzMzYjBlYzM2N2UwYzFkZjY5YWIzYTdlNmRhYzYxN2QzYTJmZTgxZDE4ZGQ2NGMwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_065455f2b327493488701046b8532b02",
+      "statement": "The backend suite contains 117 test functions across nineteen modules, with the largest modules covering model probes and adaptive selection.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_adaptive.py#L86-L349",
+          "version": "repo-lines-v1:sha256:9313cc8f50c9635b5ce004655af4787831fd6269cb25844f9c81faec5c2ae418:eyJzZWxlY3RlZExpbmVDb3VudCI6MjY0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkYTEwOTc3ZTgwMmM4YmIyNTIwZTkyOTM0OWRjZmM3NTZhMDBlODI2ZThiYzc2MWQ2OTFjMGI2Y2EwMjA3NDdjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2ODhlZTc1YjQ1NDBiYzZjOTMxMWViM2UzYzMxOTljNjJkMDA1ODFkMGNjYjUzZjRkMjYxZTY4MDgwMDc3NzEwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3NWI0ZmUwMmYxOTE3MzQ0ZWMzYjlmZGJlYjA1NDc4ZmEwMzhiNjRhY2Q2MDYyNzQxMTg4MjQ3MDMzOTVjOGRkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkMmFlNzk4Y2JlMmM2YTM4ZWZhZmE4ZDQ2MDMyYzIyMTBlZTExODVhM2Y2YjhhYTY2YTk5NDM3NDM3ZGNmNTJhIn0"
+        },
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L33-L105",
+          "version": "repo-lines-v1:sha256:c7824f0aa03ad24b8e6d69c46af8f0ff00e139fab6db315cf4e364c297be60a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZTExNmFiYjRhMGM3NDZjNjM5N2QwOWM4Y2VmNDE5MjliNGMyMTI5OTU3ZGFjZWM5YjhkZTMzNzkyNGNjMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1MjlhOGU2OWI2NWJkYTFmNDk0ODY1MmMxNTM2NDRiY2JmMWU3ZDc1MjU2ODU1ZGMxOTcyNGU3MGJiOTFkYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiODM1MWM0MzIwODZkZWNlNzI5NTllYjY3NmU1YWM1NjA2YTc1ZjkxOGI1MGJkZjI1ZjY3ZTY4NjFjYjEzZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3ZGZiODUzOGNiZjE4ZTMzYTUxYWQ1MDE4ZWNlODRmYWM3MjE1YWMwNTY4YzhkOWY3YmY4M2Y5ODA4NmEyNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69cec49c93ce44be9584f7b3ac440cf7",
+      "statement": "Adaptive tests script model behaviour (valid, invalid JSON, timeout, out-of-set ids) and substitute the provider resolver, so the full HTTP loop runs against a fake model.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_adaptive.py#L23-L53",
+          "version": "repo-lines-v1:sha256:229db98ce3ca8925886502cb2a0778508e1813e57f33fa83563c37f954c8076f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkOTE4MzNhMzVmYTQ2OGYwMjZkYjA1MjRhMjBjNzFmMTQzYWEzNzYzZmNlNGMwMDlmNzM0NGVjYzc5ODdmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNmVmYzlmYjQ5MWMxY2Y0MGY1MmFiMzQ2ZmM3NDEyMmQxNWU4ZjY4N2UzZmVhZDk3MmRmZjliYmM4NTQwYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZjg1YzYyYTRmZmI1ZjRkOGZkMGQzZjA4ZDBmZTNjMDkxZmE3NjRjMDM2YjRhYWU2NTJkMjJlOTExZmM5MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MzU1YmIzOWM5YWU2Zjc2YTFjOGFiYjVhODYxZTFhZGQ1YmM5ZjZlNzVhZGZhMjUwZjc0ZTFhMDlkNzgxNzgifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_adaptive.py#L56-L83",
+          "version": "repo-lines-v1:sha256:f06a1d5317a9f63bfe9a5b553d808ac165b0a87b27fc2eaabee063998b2e1348:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNGIxNmM0YmQ0NjUzOWFhNTNhYWY4MzFiOTZjNTAyNzhiYTFjMTJjNjBiYTkxZGMxNjQ5MWMwY2M1MjY3MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzA2MzU0NDBlZDMwYTVjZTUwNWIwYzEwMzgxNjk3MWM1YjMyNWE1NzJjZjVmMTk5MTY1NTg4ZTQyZWUyODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhYzQwNjhjMjlmNDA4YmNmNDMyNmIxNzcyNjI4OTFlMDcwMmVhOTdhODQ1MmQ5MjAxOTI2MTQwOWI1ZTcxZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMmYyZDM5ZDcxMWQ3NjYzZjY3ZTU5ZWM3MjZkODFkMTI5N2I5ZTM1Y2RhYzg2YjVjZGM4Mjg1ZDdiNWE1NDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cec938ee7c448589ea9a5f33875366c",
+      "statement": "Provider tests use httpx MockTransport to verify request bodies and status classification without network access.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L17-L30",
+          "version": "repo-lines-v1:sha256:198ae18840b4148c738d4403001abd00e1d8cebb18bfa7cd5b0500b1c598e4d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYmZiYjBiODEzYjJlYzZhOGFmOTIwNmVmNTZlMmQ0OWU4ZDBmNGYwMDEyOWZjNWU0ZjY4OGQ0N2Q3NzViMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYjY3Mjg1MTJiNDAwOWEwNTcwNzMxMzY3NmMxMjhjZGJlZjkyYzA3NGExMjU0ODI4NzFkMzNlZmI2YTI0YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MzIyYzQ0OTA5YmI1MDg3NGQ4NjUwNDE4Y2YyMmFmZTFjYjRjY2ExMTY5Nzk2ZTEzN2EzZWU0ZGRiNTI2N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4MTQwNTI4MGFjMWJjYzIwZGRkYjkzODcxOTVlYjc3NTUxY2MzM2M4MGEwNGI1ZjQ1ZTM2ZDE4YzBjMjA0NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbbf732e6d03469ab20393f6fc83ebe5",
+      "statement": "Redis behaviour is simulated with an in-memory fake for login throttling and a slot-acquiring stub for shared probe state.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L114-L141",
+          "version": "repo-lines-v1:sha256:c789b939ee99dca94a62061f8d212254eef0c6991f8b1a40bc611fed4cf17977:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNTZjNTJjMGQwZTJmZjE0YzRlYjYwYzVmNDZjNjEwNzFkNjIzMWY4ZDZhZGVjZTNhYWVkNTMyNDhjM2JiZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyYWRiNjMxMzZmYmI3NjMzMGRhZGQ2YWUzOWExMTJhMTQ0YmE0NTQwZjBkMWRkZmI4NzExZDI2YmM4MDYwMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MjI2YjQwYzc5NjFjMTU4ZDAzN2RiMmZmZGIzMDYyN2YwN2QwNjUwYWM2NzY5MzQxYWVkMjQ5YzM3YjYwZjMifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_login_ratelimit.py#L9-L58",
+          "version": "repo-lines-v1:sha256:f5fef6e159ea7a15ca0e080939258cd07978033fb7bd07562602a7f64729e70f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZjI4MzBkNWQ3MGY4MzU4ZDM5MjgwOGUyYzZiN2E1N2M1N2I3ZDlmOTFmZmM5OGNmYzkxOGI3MThjNmRjNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxZmM4YjFlNjU0YjU0Zjg4ZTkwNTNlYzY2ZGY1ZWM2ZWE1ZGI5OGI0YTQyMDYwNjAzNDBlYWEzOGZhYjVmOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzZGQ1NjRiYWFkMDZhMmQ1NDNlOGI5MWE5NjgzMTYyMWZiZGVkMDU4ZDFjZTY0ZmRlNDRhZGE0NjlmZTJiOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMzkyMjgxZmMxMTNiODc3MWQ2NTBkYTc5NDYyMDNlNWZhZTExNmJkYzk1M2Q3ZmYwYWJkOWE3ZTM3OGQ0MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_451d505b834f45a09281f7ec06ebf918",
+      "statement": "PostgreSQL integration tests are skipped unless TEST_POSTGRES_URL is provided and reset the public schema, so they require a disposable database.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_postgres.py#L1-L80",
+          "version": "repo-lines-v1:sha256:0f54e30ab0c7a16056b85f75f77e4eb8ee5e7e6129b684a610dbb086e371e3bf:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMmM0MzY3MWRiNzEyZDQyNzVhMDNmMTE3ZTJmMmE5NzljM2U4NjNkM2RmOWU3OTE0MTQ4M2JjYTNkOWMyNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNmRjZjhiMDQwNTgxMDZlODIxNDM3ZmY4Y2IzNmUzMDJiNTg1NzQyMzQ4Yjc3NjU1NjQ1ZTk1NGUyYTQ5MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_495c5a9532624254a2dd96526eb32929",
+      "statement": "The PostgreSQL module covers JSONB round-trips, case-insensitive search, idempotent light migrations, mutable item order, atomic notification dedup and admin login over HTTP.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_postgres.py#L95-L265",
+          "version": "repo-lines-v1:sha256:ded7baab51f4f8bf1ef9a40379d1bc42aa39284d703b1156ff9d3505a94644c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNWFiNzA5NzNkMzA2MmU1ZmQwMzdiNDMxNjBkZWQ1ODViYzQ5ODEzOGNlNGFhNmRjODVlOTYxYjE3ODY1YmE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNTgzZDc0MDQ3NTU5OGZhY2I1MTY3MGMwNWNmNTc5OTY2MDUwOWNlMTZmMjQwMmJmOTBhMjk0YzIyZTc3Yjc2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0M2EyMjUwNGFlMTM2YzRhMjUzNmQyNzA0N2Y5ZTQ4MmUzNWMyMmZlZGQxMjkyOGM5Y2QyZTY4MjgyNDhhZTZjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_33975e90616c48268627df7faa953d7a",
+      "statement": "The CI pipeline builds and publishes images but contains no test task, so the suite is not an automated deployment gate.",
+      "evidence": [
+        {
+          "resource": "repo://backend/requirements.txt#L26-L29",
+          "version": "repo-lines-v1:sha256:f9740e0ea9f7e07407d86e4d00e16d55cd65b8fef6ee6aef94cc4fbbcf070349:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDlkN2E0OTMxNTEwNDA2N2NjZDkzYzc5MjIyMjgxOWMyYTljYWQ3NjIzNTk0NjYxMzBkZWY5N2FlNzY1OGJjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5Yzg1Y2Q0MjA3YjA2ZTI5OTM4ZWVhODUyZDA4NWNkZGNiNGU4NzZkODUxNDUwNmI3MmRlZTJhOWU5OGVhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM0YjQ5OTA1OTQzNWEzYzI3MjRiMWYwMWE0Yjk2M2VlMTFiNWYxM2VkNWJjOTI3YWU5MzRmNDZkMmY5N2Y4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://cicd/02-pipeline.yaml#L32-L119",
+          "version": "repo-lines-v1:sha256:450f2daaa325c6b9a7d6913630d6c3c7799c0086f30e58b89f41d61c99248c72:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiN2FiMjUzYWQ2NzAyYmFiYmU4OTYzM2U1NzUzOGRlYzJjZDQ0NTUzYjdlYmZjYTI2MTIxYjQxOTYyOGQyM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5OWZmNjkzN2QyYWU4ZWM5MGQyMjExMWM2YWQ3N2E3MzIyOTk1NTU1MGYxZmEwODZjNzI5NDNkZGVkYmJiYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZGM2OTZmMjA1ZmNjYzM2Y2U2OTk5NDM5YmY4NjI2M2Q4YzRiYjEwZjEwZWViY2Q5Y2Y0ZWI2NzQ1ZTlhOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNDBlNDI0Zjc2ZDJhZjY0YWI2NGQ2NzNmYTMyMTk1ZDg0Yjk1MDU0ODNhNTI4NDNiZjg5NjMwN2FiNjIzNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc92d9bd52914f03865911fa9d5a515b",
+      "statement": "The frontend quality gate is the TypeScript check executed as part of the production build, with no frontend unit or end-to-end tests.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/package.json#L5-L9",
+          "version": "repo-lines-v1:sha256:d53081f2fbeb3d0c647b509b332ecd7ba974a22da8b629e275b785d03d1ea451:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2ZDgzMDkwYzZmYjkzNDYzYWQ0ZjJmODVmOGNhNTU3NmY3ZTg1ZTEyMWQ5NThhNTM3MThlMjFkOWY3NmU2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkYjc5Zjk3ZTU2Y2M3MTA4MDg2ZWYwY2Y1Y2MzOTNmNWRkNzBmYWI4Njg5ODE5ZDc1ZDNlMjE4ZWI1ODhmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc5YzQyZTE2YmNjMDU5M2VmOWRkNzIyNjRhMDFhYzA3ZjdlYmRjZTQxODI1N2JhNzE1YzViZjlkYzJlMDFlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYyMjdmMDM2M2Q5MjYyNzE5OWNiZjI5MThhOTBkYTdjODVmZDczZmQ5OTdmNzE2N2JjNjA0MzhkNTMyN2U3MiJ9"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentReports.vue#L93-L97",
+          "version": "repo-lines-v1:sha256:a9d64c7ebf3ed48f9a022a0cc2c487f8a402138cffc78f171a6c991b7cf62c87:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlmZDYyNDYyMGQ5YmRjNTZiOGNiN2E1MjM5NjhjOTJkOGYyYzc1YjQwYjcwZWQyMzE5MDhlZTFmM2M2ZDQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzkwYWQyNDVhZGQwOTc0Y2E2ZWY1Yjc5NDVlNjRlNWVlN2M0MDk4ZTUxYjkzNzYzNjM1Yzg0MWI5MWMwNTA3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2VkMDZiNjk2NDEwNDBmN2Q2NDNiZmI3MTY3ZjM0NTg4ZWI4ZjZjOTE2ZmQzYzdlNDdiZDYwODIyMzA5ODViOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6079d69355f14ef7a53aa29170ce223a",
+      "statement": "The backend suite now has 131 test functions across twenty modules, and the default run reports 127 passed and 6 skipped.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/conftest.py#L1-L35",
+          "version": "repo-lines-v1:sha256:3f2941cee3c863daa58f22365a84a8fd5231a0b1d5f15f12e4c01ea64f2da5bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjdhZGZmNTI0ZTA2MTYwMjJlYWRkOGY0YWYyMWEwNzc4YjI5ZmM0Yzc3YmRmZWZkMWFmY2UyY2JmNWU0YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0NDYyYjMxNzFhNjk4MjJkNzMxNDlmNTQ3M2VmN2U0N2Y2NzhhYjFjNzE0OTMzMmUwZTI1NmFkYjk1NDg0NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMTIxNzhkN2I2YzAyNmFmNDkyNGExOTdjMmY0NGNlNjg5YTZmMzk3NmMyYjljMWJkNGJkYjU4NjZlNjYzZjYifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L1-L30",
+          "version": "repo-lines-v1:sha256:cb03069413e6617e21efe598038661a40539a7463f9d4273a0d4be3a1725a62a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMWQwMWY3YjlhMzIwMzcxNjk4ZDNjNjJlMjkxY2VlMDI4NjY3NGNjMTI0ODhmYjNhYjRjYWRjYTgyYzQ1YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMmQwNTliNGNlNjU5Njg2MzBlNTE2ZWZjYjUzYTE1ZTczNmM2ZjYyMGJiM2UxYmVkYjEzNjIxYjk2MWM4MjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e106bbd4c0d4406da5e4e28cc3a0d4f1",
+      "statement": "A dedicated new-scale module covers PHQ-9/GAD-7 boundary totals, DASS-21 standard-score multipliers, SDQ reverse scoring and total-difficulties exclusion, college audience access, a full PHQ-9 flow with a critical notification naming the instrument, and dynamic export/class-report scopes.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L189-L260",
+          "version": "repo-lines-v1:sha256:3cc012ba348afaa3857d35607738fe1a4982cc647061ea55dd5aeb6bada70c98:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwY2QwYjhmZmU4ZTdjNDg3Y2MxYjZmYjNhNjY5YTEyY2VlYTZjOGIzMzZlZGU1NGQxYWY4YjViOWQxYmNhM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxY2E3YWJiNzg3Mzc2NTY1ODQxNzRlNjcyMGIwYjk1MGU3NmU0ZDlkNjJlMjdhODJiYWNkY2I4NGViNTZkYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3OTYwZDZiODAxZmM5Y2I1YzFlMDQwZDBmNGE1M2Q3ZmMzZjc4MzkxNWMyNWEyYjMxYzg5YmY5Y2M4YzViMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2YzE5NzA2ZTU5MjBhYzhjMmE1NTVjNmRkMTU5Y2MyZmVlZWUyYzk4YmYxNTIwYzFjM2RhYzdiYzliZmRlODcifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L269-L392",
+          "version": "repo-lines-v1:sha256:6fb609db5b4eef7962df078a12fb5f32e445976863a533eb29c8604dd0f26402:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYjE5ZGU2MWE5YzYzZWQ1YTU3Y2IxOGZmNWUwNmZhOGYzMTMyYjM1NzVmNjZlZWNkNjcyNzc5NDliMTllMDI3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZjQwYmMxMDE0ZDAxNmZjOTMwNDZkZDg1YmU5OTc5YjU1N2E5YmZmMjRiMzY4MjUxMzE1N2JkYTA2NTg1ODFjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzMDU2ZTc4YWNkYTcxMzRlZTEwYTAyMGZjYjUyZmVlZGIxYmY4NTExN2I3YzNmZDVhYWUxMGE5OThkYTQyMDU0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3MDI5YjA1YTA5MGM1YjAxNmJkM2FjNzFiNDhjMmMxZjlmM2YwZTYyYjY2YmIzOTdhZTEzZjM1YTk1ZmFiZDBjIn0"
+        },
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L55-L166",
+          "version": "repo-lines-v1:sha256:57214c9965223a78f39af2d4644f2bd22735f5405b1a51deb824a1252bfcc1c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2MDdhOTEzNzc0ZGZlZDgwNTNkNWQ5NTRjY2E1MjQzNzNkZjA2YjNjMTkyMDYxYTFkM2JhMWIwZmFlMzAzNDA1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNTAwNzk5ZTNkMmRjZjI4NTY2MzVmZWQ3Yjc5MDQ0N2I1NmRjNTQ1ZDAwMDc5MmQxZTc3YzZjNGZkMDVjZGM3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlZDZmOTc0MjZjNzc2MTMzNDg0MjE1ZjVmYmRkMzczOTc5YWI2NmIxMzg4NTZhYjcyYmI4ZDQzMjhlZTU5Y2U4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e77d9d2316b24ff2ba6136a56d449e88",
+      "statement": "Print-roster tests verify that 60 students compress into 30 paired rows, that the print CSS does not pin orientation, and that a class filter emits only the selected class.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L177-L216",
+          "version": "repo-lines-v1:sha256:4928505dcfa151ca70629fb16a9f6b3036776780bde2c21ee35ac0e19bcd49cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMzY4YzU5ZDVhOTEzMTg3YzFkYTBjYmZhMTZiNzZiNjcyYTQwYTM2YzQ1ZmZmZjk1ZWUyNzhkMDA2YTA2N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYzZjOGQyMDE5NDcyOGJkZDdiNmEyMzY3MDY2YWMwZjU4ZDc4MWE4NjdlN2VjOTE3NDdjZTA5NDZmYWQ3ZDQifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L218-L236",
+          "version": "repo-lines-v1:sha256:7f624be6a4388f91fa70853aa327ef2b5ee39d0a084907b21a2bcba8b259de5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmY2Q3MDJkNDMyMTYwNzcxYjQ0ODU5OTliNzU1YjNlYzc2YzgxNWY5ZjU3ZWFhY2RiZDJiNTExY2Y3OGIxNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YWYxODI0YTEwNmNjNWFlMmMxYjg4ZjcxZWQzZGJmOGE4OTFhMGJhZjRjYTliZjgxZDkzNjk1Mzk1MzkzZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c74e8453658742d78373c78a477dbe82",
+      "statement": "The backend suite has 136 test functions across twenty modules, and the default run reports 132 passed and 6 skipped.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L1-L30",
+          "version": "repo-lines-v1:sha256:cb03069413e6617e21efe598038661a40539a7463f9d4273a0d4be3a1725a62a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMWQwMWY3YjlhMzIwMzcxNjk4ZDNjNjJlMjkxY2VlMDI4NjY3NGNjMTI0ODhmYjNhYjRjYWRjYTgyYzQ1YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMmQwNTliNGNlNjU5Njg2MzBlNTE2ZWZjYjUzYTE1ZTczNmM2ZjYyMGJiM2UxYmVkYjEzNjIxYjk2MWM4MjMifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L177-L257",
+          "version": "repo-lines-v1:sha256:fc9606f486145f1ba970db3e692a0ff2f4371fc30557f902149d71df243250db:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMzY4YzU5ZDVhOTEzMTg3YzFkYTBjYmZhMTZiNzZiNjcyYTQwYTM2YzQ1ZmZmZjk1ZWUyNzhkMDA2YTA2N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYTE2ZmFmMGJlOWJiZmZkMGRlOWI5OTRhOGZjMzdmMzNiNjkyYTAzNjQ2ZGQ0ZWJlNTA0OTcwNTQ5MGUxNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ff21d87ddc447a7b8fb59cf2359d76e",
+      "statement": "Print-roster tests verify the two-per-row layout, per-class filtering and the class-summary student/teacher counts used by the print dialog.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_print_roster.py#L177-L257",
+          "version": "repo-lines-v1:sha256:fc9606f486145f1ba970db3e692a0ff2f4371fc30557f902149d71df243250db:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMzY4YzU5ZDVhOTEzMTg3YzFkYTBjYmZhMTZiNzZiNjcyYTQwYTM2YzQ1ZmZmZjk1ZWUyNzhkMDA2YTA2N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYTE2ZmFmMGJlOWJiZmZkMGRlOWI5OTRhOGZjMzdmMzNiNjkyYTAzNjQ2ZGQ0ZWJlNTA0OTcwNTQ5MGUxNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYjdiMjcyYWI0ZTI1MTc1YjVmZDI0YzEzY2ZlNTYzNDI1MTRjMDI3OTQ2ZjAzYjUzMDVkZjIwMzM3ODc5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fb48edb9700ae1a946b0e714b833e6987fe922ded4dc7ebc585a6b6271e348b5",
+  "claims": [
+    {
+      "id": "claim_8a2b44ec752d468eb746568bad12f4a8",
+      "statement": "Compassio is a school mental-health screening platform with administrator, teacher and student roles whose visibility rules are enforced server-side.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:ca3687bb083f532b6a26683eb3036e6fb741346d50d96a56cf46fc5a19c13159"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L491-L512",
+          "version": "repo-lines-v1:sha256:1bba8bdd884b48d163358582fb178c45c5d09933e60f22fd86844423371a25ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMTFjNTE4NTJmMzk4ZWU0NGNlZDJiMDc4MjQ5Y2M3MDE2ZWZjNDFiYTJkMjYxNDQ0MzhiYzA4NzVkM2NiMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZmE0ODE5ZmU2MTZiNzU3OGQzOWZkZjFkMTY0NmYwMzA1MTkwODExNTBjZjlmOTM2MTI0YTg4MDMwOWQ4MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MzUwMGQ2NTgxMWY4N2JiYTQ4MzJiZTA2MDZlM2RlYTE4YmUyNDE5N2U1NjU0NjQ0YTFkYTc2MzA3ZTk4MGYifQ"
+        },
+        {
+          "resource": "repo://backend/app/security.py#L66-L80",
+          "version": "repo-lines-v1:sha256:0300b30165108ca8c0dbf1f66d8718870cfc530d3d9dea5d6401678503dc9a1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYzk4YmZiNmQ2M2NjZjJlMWI4NDY4MmU2OTk5MjEyZjJjM2MxOTRjYjY3ZTk1OWE1MGJkNzkyMjNkNTQ5ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ODRmMWRmYTVhNjgwNjA3M2IwOTE4MDY1NWZiZWVjYWE1OTZiNzZkNTViMDQ5MWQ4MjJmNTIyYTViNjhjNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNmY4NDU3ZmUwYjMxZjMyZDEyZjA0OWM1ZDgzOTc0ZWFiYTQ3ODdjZTgzMWNhODJmMzhjMDlkOTUwZjg0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa36575492884f328378e9a3275e787d",
+      "statement": "The platform ships three instruments: a 100-item binary MHT, a 60-item five-point MSSMHS, and a 60-item six-point teacher reference scale.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L105-L146",
+          "version": "repo-lines-v1:sha256:81d7f37e5458c3599c90fcbbb5953fcabadb9d7d39d9ee79be8d2ba97852cfd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMzBmZTIwZjgxNjYzMjliNjAyZGIyZjMyNjY3ZGRmMDYwODc5YTAxZjE4ZDQ3MWQ0MTI0MjVkNGQ4NTM3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmOWI2YzdjMGI1OTRmYzk3N2JiNmE3OGJjMTM5YmQzMWViYTI4YmRkYzM0M2JhMDQyZWFlNjE1YmM1MjgyYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mssmhs.json#L80-L100",
+          "version": "repo-lines-v1:sha256:4ea4e7b068a1364200854a78a4d97147d7ad6c5081ec624ccfc069520f7d1b7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZmQwYzk4ZTlmMWVlMzY3NWZlYjFmMmY4ZThlN2VhZTc2NDc2YzU0NGViYzQzMzg4ZGI4OGE5YmZmYWRmODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NTc4NjA2Y2I0YjUwYjkxNDQyMTIyODBhMzJmYzc2MGMzNGIwYzJkZjIyYjIzMmM3MGFhY2Y5MjkzZmVhNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmYTUxNTg2ZDVkZjcxZGI4ZjIxNmEzYzIyOGIzNTE3YTcyZjE0YTliN2FiYTQ4NGViOTQ2NWM0NDkwZTIyYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1Y2ViMDY3MTdmMGRhYjdkNzQyNDgxMGVlYzYzMDdjOGMzZTgyODM3MWU5OGM2ZDk1NmJmMjkzZmY5YTgwOWMifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/teacher_ref.json#L80-L100",
+          "version": "repo-lines-v1:sha256:583276fcdf6a665f8a5c52676360159368407b747e90f0bd6582e5943c080f55:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmZTVhMDM5NTljODNmZjRiNmIyYWM4MTNjZWM3NzU3NzgzNWI0YTdmYjFhMWM0MDMzMzBmY2IzZDk1ODk5OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiMmE3OTAxOTQ2M2Q0Y2RlYzM3MzJhMjZmYmM1ODBhZGNjN2RjMThmMzRkYTc3Y2IyMTA3MzEyYzg4N2FiYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5088d994e5b54915bf768ebfe94a7cda",
+      "statement": "Scoring, validity and severity levels are computed deterministically from scale JSON for every instrument, including the generic scorer, and the model is instructed not to change those judgements.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L48-L58",
+          "version": "repo-lines-v1:sha256:b7ab854aa26e1bf3d3b0ab0028bae6ec57cbfe7b7ad61073a6fc58014c36db3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhODc1YzlhZWY5YjViYTgwOGJmM2EzNjUwZTFkNzQ5ZTRkMjU1MjBmMzBhMTIxZjJlZDdkZDRjNGFhNDg3YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YTYyM2FlNWU3NjE2MGYyYzM3YWUxODQyZGZjMDI1NzRlZWE5ODcyMmRiZGIyMmQxYmJjOTZjYWE4YmMzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMzAyNzFjOWEwYWE3MDUzMzhkNDc1NGQ0MWRkOGM0MDBjNTJjNzNhNWQxMTgzM2U0NDA3OThjMmFiZGMzZDEifQ"
+        },
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L217-L299",
+          "version": "repo-lines-v1:sha256:9b237b636a84f4c07603d746d57d0b1e45b1474810e305445b058397ec1f77e5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2RiMjVhMjZmYzZlMDRlNzYxN2ViMzBlZmFmZmU3NTdmZmMyZTMxOGVhZWRkY2E4OGZjNzg5YTM0MWY2ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NmQyOGQwOWY1YTE0NDEzNTM1ZDE1NzIwOGVkZTg1NTI5N2NmYWM5ZjM3YzMzNjViMDVjMmNiYzRmMjI2YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwOWIxYzhiMmI1ZDBkODVkMzlhMjE2MGNmNzQ5ZGUwMDBlYWQyMzQ2NjBlNDY0YzEyYjM5ZTM1NzU1M2U2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25a422ac4d024e94b57664bb66a209c7",
+      "statement": "Teacher self-assessment results never notify administrators, never enter class reports or exports, and cannot be opened by an administrator.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/risk.py#L84-L90",
+          "version": "repo-lines-v1:sha256:ff849a2848f18c6d5a41d37d9342a1de748b9c9715137a722dfd4f83abcff386:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE2ZmFlZTI0YTRmM2E4ZjA1NmNmZDBkMjY4NzRmZmUxMTlhYTEzNmJjMzdmZGY4YzUzNjI5OTA0Mzk2OTYyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdhZTJkYWQ0NDA0MGZmY2MxNjNlZTUyZDU2YTdmMmQzMDA2NzYxMTU2Y2FmMzAyZTBjOTUwNmRjNGE0YWYxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlNjYyYjQzYWQyOTNlZWIyOTk1ZDM5YzY2NzMwOGVmYTJlZDkxMDkxY2E0ZDE5YTk4YWM2M2MyOWUwMGQzYiJ9"
+        },
+        {
+          "resource": "repo://backend/app/export_service.py#L42-L47",
+          "version": "repo-lines-v1:sha256:c1440ef760ac48ca396973a15118c1436c5d1d7ad7485f01294b1ed888f0d92f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkwN2ZkN2Y0Yjc2MTczMTI5ZDE2ZDc3YjFjOWVmYjJlNDdmNjg5YjdmZTc4ZmE1ZGUzYTcyZWY5M2FmZjM2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJjYjhhMDQzM2FmNGI5ZDEwZjQzYzA5NDZkNDhkYzU0NDMzYTU2M2JiZTEyZWViZTJkNGZiNzIyZGM1ZDljMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRiYjg2NzYxMTc0YmE4NGQzZTYzZWE3NmFlNDBlOTNkZGM2ZDZjYjEwZjFkOWIzNzU4NTlkMjY2YTgwM2RlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY3M2E1ZTk0ZWI0OTY1YWNlNTVkNjkwMWUwMjBkYThlZDNjNzA1MjA3NDUwMDQ2OWY1MGI0ZDc3OGQ1MzcxNSJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L499-L508",
+          "version": "repo-lines-v1:sha256:07f915f0462e4f1ecb37d54c976e9f3f731f175e953b8b168b6d03bc4dadebb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ODBkMzIzNjhjMjEzNjc0MTA3YTYyODYyNjdiZjZlNWZmZjk4NzhiOWNmNzI0N2NjZDMzYWZlZjY1YzU0MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZDAxNGQxODMxOTNkYjJiZmUzYzE2ZWQxYTUzZGU0OWVlMDhhMTg1ZmJiMjJjMDZlNDY4MjE5YmJjZjA4ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNGQwMDUyNDYzZWUxZmVlNTM1MjFjYTQyODhjNjY2NTY5MzczZjY2YzFmYjViYmJkMmRmYTE5ZjQxYjllOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMDcyODFmYmM4OWIyMjEyZTdjMTVhNDY3NDE1OGZmNjc1ZTdlYjBlZjdlNjM3ZTg4MjAyM2IxZDdjZTU5NmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95914e3e470f4a3ea7e72ff1154bd94a",
+      "statement": "Model cost is bounded by consulting it only at checkpoints spaced 12 to 20 answers apart under the default strategy, with a rules-only mode that never calls it.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/config.py#L72-L82",
+          "version": "repo-lines-v1:sha256:112c36523df0448bd3203b04919beaf81d74ec9c952f1e2ce9fc555b3f9f3c23:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3N2Q5Mjc4ZDgyMmY5YTIyNmU3YjUwMTE3OGI3MDBkODdmYmE5MzQ3MmJhMGU4NDllMzBiOTUxZDM5OTZjODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MjY0YmE0NmEzYzJmZWZlN2IxYTk0MGVmMGZkMDFmYWQ4MDAzNTU2OTA0YTZlNjA5NzAwZWQzYjNlMmJlYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NDZkMTJkMWY4Y2MzMDBhY2EwY2Y0NDNhOTNhZDVjNTZlNDkzODU2MmE0MDk3ODJmOWVjMTIwZDc2Y2UyZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYTZlZThkMzc5ZTViYjA2NzkyNzUxMmQ1MGU5YzBlMjA0NjBlYjFiMDViZWYwODIzZjRmZGU0MzU0OTVjMDcifQ"
+        },
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L248-L265",
+          "version": "repo-lines-v1:sha256:8ab54733b8959a2195dc05f2ccbe917dafb221efd0c8b1e781b63542b18b8351:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZWU4YTI2NzRkOWQ5NWJhYmMzM2MwNWMxODhmNmQxODAzZTliNmViOWZmOWIxNjE1OThjZjJjOGUyNGMxZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMGRiYWQ5OGFiYTU0OTYyYTdkMDJiOGEzN2FiZWVmNGVmMjBjNzhkMTcxYTUyMWIyZTVjNzY3OWRiYWU5Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyZjYxZTU2OGQwNmMxN2RmZDAwNGZiNmNhYTk0ZTQ4Mzk1YTQyYTcyM2ZjMWI2YzQ4MTlkNzA1YWU1YjRmYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4N2E0ZGU4YTQ4YTgwYTFiNTU5OTc4ZDBmYWQ1MWVkNGVmZmE2ODNkYzA4YTdmNWRjODIwMjY2MGMxZTE0N2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae79978586de42ae9e6640f4a48bd09d",
+      "statement": "Assessments and results remain available when the model, Redis or gateway is unavailable, because selection, conclusions and caches all degrade to deterministic behaviour.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L348-L356",
+          "version": "repo-lines-v1:sha256:79414b03f08290eb4e3bc7b7390a98d817a70f3853121a0835c4bc132c0dad20:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY3N2NmNjIzZTZmYTY2MGI2M2IxZTkxYjQ2MzM4Yjk2Njg3OTcyMWQ3M2FlMTU4ZWU2NmY0NzJjMTZiOTRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcyYjBhZWU4ZjdlNWU5NDYyZjM1YjU1MTIzYTg4MDEwZjQwODA4YTAwYTVlZjc2YjlhYzlmNjY4NjE1ZDYxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTc0ZTJkOTg5M2Q5MjYwMTM0MDFhNTM0NzMyMzRlNjdhYTc1Y2EwZmFkZmE4ZWM2YjY3NTI5NmNhNDY5MTAzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmIyYTY4MjUzMzFjZmVmMDUxZWRjZDFmMDNhZmI0NWMzNzM4OWU5MTA2MTViZTEwZTAwOTkxYmMxODYwYTJmMyJ9"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L377-L382",
+          "version": "repo-lines-v1:sha256:b605e8f042686428d4cb1cc4245bf292ded5e288eb60f8709714bcfa9c010081:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFhMjQ4M2Q5Y2I3YWRjYWZiYmY3M2VjM2U4NzE2MzQ1NDM4MTcyY2MwOGJkMzA3MzBmNmU1ZjBmNGQ3MzMzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2MmU1OGVhMGIwZmQxOTViYTA3NjYxM2I2MzBkNTllNjdiZDQ3MGJiMTllOTdhMjBjOTAyMzY2ZTViYTBlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FkMjBmYjYyNTZlYTJjYWMxMzNhYTRlMDBhYzgzYWRhNzVlM2RjZDVjYTY2YTdjMTg3ZGFmODU0OGU5YThlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDU2MzdkNTg5Mzk3N2IyZjU3OWIxNTllZTBmMDNlYmI2ZmVjNWFiMWU1M2U0MWMzYzY0N2U1YWE5ZTJmNTEyNCJ9"
+        },
+        {
+          "resource": "repo://backend/app/next_cache.py#L100-L114",
+          "version": "repo-lines-v1:sha256:46fe5556181b326f7246f4c3f92d901040997238ef4421474b3d2b9ef6e4a1d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMDcxYjkwODU0NGI1MGY4MzgxODQwZDhlNDY3NTQzMWFhZmNhMjU4ODYzYmQ0NDVhODE5N2ZiZTM4ZTliOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTYwMGE3M2QyZTAyZjM1MmI5MGZlZjFkOGQ2MzgxMWJhNGE4ZWUwYzFiZWFhN2FlNDY1OGYzNmFhMmUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0OTI4OTlmZDY0NWRmYzAxMGUzNmM3ZWI3MTI2NTMxOTJiYzFjYmNkN2FiYjIzYzU5NWJjMjM5NDdiMDhhNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MmVkMDAyMWRhZTE5NTBiMGM3NDllYzA3YjIxODZlYjYyOTNlOGJjMDA5NDVkZWQ4ZTdlMDI1MTZkOWFkYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fb1cf15626d497a97588ff9db5db605",
+      "statement": "The runtime is a Vue SPA served by nginx in front of a FastAPI application backed by PostgreSQL and Redis, with an optional OpenAI-compatible gateway for model calls.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L49-L70",
+          "version": "repo-lines-v1:sha256:33accb069f6148cf169795074b294b63094c9b4d4eab734010985b7b22d33a40:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMjIxNjA5MzQzNjc4M2JhMzA1ZDZmM2EyYjBlOWZiMGI0MDc4ZWJkZjU1ZWY3ZWQzMjQ3ZmRjNWMyNGM0OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNmFmZmJjODNhMmFiMGJjZjlkNTAxMGNiYjY3ZTExODE3M2Q2YWE1M2U3MTZhYzNkNmVlNTUwZGIxMjUyNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMDQ1NWU3MmI5NWM1MmVlOTIyNDE2MzA2MDFhYWE2MDI1Mzc0NDJhMWNjMDllY2Y4OTIxMzdiNTQwYzA1ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NWQyMWU3MDY4YjkzNjI2ZjIzNmE1NjllNjM3NzQ5YmNiODQyMTViZmIyYzczNTEzNjJlNDVmOTE2OTU1ODMifQ"
+        },
+        {
+          "resource": "repo://deploy/compose/docker-compose.yml#L1-L55",
+          "version": "repo-lines-v1:sha256:ce4e115c1c492993d0fc0e2fd4490953f167fadf1ff27976f4ee23a161b7f711:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODZmMTZiMTJjZjNmZDQ4ZThiNDExYjZlZmM2ZjkxMzA2YjZmMGRiZWVmYzkxZjk0ZDYyZmFmZjY2M2QwYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MzFlMjYwMzk4YWQ2MTA5MTRkZmMyOGYwNDhkMzkyNjRiYTdkNTAzMjc4ZGQyZjhiYjFjNGMxNGI0OTlkOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzQ2ZGFjZTQyNjQwZDE5NGMyY2EzMzFmNTZjNTA2NWFjZTUxYzk5MjM1MWJjMDNkMTJmNGUzOGQyNTgyMzAifQ"
+        },
+        {
+          "resource": "repo://frontend/nginx.conf.template#L8-L25",
+          "version": "repo-lines-v1:sha256:dcb2bb0813b2631d12f128a4635d3d9cf8e64c141b64dffacc4cd4fce0ec3f4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YmZjYTAwNjM3NmQxOTAxOTU5N2FjOTJlOTU4MDkxNTBlZTcwZDI2MDVmYWYzY2FkNWIxNzZkZjJlYjIwMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4OGZhMjczNmM5OWY4ZjBiZjRlZTlkM2FiOWQ3NmQ2MTYyYTA0NDMyNzVlMWY1ZDU1NGJmZTMxMDg3ODMyZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkYjEwMGM4NTBmMTVjOGZmMWQ1YjYwYWM4MWU3M2IwZGExNTczYTA4ZWFiN2VjYWQ0Njk5NjY0NDZmZDUxYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dacc86c3744741fc96d632495dad2bab",
+      "statement": "Two deployment shapes exist: a single-host compose stack and a kustomize layout whose production state is managed from a separate GitOps repository.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/README.md#L1-L7",
+          "version": "repo-lines-v1:sha256:d425ab82ce6fae4cca18705322c0689c16d9f339aad836fdf1ace3e3ebac5244:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIwNjA0NmJhOGFiM2Y1MDkzNjI5ZTY3OTA0OGY1N2Y4MWUzYzk3ZjRkYTRiOWM1NTNmNDk3NjZjYTRkNGQyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI4OTUyNDMwMDYwMWNjMGRlYjRmYmVmMTUzMDQzOTMxZDBhNTk0ZmViM2EyYTFlMzVmMjhhMTExNTA0MGYyMiJ9"
+        },
+        {
+          "resource": "repo://deploy/k8s/overlays/prod/kustomization.yaml#L1-L10",
+          "version": "repo-lines-v1:sha256:ac7fcfac5c52467e3b305215d8ec3e6e894f442561ac243a9ca4aa18715de29a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZDIzMjMxZjEyNmYxNWIzYzM2NjE0YTM0NWY1OGM4NTkwN2Q0MmY3NjVmZmRiZTdjMDFmNGEwZjJmZmI5NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MzA0MWVhMTNkZGRiNWU2MWI3OGJkZmI3NTRjN2ExMmNhMmQ4ZjVjYTBkYjk4MGU1Y2MxMWM4YmM4YTk2ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2MxYWJjZTU1YzQ5MjU1OTcwMzBhOGNkN2I1YzBmY2I4MTdjODg1YzAwYjczMWI2NmNlZTg0ZmVkMjc2ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f5dd156871f4320aab1235e81f8060c",
+      "statement": "Reports always state that results are developmental screening references rather than medical diagnoses.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/ReportCard.vue#L193-L196",
+          "version": "repo-lines-v1:sha256:2dfc99d6620c0040fdec098ef88b94769f8acb5da7cc455f85dfc5036e5a4ab5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA1NjMwNGIwZWVhYmQ4OGFkNGNiZGQ2MGJkZjQ2NjUxYWQ4NTdhZDFlMDEwNGU0MmFiZmY2YjA0M2FlOGVhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI0MTYzNjc2ZjY5ZWI5MTg1NGU1ODI4MTJlMTlhNDcxMTZlMTE1ODI2MGM2MjRjMWY2MmQ3NDRkMDM5ODUzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGExYjI0NWVhOGQxYzAyOGJhNmRlMzMzNzU1N2I5NDk2YTlkMjBhNjRkMGNmOTg3YWM0NGRkN2JjYzgyMjgzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE4ZWFkNmViOTliYTUxNmRhYWEyOWVjM2RmYTdjNWFhNzcwMjA5OGZjYTJiNGM0YWIxMjI3MWYzNjhkZTMxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1521ba0a457a477280140251e49d9dbc",
+      "statement": "Seven instruments are available, with audiences spanning primary, junior, senior, college and teacher roles.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/__init__.py#L7-L17",
+          "version": "repo-lines-v1:sha256:b2eaa79b110109cc8a0019fa6c5d2a9cceec60874b5f021c240a25c0065312ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0YjhiMjdmZjA4YjM5MDYyMjAzM2M2ZjZiYzBlZGVmODBhNjFlNWI1MzUxZTg3Y2U1YTMzNTEwMmIwNDUwMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYmE0ZTFhNmNjYjJmYzlkYTE3Y2VlOGU4MzQ1ODI3NTIyZGUzM2M1NTk2N2I0MzI2YmQ2ZGJmMjg2YzNiODkifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/phq9.json#L6-L6",
+          "version": "repo-lines-v1:sha256:79f69ebff335a8cc2a4f29d78f690f3d535dd1e35f9de7d560f95b308cfc2e49:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc4YmI1NjdhNjQ0MTE4ZDc0ZDk0OTVjYjcyZWY5ZGRjOWFmN2IwNzk1ZDc5ZjJhNjZhZmI4MTNlOGVjM2E4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk2MTcxOWE3ZTFlZmRjYjg2MjBjZjkxZDA3MjIxZjQwMWYxMDRlZTE5N2RhZmRiMjBhYjVmNjFjNThmNzY4NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/sdq.json#L6-L6",
+          "version": "repo-lines-v1:sha256:36bb24b297afa8a7560733f7f373f44d69b34437f8a61ee0533ebe21c8886f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZjNDQzNjgyYWQ2ZGYyZDcwODkwM2I3ZjI2MTUyNzljNWUyN2MxZTUwMDIwYThlMWU3YzA2MWM4OWYzZjUyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg3YjM3Njc3M2Y1NWQ5ZjkwNWJjMzk5YzhhODY0NzNiYTE1ZDY5YTRiMDY3OWUzODBjZjA4NDRkODRhMTNkZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T23:26:29.559Z"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:342dd572376e8598c81d7a05800f7be3fe069851333c4598fd3c9228aed77a53",
+  "claims": [
+    {
+      "id": "claim_6ba0c83b23e84acbb8447a2e0e25e550",
+      "statement": "The selector returns the chosen item, optional transition, fallback flag and a source label that distinguishes finished, coverage, weighted, LLM-assisted and fallback outcomes.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L203-L226",
+          "version": "repo-lines-v1:sha256:a4b37eb3ced5c7afc432f120b3c54a6d219563727215e684a497ce82bae3d7b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMWU3MGMxNjRjMzA3MjVkNjdmMDdiOWE4YzI0NTg3NTIxOGM2ZWM3NGY0ZjMyOTM1N2MyMDRkZjMzOWIwYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MmRmZTMyNjgxNGU1MTIyYTM1M2Q1ZGJlOGZlMjA3MmYxMmNhMDY4ZDNhMTgwNjYzYTg1MDk1YmU3MDBkM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNjFlNTRjZmY5Y2Y0ZGM5MzYwZGQ3NzM5MmIwNGRjZDc0MjZjNzdjZDgwNjQ3N2U2NzFlZTlhMjI1OGY3YWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05ebee7db7a84d7abb148e4191313748",
+      "statement": "Validity items are ordered first, followed by per-subscale coverage items for subscales with fewer than two answers, then risk-weighted subscales.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L93-L138",
+          "version": "repo-lines-v1:sha256:a6aa3ef4456058d63a11eb85954146739d3ffede2926da3a4398136cb30b63c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNmQ2NjVkMjU0N2E2MTVjMmVkYjBhZjE4ODI3MTZmOTI1ZGQxNGM2ZjMwZWU0MzJjZWIwM2Q1ZDEzN2FkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNTMwMDFhZTE2YTgyYmZiYTRmYTllZjI1MTdkYWM2OGNlNjJkMDY3Yjc4NDY0M2FiMDlmYzg2MjNmMTIxYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwYjIxYmY4OTVmYWUyZDczOTIwZDkzMTc4Y2ZkNTg0MWNkZjhmOTUyNDUxNmM4YTU2NTg0MzZhNGFjNDhmM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4NWU3MDk0OTVlNTYwNmY2MmY1ZmZmMmZkN2RmNjJlMGE5ZTgzODZjZmNjNzgwMjYxZmFiMTY1NGJiOGZiMWUifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_adaptive.py#L86-L92",
+          "version": "repo-lines-v1:sha256:7fe7f18dcc294a6b40d9c8324e4c54861343fc77b253ce75ac56f394ed59736b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGExMDk3N2U4MDJjOGJiMjUyMGU5MjkzNDlkY2ZjNzU2YTAwZTgyNmU4YmM3NjFkNjkxYzBiNmNhMDIwNzQ3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM1MGQ2YzRhNjY2MjVhNDM2ODJiOThiZTBjOTQ0ZjkyNDczNDExYjIzOTg4MTVjMTQ4MzVlNjE4Y2I2MDVmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzViNGZlMDJmMTkxNzM0NGVjM2I5ZmRiZWIwNTQ3OGZhMDM4YjY0YWNkNjA2Mjc0MTE4ODI0NzAzMzk1YzhkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjk4ZWYwZGExZTlhNmQ1Mjk4ODBkZTIyNDgwZGRkYTdkNWExNmQwMWZkZjc0N2Q4NTViZTliYjFjZmFlZGViMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2018cdbea304309a60febf3f4a3685a",
+      "statement": "Risk weighting is direction-aware: MHT uses the raw sum against its cutoff, other scales use the mean against a threshold, and factors declared healthy-when-high (teacher scale, SDQ prosocial) are weighted by their gap below the threshold.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L45-L68",
+          "version": "repo-lines-v1:sha256:3a3722e865f323660ad71013629efb80f0778b7b8d5c95217afe0c5839edaa93:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZmY2YjczNDA2NjhkZmU4NjQ4YWZjYTM1MjZkZjRlZTNiMjM3MDI1ZmQ0MDNmM2I1NmY1OTdjYTFiZjgxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMmQyMDA5MWQ1N2M2ZTRhMGRmYWY3NmFjMmMzMmE5N2ZmZDNiMmJhN2MyNzY4ZTEyOWVmMWI0MzlhNmU4YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ODY0ZDQ1OGI1NDNjYjQ0ZjQzMmZmY2Y0NzYxNmMyNjFiM2NmNTVjMWQ3MTYyMGE1ODhiNjEyNzZjYzNjNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NDJkMDFkMGE5ODQ0YjJlMjljYzk2MTdlYjZmMTFiOTkxZDVlNmJlMTZkODk1YWIyMWJhZDAwYTVmNTExZTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_957f4815333e4b668605b5a22869c1d9",
+      "statement": "While any subscale has fewer than two answers the selector serves the first deterministic candidate without calling the model.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L241-L243",
+          "version": "repo-lines-v1:sha256:3054b7332d143924df4b52520b8059dc8285380e470fe6dc8a362484339cca45:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJjZmJiZTRiYmJhMDQxYjU0ZTFkMTNjNTY2OWY2YzNhZDJjZDI3NWJjZDQxODY3MTk0ODI1ZjMzYWE5ZThiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0MTkzNGNmZWMxNmE2NzM2MWNmOGYyNmVlNmFjNjY4NzA4OTJmYzIzNjNkZjY4NDVjMjUxNTljNTM5NTgyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQ0ZTY3ZDNjNDAzNDQxNDhlNzhhMWQyMjY0ZGY0NTZjMGE3ZDgzZDNjZGM1NGRiZTJmOTIyMzc0MTJmZGI4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJmYzE4NDc1ZGE2OGJlMmU2YjhiNDA0MzVlMzliNmNmNzdkMjdhMDliN2ZlMjVmMWY0Y2ZhYmJkMGE3OTA4ZCJ9"
+        },
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L75-L90",
+          "version": "repo-lines-v1:sha256:b55aba23284657215e9fbf13aa4e7b323002b545acd38aa9c93b1151155047a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjOTA0ZTllYjE5ZjhjZjkxNmI5ZmFhZmFhYTkwNTJiMTFiZDI2OTk5OWYzNjliYWI2MzZiOTRjNDZmNzYxYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmM0NzExZWNjYTA0NTBhZmM4MzI3NzlhODg2NzZhN2M2OTYwZmEzZGE1YWY0MTBlZTAyZDFlMDE1MTU5MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYTU2MTk4MmY3ZmU2Yzc3YzljN2NkZWFmZTdkZWE1OTRjNzY3NWMzZDY3OTdkMDdhZWE0NGI2YjQwNjMyYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjODM2NDk3NDdlYTQ2NDg1NjU3NTE5ZGJjZjcxNWFkNzAwMzU5OTA3MWYzMDg2OTFiYTllOWM1YWFmNmY1MjYifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_adaptive.py#L152-L172",
+          "version": "repo-lines-v1:sha256:b5ab14396407d4de867752d54f228d46dac2de2915215e8944e9cc0b46d0120a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzI3YTU0MmRmZjNjY2RmNTUyYjZhMzczNjk3OTU3ZmI0MzAzNDExYjFkM2FkNmU5Y2Y5MTNiZDJmODBhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NDk2MzhjOGJjM2VhYjIxOWE4YzEzMTBmYjYxYWE4YmE5MGQ4MzE5OTcxMzBmNjVlNzViYjc4ODg3Y2I3OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMzNjZWJlMTRkYTdiMjgxMDk5YzZhZTAxZjcwOTAxNzczYTNjNTk4MDBiNDM3MTI3N2M1N2EyYWRmZDdlNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef5be727a28748799cfbb51aeabd0ec8",
+      "statement": "The fusion strategy consults the model only at checkpoints spaced 12 to 20 answered items apart, while rules_only never consults and adaptive consults on every weighted item.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/config.py#L72-L82",
+          "version": "repo-lines-v1:sha256:112c36523df0448bd3203b04919beaf81d74ec9c952f1e2ce9fc555b3f9f3c23:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3N2Q5Mjc4ZDgyMmY5YTIyNmU3YjUwMTE3OGI3MDBkODdmYmE5MzQ3MmJhMGU4NDllMzBiOTUxZDM5OTZjODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MjY0YmE0NmEzYzJmZWZlN2IxYTk0MGVmMGZkMDFmYWQ4MDAzNTU2OTA0YTZlNjA5NzAwZWQzYjNlMmJlYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NDZkMTJkMWY4Y2MzMDBhY2EwY2Y0NDNhOTNhZDVjNTZlNDkzODU2MmE0MDk3ODJmOWVjMTIwZDc2Y2UyZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYTZlZThkMzc5ZTViYjA2NzkyNzUxMmQ1MGU5YzBlMjA0NjBlYjFiMDViZWYwODIzZjRmZGU0MzU0OTVjMDcifQ"
+        },
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L248-L265",
+          "version": "repo-lines-v1:sha256:8ab54733b8959a2195dc05f2ccbe917dafb221efd0c8b1e781b63542b18b8351:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZWU4YTI2NzRkOWQ5NWJhYmMzM2MwNWMxODhmNmQxODAzZTliNmViOWZmOWIxNjE1OThjZjJjOGUyNGMxZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMGRiYWQ5OGFiYTU0OTYyYTdkMDJiOGEzN2FiZWVmNGVmMjBjNzhkMTcxYTUyMWIyZTVjNzY3OWRiYWU5Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyZjYxZTU2OGQwNmMxN2RmZDAwNGZiNmNhYTk0ZTQ4Mzk1YTQyYTcyM2ZjMWI2YzQ4MTlkNzA1YWU1YjRmYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4N2E0ZGU4YTQ4YTgwYTFiNTU5OTc4ZDBmYWQ1MWVkNGVmZmE2ODNkYzA4YTdmNWRjODIwMjY2MGMxZTE0N2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9a09c55da214f7f80edce4f3c3dee66",
+      "statement": "Checkpoint state is one integer per assessment stored in Redis with a two-hour TTL and a bounded local fallback, and the interval is derived from a deterministic per-assessment seed.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/checkpoint.py#L31-L57",
+          "version": "repo-lines-v1:sha256:caa9b61be78306f774242896d8bb752ee9e21809b73e0d69024b5ef2a88bbf62:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NDhiMzUyMDQ1NTlhNjdmMGJkNWE1MjExMGNmYjQ1MDRmYmI1NzJlYzhmNDNjNTM1Y2Y5NmE4OWVlMGY4NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMTgyZTcxZTIwZDJhMWMzYjk1NzlkODkwNjVlNTIyMjEwYmEwNzkwMWUxYzAwY2Q0OTRmMDcwMWQxYWUxZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyOGEyZjM3N2YwNTZiZGNjZmEyODFiZTEzYTA3MWViOTgwOTcyYThmZDQxNjM4YjgyYjI2MThkODYzZjU0YWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8bea3c4550a4d2b8522ecd56a94ee44",
+      "statement": "Reaching a checkpoint advances the schedule and repeated calls at the same answered count do not consume a second checkpoint.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/checkpoint.py#L116-L132",
+          "version": "repo-lines-v1:sha256:40d79425cbccc777b42a585b2ec5b7a6693217d79c4f60cfdc3533a1a188f0dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZDMyZWNlYTkzZWQzMTU1ODc4YmViNzBlYjIyODIyYjc0NWRiYzAzNmMyYWQwNGIyOWM4ZTRlOWRmZmQ3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmM0NzExZWNjYTA0NTBhZmM4MzI3NzlhODg2NzZhN2M2OTYwZmEzZGE1YWY0MTBlZTAyZDFlMDE1MTU5MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZGJiNWE1Zjc5NzIyZDVjYjRhMDhiNmQ1ZDk3NGNmZDk4ODNmYjM4ODAzZWE4Mjk2MGJhYzQzMGRlYjAxNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMjM2N2JkMGRmMGE2MmRmYzNkMTIxOTkxYjI5OGZlNGU5YzNkMzI2NzUyZTY5ODU1OTQzYjZjZjRiMjQ4M2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e10ac347719847929dd7f2e87aa3e85f",
+      "statement": "The model prompt contains per-subscale aggregates and candidate ids with subscale keys only, never question text, and requests a JSON ordering plus an optional transition.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L270-L310",
+          "version": "repo-lines-v1:sha256:0ea33eda914bef23d25e0b10cb047b26acceaa3a96f4f42e737f8bbcff97f647:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OWU0MmNkN2NkNzlkNDIyYzNmZWY5MGJjOTkxNDI0MWRmZjUyMzRmYmY5ZjdhYjgxODM5MjdlOWE1ZmY0ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNDNkOTNlOTczMWI5ODZiZmM5NzM4NDdmNzk5MmViMDRkMmQ4YmU5YTBkMDAwNTFkODYwMGJiODZmMGIyMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_983e2f1a92ad44598a89ee4bf199a81d",
+      "statement": "Model orderings are sanitised against the candidate set, dropping non-integers, duplicates and unknown ids, and an empty valid ordering counts as a fallback.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L177-L200",
+          "version": "repo-lines-v1:sha256:1cb9b63a6a9640ad84d0eef02e3578eb2dfd1a2a586af631be23867f6f9451c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZGJhOTQ1ODcyZjNjM2M3NGM0YjEzNTBkYzBlMmIzZmI4MWE3NDhmMDEyYzA1NjdjNjk1YzgxMjY2Mzg2ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MjFiMTRlNWQ2MDE4MmQ5ZGJiMmE5M2JhZThhOGNhNjAwOThhMzI3M2MzZGZiOTg3OTQ5NTRkZDQyZGFjMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMTUxNjdlYTc4Y2JmYjcwMGMxNDBiNjYyNDc2NzBhYWI1OTIxNTg2ODM2NWUxOGJjNDQ5ZGQwYTcyZTZkN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMTIzMmJlOTBkOWM5M2MzNWQ2NWE4NjM2NmE3ZGQ1YTE0N2E4YmMxYWQ4YTgwZGNiNDAyZGY4MzcwNWU4YjIifQ"
+        },
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L311-L323",
+          "version": "repo-lines-v1:sha256:063aad11e244c90b4218378d04b674cd2294f72f8976df0a18a814536c1b5c7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlN2I4NTBhODA2ZThiZTA3MDMxNWUxMTg4YjZhYTY1MjJjZWUyZGNmMTg3NzNiOTgyYzU3MTNhZWQ5YWNlMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNDEwY2U2MzBiOGIzOTcyYjIwNDUzOWUyMDdlM2MwNWNjNTVlODY2NzZiMjk1MmZmYWZkOWJjZjkzNDg1NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMzYwOGU4NWY1Y2RhMTQ2Yjk1OGQ1ZGFiMjA0N2U1MWFlMWM2MzY0ZmUwMmViNWViNDQzMmNlZmNmNDljZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YmM0OTdjNmZjMmMwOTU2OGE2ZGNlNWVkOWI5YmM5ZWM2YjczMDVhMDA1Yjg5MzA0YjM1MzM2NDgzMjk5M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb5926e83b094178aec56c5c0e316ad1",
+      "statement": "Timeout, transport error or unusable output serves the first rule candidate with no transition and records a rule_fallback outcome and fallback metric.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L324-L356",
+          "version": "repo-lines-v1:sha256:587f28630ae06531c9bfbb8e7d4be4536f7b13d9d404cd13155aaf354c4d930a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YTM4MjQ2Yjc3OTY5ZjE4OWQ4NDViODIwYjIyYmJmNjllNTczZjIwYTMxMTNlMTc5ZTkwNGUwNDEyNWQyMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MmIwYWVlOGY3ZTVlOTQ2MmYzNWI1NTEyM2E4ODAxMGY0MDgwOGEwMGE1ZWY3NmI5YWM5ZjY2ODYxNWQ2MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YmMxNWY1ODk3ZmM4NzQ3NGM4ZjQ1MTQ2YTgwOWZmOWNhZDNjYWQxNGI2OTBkYzRjOGM2MmI0MGQ5ZmExYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMmE2ODI1MzMxY2ZlZjA1MWVkY2QxZjAzYWZiNDVjMzczODllOTEwNjE1YmUxMGUwMDk5MWJjMTg2MGEyZjMifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_adaptive.py#L273-L293",
+          "version": "repo-lines-v1:sha256:93725ef76cd16b46de67f375ecba2d23b5cd8c4d5857654ce55d041e334115ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZjMzZTFmOWM3Y2EyYTE0NzRkOWJlMDRjZDU3YWU4MDU4NDY0Mjg3ZTI5ZjUyNTk5ZDRiNGU1YTY3M2U1MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNWIwMzYyZGYwMDliYzZjNDIxNmZmYjFmNDdiNTJiNDNkMzY1Y2RiNDE4ZTEwYjg1MTViZjU4YzI1MzhiNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZGJkZTMyMTE1MjBmMzI5Y2UxNjFkODZkZDBkODE3NDlmMjAzMjZlYjJkZTEwNGY2MGRiYzBkYzg0N2NhMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllODAyZGI1NmYzNzdhMDBjZmFkZTc1ZGQ0ODVhMDExZTRhNmExNjE3MGU0NGYwYTZiZjA1Nzc4N2M2NDkzMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fd3f2f8eee74c0ba01e9cbdda741a0a",
+      "statement": "A fusion run over the 100-item MHT stays within 4 to 10 model calls and makes none during the coverage phase, with each consultation mapping to exactly one assisted or fallback result.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/test_adaptive.py#L180-L211",
+          "version": "repo-lines-v1:sha256:5fa967cd869b851ed9033c606eb2e341df7b14cc32e6615979574c4dbc86840f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZTMwYjk5NTIzMmZjMDY0MmE3N2Q4OWNhYTk0OTJjY2MxMTRlNDVkMmQ4NTU4MTJmMzIyMDI4YTdiNzA0N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMjQ2ZTIwODJmYzgzYjNkNzcxYjA5ZTczOGNiMTg1ZTA1YzQ1NTc1ZGMwZGE5MDBhOWU3YWE0MDhjMWIzNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4MjY3NmM4ODhjMWE0ZDlmYTc3MmZjZGMzMDJmNzczYmM3MjkwZWViZmY5ZGEzNmEzOWY0NGMzMjExOTgzODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNTFlZDk4YWI2ZWIwYWFkNjZmZDA3MTQ5NmU4NTU0NWNiYTY5YWYzMDIyOTcxYzU2OWU3MGQzMTc3ODEyNTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a192e38083ff48458070f1e07417c3e3",
+      "statement": "Because the first checkpoint is 12–20 answered items away, 7- and 9-item scales never call the model, while 21- and 25-item scales can reach at most one checkpoint.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/checkpoint.py#L116-L132",
+          "version": "repo-lines-v1:sha256:40d79425cbccc777b42a585b2ec5b7a6693217d79c4f60cfdc3533a1a188f0dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZDMyZWNlYTkzZWQzMTU1ODc4YmViNzBlYjIyODIyYjc0NWRiYzAzNmMyYWQwNGIyOWM4ZTRlOWRmZmQ3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmM0NzExZWNjYTA0NTBhZmM4MzI3NzlhODg2NzZhN2M2OTYwZmEzZGE1YWY0MTBlZTAyZDFlMDE1MTU5MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZGJiNWE1Zjc5NzIyZDVjYjRhMDhiNmQ1ZDk3NGNmZDk4ODNmYjM4ODAzZWE4Mjk2MGJhYzQzMGRlYjAxNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMjM2N2JkMGRmMGE2MmRmYzNkMTIxOTkxYjI5OGZlNGU5YzNkMzI2NzUyZTY5ODU1OTQzYjZjZjRiMjQ4M2QifQ"
+        },
+        {
+          "resource": "repo://backend/app/engine/checkpoint.py#L47-L57",
+          "version": "repo-lines-v1:sha256:2bf613ee2beaa0fad9bd7dfe799996655a3098caec55bba7857d9dd764bb4c7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjk2MDBhOGUyY2MzNmMxMDUzMjA5MjJiMzQ5YzUzMDdmNzk0ZjBjN2JjN2U2ZDEzNjBkNWNmNjgyZDc1NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmN2Y5MDdjNDFiMTgwYzY5NGY3N2ExNDBmM2FmNmFmZTgyMDYwZDAwMjJjYjUzY2Q3ZjlmNDlmNGI0YWY1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyOGEyZjM3N2YwNTZiZGNjZmEyODFiZTEzYTA3MWViOTgwOTcyYThmZDQxNjM4YjgyYjI2MThkODYzZjU0YWIifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/phq9.json#L1-L20",
+          "version": "repo-lines-v1:sha256:32c1601d3b87f3cc16ad418e2628058c59f0a03df7701447977df2ddb08755f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjRjYjY0MjI5MDMyY2M1OWMyMWI3YzFiYjNhNzk1YjgzM2Q3NGJmZjI0NDMxYWM1MGMzYmRmNzEyZjcwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkODgzN2E4ZmY3ZTkxM2UxODY1NmJkZmNiZGE4MWU5MDNlOGNhMGNjZmU1YTU4MTVmYzFkNDk4OTRhMjEzOGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T23:26:29.559Z"
+  }
+}

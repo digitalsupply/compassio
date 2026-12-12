@@ -49,7 +49,7 @@ async def generate_conclusion(
             "你是一位学校心理健康筛查助手。请根据以下量表得分与预警标记，写一段120-200字的结论。\n"
             "要求：非诊断语言（\"筛查结果提示…建议…\"）；正向框架；1-2条可执行建议；\n"
             "出现较高风险时建议联系心理老师；结尾一句关怀语\"这不是标签，只是一次看见自己的机会\"。\n"
-            "分量表与总分的等级（subscales 中的 level/level_label，high=明显倾向、mild=一定困扰、normal=无明显倾向）"
+            "分量表与总分的等级（subscales/factors 中的 level、factor_bands 中的 level/label）"
             "已由系统确定性判定，请严格与其保持一致，不得改判或自行调整严重程度。\n"
             + priority_rule +
             f"结果：{scores}\n"
@@ -126,7 +126,20 @@ def _template_conclusion(scale_id: str, scores: dict[str, Any], risk_flags: list
         base += "这不是评价，只是一次关照自己的机会。"
         return base
 
-    level = scores.get("total_level") or scores.get("overall_level") or "normal"
+    level = scores.get("total_level") or scores.get("overall_level")
+    if not level:
+        # Scales without a total band (e.g. DASS-21) still need a severity for
+        # the template; derive it from the worst factor band.
+        bands = scores.get("factor_bands") or {}
+        levels = {b.get("level") for b in bands.values() if isinstance(b, dict)}
+        if "high" in levels:
+            level = "high"
+        elif "moderate_plus" in levels:
+            level = "moderate_plus"
+        elif "mild" in levels or "subthreshold" in levels:
+            level = "mild"
+        else:
+            level = "normal"
     if level in ("high", "moderate_plus"):
         base = "筛查结果提示你目前部分维度压力较高，建议尽快联系学校心理老师或专业支持。"
     elif level in ("subthreshold", "mild"):
@@ -139,6 +152,19 @@ def _template_conclusion(scale_id: str, scores: dict[str, Any], risk_flags: list
         for info in (scores.get("subscales") or {}).values()
         if isinstance(info, dict) and info.get("level") == "high" and info.get("name")
     ]
+    factor_names = {
+        key: info.get("name")
+        for key, info in (scores.get("factors") or {}).items()
+        if isinstance(info, dict)
+    }
+    for key, band in (scores.get("factor_bands") or {}).items():
+        if (
+            isinstance(band, dict)
+            and band.get("level") == "high"
+            and key in factor_names
+            and factor_names[key]
+        ):
+            high_names.append(factor_names[key])
     if high_names:
         base += f"其中「{'、'.join(high_names)}」维度提示需重点关注。"
 

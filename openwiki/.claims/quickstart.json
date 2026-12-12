@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f36f9fdc4e1f9c796758f1c307c6da0bd6afd48f786f78874f61a453a78959cc",
+  "claims": [
+    {
+      "id": "claim_90376c06035d431c865c86a1527ddfa4",
+      "statement": "The backend runs with uvicorn, creates tables and seeds every bundled scale JSON on startup, and ships no default administrator account.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:ca3687bb083f532b6a26683eb3036e6fb741346d50d96a56cf46fc5a19c13159"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L340-L383",
+          "version": "repo-lines-v1:sha256:48c7a0605aa07617c9f499ce8bccbfdf0aa59fea32c392fa54ecf3a27017e011:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YTM4MjQ2Yjc3OTY5ZjE4OWQ4NDViODIwYjIyYmJmNjllNTczZjIwYTMxMTNlMTc5ZTkwNGUwNDEyNWQyMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNTZiMjJlNTdhODViNDI0NzMyODgyZjhkY2IwNWQzYjcwZTBiMjI2YjI2ZGU5MzVjYTNhMjc0MjU4NjJlNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NDE1MmU1YjNmNGUzYTYyZjU2MzgyNTk1OGE1OWRiNmFjODdmNjViOTgzOWJhNjExZjE0ZTNiZWZhNGI5MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MDA3NjkxMGFkYzU3Zjg4NDY2Y2FmYWQ1MTRlMDY1MDM0MmM4MWQyNGYyNDhhMzkyOTA0MjRjYTQ1ZTI1N2EifQ"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L59-L68",
+          "version": "repo-lines-v1:sha256:7be46b622d61c1f514fed1a57bf442297b3d7945b6cc0c59c04f327c7a8f8a20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMjI2ZDUxZDY3NzAyYmRhMjNiNmU1YjE1YzllMWJiYzM2NDcwMzJhOGU0ZjZhNWM4MDlmZDlmNGNiODk5MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NmY1OTljYTk2NDA1ZjRlZjAzNTMwNTkyNzdjMWQ2ODllMjE1MjcwNTlkMjYzMjRmZWY5MDJmMzY5M2MwYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNTNhMzMxOTkzNjc1NjI0ZjFmMjljODg4MDkxNjY2ZjM1NTA3ODc3NGIzMmY4Njg1OWEzMmRmMTM1M2U3MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NmMxNTViNDdkMWFmMzQyMDQ3MWFhM2ZlZjg0MDllYWJhNmRlY2FkNTg5MWEzYzlmOTViZmYxNzAxNzY2MmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9ec07028a7745ee80f6e714b95f2cdc",
+      "statement": "The frontend development server proxies /api to the backend on port 8000, and its build runs the TypeScript check before bundling.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/package.json#L5-L9",
+          "version": "repo-lines-v1:sha256:d53081f2fbeb3d0c647b509b332ecd7ba974a22da8b629e275b785d03d1ea451:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2ZDgzMDkwYzZmYjkzNDYzYWQ0ZjJmODVmOGNhNTU3NmY3ZTg1ZTEyMWQ5NThhNTM3MThlMjFkOWY3NmU2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkYjc5Zjk3ZTU2Y2M3MTA4MDg2ZWYwY2Y1Y2MzOTNmNWRkNzBmYWI4Njg5ODE5ZDc1ZDNlMjE4ZWI1ODhmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc5YzQyZTE2YmNjMDU5M2VmOWRkNzIyNjRhMDFhYzA3ZjdlYmRjZTQxODI1N2JhNzE1YzViZjlkYzJlMDFlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYyMjdmMDM2M2Q5MjYyNzE5OWNiZjI5MThhOTBkYTdjODVmZDczZmQ5OTdmNzE2N2JjNjA0MzhkNTMyN2U3MiJ9"
+        },
+        {
+          "resource": "repo://frontend/vite.config.ts#L11-L20",
+          "version": "repo-lines-v1:sha256:49f73de82b2eb8cc29e10b774ea557af15237bff53c6fd1666e4088e1066bf60:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyODFkYzJhMzliZTA3MmI4YmFmYWJjZjBlYjVjNzUzMGY4ZGFjMDgxZTdjZTc3NWM4ODg2MTE5ZjUxNGE4ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ZTI0NDc3MmNlNTY4Njc0NTNhZjRhYmJkYTIxZTI4YjQ2ZmY2MGRmNjljOGQ3NDM1ZDhlM2JmY2FkZTIzZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c61870e8102c4dc2bd6d56f31299beae",
+      "statement": "The compose stack brings up PostgreSQL, Redis, backend and frontend together and reads secrets and LLM settings from an environment file.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/compose/docker-compose.yml#L1-L55",
+          "version": "repo-lines-v1:sha256:ce4e115c1c492993d0fc0e2fd4490953f167fadf1ff27976f4ee23a161b7f711:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODZmMTZiMTJjZjNmZDQ4ZThiNDExYjZlZmM2ZjkxMzA2YjZmMGRiZWVmYzkxZjk0ZDYyZmFmZjY2M2QwYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MzFlMjYwMzk4YWQ2MTA5MTRkZmMyOGYwNDhkMzkyNjRiYTdkNTAzMjc4ZGQyZjhiYjFjNGMxNGI0OTlkOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzQ2ZGFjZTQyNjQwZDE5NGMyY2EzMzFmNTZjNTA2NWFjZTUxYzk5MjM1MWJjMDNkMTJmNGUzOGQyNTgyMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed3e4668701244948d9010eae7ded543",
+      "statement": "Assessments continue to work without a model because conclusions fall back to templates and selection falls back to rules.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L248-L251",
+          "version": "repo-lines-v1:sha256:b1ca5a97cba3fbc37ee5d9dfbf653fd7fe876c8fa22a46bc8eb0e997ae64d9a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlZThhMjY3NGQ5ZDk1YmFiYzMzYzA1YzE4OGY2ZDE4MDNlOWI2ZWI5ZmY5YjE2MTU5OGNmMmM4ZTI0YzFlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMwZGJhZDk4YWJhNTQ5NjJhN2QwMmI4YTM3YWJlZWY0ZWYyMGM3OGQxNzFhNTIxYjJlNWM3Njc5ZGJhZTljZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDJmNjFlNTY4ZDA2YzE3ZGZkMDA0ZmI2Y2FhOTRlNDgzOTVhNDJhNzIzZmMxYjZjNDgxOWQ3MDVhZTViNGZhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MwMzUxNjQxOWZhN2NjNjViNzY2MGJlZmFkYjliM2U2NGYwMDc2MjE4ZWY4YjE4ZjQwYWIyYzBhZGNlMTBmMiJ9"
+        },
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L21-L23",
+          "version": "repo-lines-v1:sha256:6fcb9f67cff62d24ca19f9dfdbd2108e7ac5913b567686e0fe47902c4bab50af:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk5OTMzNTFiY2MyNjNjOTk2YTM2MjM3NmU4ZDc4Y2I1MWQ2MzRiOTdlZTFlNWExZDY2MjFmY2MxMWM4Yzk3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA0YmI0OTQ2MzM4NjU1ZDViMjdmMTAyYjEwNTI4ODJjZWU1NThmODk4OGRiMDAxZTFjNWVmYmYxZGY5OWFkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjliMDVhNWIzODM1MDJiMzFjYTg3N2U1NDNiYTg0ZDk5ZTJmZTk3ZjBkZjBmYjRlYjU2YmFjMzMzMDcwZTQzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTMwMWQ5YzQ1N2I3YmQ1YjFjOWU4YjY4YWZiNTcxM2QzOGM4ZjMzZjIyOGRmNWM3NTkyMTAwNmU5MTdmODI3OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5931bfaa29fc4354bf0529f056f32293",
+      "statement": "The default fusion strategy consults the model only every 12 to 20 answered items and can be replaced by rules-only operation.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/config.py#L72-L82",
+          "version": "repo-lines-v1:sha256:112c36523df0448bd3203b04919beaf81d74ec9c952f1e2ce9fc555b3f9f3c23:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3N2Q5Mjc4ZDgyMmY5YTIyNmU3YjUwMTE3OGI3MDBkODdmYmE5MzQ3MmJhMGU4NDllMzBiOTUxZDM5OTZjODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MjY0YmE0NmEzYzJmZWZlN2IxYTk0MGVmMGZkMDFmYWQ4MDAzNTU2OTA0YTZlNjA5NzAwZWQzYjNlMmJlYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NDZkMTJkMWY4Y2MzMDBhY2EwY2Y0NDNhOTNhZDVjNTZlNDkzODU2MmE0MDk3ODJmOWVjMTIwZDc2Y2UyZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYTZlZThkMzc5ZTViYjA2NzkyNzUxMmQ1MGU5YzBlMjA0NjBlYjFiMDViZWYwODIzZjRmZGU0MzU0OTVjMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1683565213424af89c239085bbc1c408",
+      "statement": "Scale payloads can be hot-swapped at runtime through the administrator scale reload endpoint, which validates JSON and the scale id.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/scales.py#L52-L75",
+          "version": "repo-lines-v1:sha256:bf461ec587a9a541b85ba373cb0f00915adaf654019e93097e6d6026e7add25b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Mzc2N2I4NDY1ZDNjOGQ0NGE3YjQ1YzE0ZDU3YjkzM2M5YWUwZjJiY2YxNDBlYjQxMTFjZjM4MTVkYmFlNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NGNjMDYyYzdmMTJkNzViMjE0N2JmN2ZmZWEzOGVlZmI5YzhiM2U5N2YzMmFlZDNlMTEwMTQzOTMwYThlN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhODJlYmU5ZWQ0MDdjM2E2YmE0YjAwMzQyOTJiYWE1MmMxMWNlNWFlMjg2MTA3NDAyZGU0NzkyZWVlY2FjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e87e8d8f27fe418781abf0a0d42b68b2",
+      "statement": "Seven instruments are available and the backend suite reports 127 passed with 6 skipped in the default SQLite run.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/__init__.py#L7-L17",
+          "version": "repo-lines-v1:sha256:b2eaa79b110109cc8a0019fa6c5d2a9cceec60874b5f021c240a25c0065312ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0YjhiMjdmZjA4YjM5MDYyMjAzM2M2ZjZiYzBlZGVmODBhNjFlNWI1MzUxZTg3Y2U1YTMzNTEwMmIwNDUwMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYmE0ZTFhNmNjYjJmYzlkYTE3Y2VlOGU4MzQ1ODI3NTIyZGUzM2M1NTk2N2I0MzI2YmQ2ZGJmMjg2YzNiODkifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_new_scales.py#L1-L30",
+          "version": "repo-lines-v1:sha256:cb03069413e6617e21efe598038661a40539a7463f9d4273a0d4be3a1725a62a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMWQwMWY3YjlhMzIwMzcxNjk4ZDNjNjJlMjkxY2VlMDI4NjY3NGNjMTI0ODhmYjNhYjRjYWRjYTgyYzQ1YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMmQwNTliNGNlNjU5Njg2MzBlNTE2ZWZjYjUzYTE1ZTczNmM2ZjYyMGJiM2UxYmVkYjEzNjIxYjk2MWM4MjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7c975b421c313fc3a90cdbef722b4dd667246d98d48e4ef6793ffa55c13dff61",
+  "claims": [
+    {
+      "id": "claim_ae3faad46bb744f8a3ab6edf6e4d97b8",
+      "statement": "The compose stack runs PostgreSQL 16 with a healthcheck, Redis with an LRU eviction policy, a four-worker backend on port 8000 and an nginx frontend on port 80.",
+      "evidence": [
+        {
+          "resource": "repo://backend/Dockerfile#L27-L27",
+          "version": "repo-lines-v1:sha256:382f174b02b0ddcbfbdb2d0428aa1159cd78658a0db4a9f73cac5cea0d09fcdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyZjE3NGIwMmIwZGRjYmZiZGIyZDA0MjhhYTExNTljZDc4NjU4YTBkYjRhOWY3M2NhYzVjZWEwZDA5ZmNkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyZjE3NGIwMmIwZGRjYmZiZGIyZDA0MjhhYTExNTljZDc4NjU4YTBkYjRhOWY3M2NhYzVjZWEwZDA5ZmNkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTJkNDg0ZjZmYTM0MzczNGIyMDdkMTQ1ZjkyM2E0ZGZhZmRlM2NhMjVlOGJkYzIyMmYwMGUyZDY0ZGVlYjEzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://deploy/compose/docker-compose.yml#L1-L55",
+          "version": "repo-lines-v1:sha256:ce4e115c1c492993d0fc0e2fd4490953f167fadf1ff27976f4ee23a161b7f711:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODZmMTZiMTJjZjNmZDQ4ZThiNDExYjZlZmM2ZjkxMzA2YjZmMGRiZWVmYzkxZjk0ZDYyZmFmZjY2M2QwYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MzFlMjYwMzk4YWQ2MTA5MTRkZmMyOGYwNDhkMzkyNjRiYTdkNTAzMjc4ZGQyZjhiYjFjNGMxNGI0OTlkOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzQ2ZGFjZTQyNjQwZDE5NGMyY2EzMzFmNTZjNTA2NWFjZTUxYzk5MjM1MWJjMDNkMTJmNGUzOGQyNTgyMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45c93e694e344b3497e135a1d1b4e587",
+      "statement": "The backend waits for a healthy database and reads only SECRET_KEY as its signing key, so the JWT_SECRET variable in the compose file has no effect.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/config.py#L38-L42",
+          "version": "repo-lines-v1:sha256:a5f0f1393f442c4cba4ff2a136e639eef88f5ed0ec5377796c17bbd90a3472f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODgxOTBhYzc0Zjk1M2ZmNGMxZGNiZjJmNWFjNWI0ZjIwMDdiNjUyNTczODc2ZGI0YjBjMThmZDNlNzE5MzNhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA4NGRjMzJkMzZkOTRiYTAzZTc5ZTA3MjVjMWY3MTBlYWIxMzlmNmJlZTQ4YmQ2MDgwMTJiZTIwZTkwMmY3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTJhY2M1ZjdkZTRiOTc5NjQ1Yjc4N2QyMGZmMDM5MWQyMDFkYjZjMTBjMGFkMmFlNzEyNTI4NGQwYTY4ZjVlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU3ZThiYTY5Y2M5ZWM0YTYzNDhiZWFjMmQ4MDkxZjllNWRlNDJiOGY3ZDMwMmMyMDM1MTcxMzhhZjZhNDI3ZSJ9"
+        },
+        {
+          "resource": "repo://deploy/compose/docker-compose.yml#L28-L46",
+          "version": "repo-lines-v1:sha256:3c01697744529d0eef38cd7a24247fc40866abf629d742faee5896d2b941806a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNzQ2MzM0ZmRiZDY1MTMyMzlmMTMyNmRiOGI2MTI3NTdiNWIzMmMwODA4YjUwODFhOTkzN2Y2NTMzYjhkYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MzFlMjYwMzk4YWQ2MTA5MTRkZmMyOGYwNDhkMzkyNjRiYTdkNTAzMjc4ZGQyZjhiYjFjNGMxNGI0OTlkOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlY2E2MzQyMDhmNTY1MGI2YTUyODNmM2MyNWEzNTdmM2VhMDM4NGRhZGI1N2U2OGQzMjNlMzFiY2MxZTNlNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZWUyZGRmYzgyNzczZDQ2MmY0NDY4MWE4NmEyMTUyMTgyOTdmNmIxODFmYzkxYzBiMjMzZDFjNGJlNzMwZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab47257d2a2544a5a2af22eab7b2d2c4",
+      "statement": "The example environment documents a minimum 32-character random SECRET_KEY and the default opencode-go provider settings, and no administrator account is seeded.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:ca3687bb083f532b6a26683eb3036e6fb741346d50d96a56cf46fc5a19c13159"
+        },
+        {
+          "resource": "repo://deploy/compose/.env.example#L1-L18",
+          "version": "repo-lines-v1:sha256:fa6e5c2f66a67dd862efe85909fc528279a4538d656e8f4bd18c95592c8203ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ODBiMDJhMTJhZTZkYWI4MWQ4NzE0NDE0Nzg4ZTIyYTQ5MmMxOGJkMGNmZTZkOGRjZTNmYmE4MzI1Y2ZkZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZjI2Y2U1NmU3NTg2M2M5N2JjNzU2OWQ3ZTkzY2MzNTAzMDUyOTI4MmQzYjk1MTE1NDczYjkwZmRmZTVhZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5b52b74ae6c44bd9f0944d2a727cafc",
+      "statement": "In the cluster, PostgreSQL is the shared CloudNativePG cluster in cnpg-system rather than a workload in this namespace, and its connection string comes from an out-of-band secret.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/README.md#L15-L38",
+          "version": "repo-lines-v1:sha256:1185c984765adf1154cb76ca5bbbd60cd2c53f8768348e7e65acc670eff73a7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNGM3ZjdjOTkxYjg4NWVlYzI0MGY2ZWIyOGY4OGFlMjI4ZTA1YzI4ZDQ0OWU0MWI1ZWE0OGRhNTEyNmM4OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YThkYWJjOTYxNWVhZWFkNDhlMzE2MjdiNDA2ZjM2MTJkZjFjNDFlNzNhMTgxNGU5OTNmODE2YmFkZTdlODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMTdlZGI4YzBhODAyZjllNWMwMGU2YTAxZmI4OGFmYWI4MjFhNTM3NjE3NTI3ODc5ZjFmMjA2NWM0NjhhNmMifQ"
+        },
+        {
+          "resource": "repo://deploy/k8s/base/01-namespace-postgres-redis.yaml#L8-L10",
+          "version": "repo-lines-v1:sha256:7b3e53f4ad9bff24a067a5ad520e8f5fb846ee656de6cbbf18e7ce0809910614:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFmNGI1N2NkZWE1MzU3YzllN2E1N2U5NTVkZGZlNzI0NTIzZjlkNGIzNDZiOTZhMWNlYzE4MzNiZDdjNjAxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE5NDU4YmMxOWRiNGExZmEzZGIyMTJiMjA2NGU3ZDgwNDdiNTBlZmI2YzRiZjJlMTVjMmJhYjFmZmU1NDY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc4N2MyNTBhY2U3MjcxMDUzYjNjMDFhOGYyZDAzNWRjYzA1YjJlYTQ4ZjA1ZjQ2MjFlZjgzZmJlNTI3MDM1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIxNmU0Yjg5YmQxYjQ5YTMzMWEzOTZmNTJiZGNjMjZiNTI2NGM1ZWNhOTQwYTg1NDAyZTkyMTkzNmMyOTNmYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c501b354f1a3471688548010f4cdd1c2",
+      "statement": "Redis runs one replica with a max memory below its container limit and append-only persistence disabled, because its contents are caches and counters.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/01-namespace-postgres-redis.yaml#L12-L57",
+          "version": "repo-lines-v1:sha256:fd4cdd39d4ccce421b83c744c044ec1a14ea9257d274f3afb67067b8fbf034bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZGQ4MGQzMjFmNTQwN2NmNTYxNWYzOGY4ZjU4MjJhMDVmOWY3MDI3M2JlYjQ4NGUxYmUyMDg0NWZlMTAzMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5OGY5ODJiYThlMGQxYWQ0ZjUyNGEyMTQ5NWNlMWQxMDkyZGYyYjg3NTZlMWQ1MmY3ZGViY2M2YzFjZGNiMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZGZmNDEwOTY2M2Q0ODcwNzk0MzBkNWQyNTA3MTY4MWM2ZTRmNGFmMDcyZTdkNDI3ZGVlYWI3NDk1ODNiNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2OWI0NjZkN2MyYmQxYTU4ZTdiMjk0ZjNhYTFjOThmMDE4Zjc2Yjk2ZWNjODA0YjRmZGE4ZjU0YTRhYzZhMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae38cae889a54ddaa91c4ce40a7901c8",
+      "statement": "The backend deployment runs two replicas spread across hosts, loads configuration from a secret, and distinguishes readiness on /api/health from dependency-free liveness on /api/health/live.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/02-backend.yaml#L13-L70",
+          "version": "repo-lines-v1:sha256:45358e7e0df0c00f6485c4040ecac6496fe612a2d5f0c5b80af48c8c09618f6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZmY0MDEyZTVlYTQzZjZmMGMxZTkxMGNkY2I2ZjkxYThiODdkNmQwNTU0NGQxNjNmOGNhNzk2ZGZkYTgxN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlOTM0MmM5Y2JkOTdjZWQwYWFjN2YwODE3MWNlZjY4NzYwMWEwOWU1MGU4Nzc3MDM2NDliMDQxYjFkZDI2MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2OWI0NjZkN2MyYmQxYTU4ZTdiMjk0ZjNhYTFjOThmMDE4Zjc2Yjk2ZWNjODA0YjRmZGE4ZjU0YTRhYzZhMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7904442b5f704ad2b9d2c12c7d763b9d",
+      "statement": "The frontend deployment runs two replicas, receives the backend hostname from an environment variable, and serves probes from the nginx root.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/03-frontend-ingress.yaml#L9-L55",
+          "version": "repo-lines-v1:sha256:7a925fe2ea74ac172b71e37ffd597df14449100a0bd5f268db825944369af1be:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNmYyNmE2NWVjN2JjNzgzMzkwNjQzM2MzYzZjNzFkMzYzYTFiMWIyNjRjMjVkYzBjNWQ0ZjlmYjk2NmRmNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZmYwNjBiMjBkYzQ4NmY4OWRmYjIyNTMxZTA4MTM5OWEzZWY2YmQ2ODhhNzI4ZDQxZmE2OGU4M2UzOTMxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2OWI0NjZkN2MyYmQxYTU4ZTdiMjk0ZjNhYTFjOThmMDE4Zjc2Yjk2ZWNjODA0YjRmZGE4ZjU0YTRhYzZhMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8acf2165643442faad59b83957b4442d",
+      "statement": "A single Traefik ingress routes the public host to the frontend service, and nginx proxies /api to the backend with 600-second timeouts, SPA fallback and long-lived asset caching while keeping index.html uncached.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/03-frontend-ingress.yaml#L72-L91",
+          "version": "repo-lines-v1:sha256:eb07ffd960ba15f6528014b12bdafe3347ac35e2f53ba36f24b51647a8f1a2c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3Mzg0NDQ0OGIwNWY0NGIwYzY3MmM3MWY3MzljYjNmMGU2OGZmZjYwZjZkYTdhZTQwMmRiNzU5MDMwMjBjNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMzNiMzhjZjQ2NzBhZThjZjY4ZWFhMWI0ZGEwMGQzODc4YjVmY2U1OWQyNTg5ZjRkNDU4YWU0ZDViZjBkZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3M2MzZWM5Y2E1MjZjYWQ5MDI0MjcwMTc0OTFhYWUxOWQzNTMwZDg2ZWMxNGViNWU4YmUxNmFkNjQxNGYxMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/nginx.conf.template#L1-L35",
+          "version": "repo-lines-v1:sha256:73b123bb3247f080452ad315653bf428f012949896adbd0d9dcc5cd3738340f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYmRjZDBlNTU2ZTE1NGRmMTIxY2ZlYjBmMWVlMmNkOTQyMWU3ZDM2OGJjYjJiYWZjMGUwZDFiYzEwYTcwYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZGM0NGM3MGFhYWY3OTkzNzAwYmY4MmUzYzQ2MTVhNmJkMDU2Mzc5OWUyZjcyMjY0NzI5ZDIyMTBhOWE3YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MDlhNmI4YWE1MzBlZTRjMDM5MWRjMjlkY2YyOGZiYzMzODZjMTBkNzZlNzY0MzQxNDA1NjM4ZDg3OWU1NzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6140aa98cb844555ad3d48cd416ad3bb",
+      "statement": "Each workload has a disruption budget of at least one available pod, and the namespace has a quota and limit range sized to permit rolling updates.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/base/06-guardrails.yaml#L1-L65",
+          "version": "repo-lines-v1:sha256:c92256c412cb57c6d2efa53cee0440bb5e98ae482e34493f1ff867fb0aff5290:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZWYwNjhjZWFhMDNmNTJjMzYxZDY3ZjYwOGExMTZiOTU0ZjE3MTQyMjhlN2QxYjY3NjY1ODIyOWNlYjI2OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMzJlNjIyM2YzMWFjMzdkZjQyNGExMmVkM2Y3ZDVhM2YxMTk5YTE1YzdmOWI0MzljMGVlZGM5MzE5YmFmNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4d46709af3f43629c9abbc659397158",
+      "statement": "The prod overlay pins both image tags and sets two replicas, and the live environment is driven from the separate GitOps repository with pruning disabled.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/k8s/README.md#L1-L7",
+          "version": "repo-lines-v1:sha256:d425ab82ce6fae4cca18705322c0689c16d9f339aad836fdf1ace3e3ebac5244:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIwNjA0NmJhOGFiM2Y1MDkzNjI5ZTY3OTA0OGY1N2Y4MWUzYzk3ZjRkYTRiOWM1NTNmNDk3NjZjYTRkNGQyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI4OTUyNDMwMDYwMWNjMGRlYjRmYmVmMTUzMDQzOTMxZDBhNTk0ZmViM2EyYTFlMzVmMjhhMTExNTA0MGYyMiJ9"
+        },
+        {
+          "resource": "repo://deploy/k8s/overlays/prod/kustomization.yaml#L1-L25",
+          "version": "repo-lines-v1:sha256:e058fd864d9c863c4cd63a61d88924e134ee0219d2b52e5502fa9c8b9f1b1bd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZDIzMjMxZjEyNmYxNWIzYzM2NjE0YTM0NWY1OGM4NTkwN2Q0MmY3NjVmZmRiZTdjMDFmNGEwZjJmZmI5NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZDBhZTY2ODBmYTgxMjUwYzA4OGVlZjZhMmI3NzEwYjYyZmZiYzUyZmM0ZmNlMmZjMWRiY2Q2MjJkMjE4MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e9966c46de743fdad88306841188dc5",
+      "statement": "Scale JSON ships inside the backend image and is seeded on startup, so adding an instrument needs a new image and restart but no migration; an admin sync endpoint can repair a restored database without another rollout.",
+      "evidence": [
+        {
+          "resource": "repo://backend/Dockerfile#L23-L27",
+          "version": "repo-lines-v1:sha256:95794884d2283ae3c7a840298c11305be420d490d8c608d4a3ac56215d487d9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4ZjM0OWEzNjIwOTllY2FhYmZiNTczNzBiYjg0Y2FkNmU3ZDUyMzFlZGY5MGI2NGVhMTI3ZTJiZGYxYzNhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyZjE3NGIwMmIwZGRjYmZiZGIyZDA0MjhhYTExNTljZDc4NjU4YTBkYjRhOWY3M2NhYzVjZWEwZDA5ZmNkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTkxZTkxNGIzZDEwYjY5OGNkNDE0NzM5NjM2YTk3OTQxYmI3YmI0OGY0MmUxYTY3MTZiNjg5ZDZhMWFjY2RjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/scales.py#L38-L52",
+          "version": "repo-lines-v1:sha256:e963a137f0499c5d8d81fa41a66ccdc80262ceefba932a8d5502533a4950c233:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OThkNTk1MWM5NTY4NGZiMjE5MTE2ZGFjNjRmZjllNTNhOWViYzRhYzQxYTU2NWM5ZWYwOGNkN2JjNDM4NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Mzc2N2I4NDY1ZDNjOGQ0NGE3YjQ1YzE0ZDU3YjkzM2M5YWUwZjJiY2YxNDBlYjQxMTFjZjM4MTVkYmFlNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmOWVlZmRmMGUxYTFiYzAwMTc5YmZlODU5YTFkOWZmNWQ5Y2Q4YTFlMDQ4MDFiYjI3ZDU5MjUzMWM4MGZlYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5NjQ0MWExZDYwNjAxYWFkNGQyM2NlOWVlYzYwMTZhYjM5ZTM2MzAwM2JhMWQ0NDk0NjQ4ODljMDMzOTcxNjAifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/service.py#L33-L58",
+          "version": "repo-lines-v1:sha256:e59f798e39b30d412f85da28c86fbe339285333a25f599e163cc77a61620a86b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmODBjY2JlYjVjMGRjMjI5MzE2ZWQ4MDUzOGMzYmUxYjhmYmJkYTJmM2ZlMGYwYzNmOWQ0YmEwYTY1OGU1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzM2Q0ZGVkYzIyOGMyYTZlMmQ0YjYzNTdmZDI1ZWFiYTYwZDc4YjAzYjZmOWUwMzA2MDIyYWZmMDJhZjI2YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExM2Q2MGE1MTRhNzBjOWI0ZmNjMzMwMTg1OGI0MjM0ZmM2YmE4MTBkMTlhNDE5YzY3ZDYyNGI3YmFiNDM4MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MDgzOTNhMTcxNjI4Njk0OWQ1NWYyYzgxZjY2Mjg0NjY2YzE3MWVkNmUzMTgzMzRkODY4ZDA0NjM0ZWZhMGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+---
+# PostgreSQL is shared: cnpg-system/pg16-ceph (CloudNativePG).
+# The connection string lives in compassio-app-secrets, bootstrapped out of
+# band; see compassio-gitops/docs/secrets.md.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compassio-redis
+  namespace: compassio
+  labels:
+    app: compassio-redis
+    app.kubernetes.io/part-of: compassio
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: compassio-redis
+  template:
+    metadata:
+      labels:
+        app: compassio-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args:
+            - redis-server
+            - --maxmemory
+            # Keep maxmemory below the container limit so Redis evicts keys
+            # before the kubelet OOM-kills the container.
+            - 384mb
+            - --maxmemory-policy
+            - allkeys-lru
+            - --appendonly
+            - "no"
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 512Mi
+          livenessProbe:
+            tcpSocket:
+              port: 6379
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compassio-redis
+  namespace: compassio
+  labels:
+    app.kubernetes.io/part-of: compassio
+spec:
+  selector:
+    app: compassio-redis
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: 6379

@@ -170,6 +170,122 @@ def score_teacher_ref(scale: dict, answers: dict[int, int]) -> dict[str, Any]:
     }
 
 
+def _option_bounds(scale: dict) -> tuple[int, int]:
+    values = [o["value"] for o in scale.get("options", [])]
+    if not values:
+        return 0, 0
+    return min(values), max(values)
+
+
+def _band_for(value: float, bands: list[dict], direction: str) -> dict | None:
+    """Pick a band.
+
+    ``score_high_is_worse`` bands declare an exclusive upper bound (``max``) and
+    are evaluated ascending; ``score_high_is_healthy`` bands declare a lower
+    bound (``min``) and are evaluated in declaration order. The final band may
+    omit its bound and acts as the open-ended remainder.
+    """
+    if not bands:
+        return None
+    if direction == "score_high_is_healthy":
+        for band in bands:
+            if band.get("min") is not None and value >= band["min"]:
+                return band
+        return bands[-1]
+    for band in bands:
+        if band.get("max") is not None and value <= band["max"]:
+            return band
+    return bands[-1]
+
+
+def _generic_factor_value(
+    item: dict, raw: int | None, lo: int, hi: int
+) -> int:
+    """Return the scored value for one item.
+
+    Unanswered items contribute the scale minimum (never a reverse-inflated
+    maximum), which keeps in-progress scores monotone instead of overstating
+    distress for the items a student has not reached yet.
+    """
+    if raw is None:
+        return lo
+    if item.get("reverse"):
+        return (lo + hi) - raw
+    return raw
+
+
+def score_generic(scale: dict, answers: dict[int, int]) -> dict[str, Any]:
+    """JSON-driven scorer for instruments that fit the banded-sum/mean model.
+
+    Used by PHQ-9, GAD-7, DASS-21 and SDQ (and any future scale declaring
+    ``scoring.method = "generic"``). Emits the same ``factors`` shape the
+    report and class statistics already understand, plus factor scores with an
+    optional multiplier (DASS-21 standard score = raw × 2).
+    """
+    config = scale.get("scoring", {}) or {}
+    items = {i["id"]: i for i in scale["items"]}
+    lo, hi = _option_bounds(scale)
+    direction = config.get("direction", "score_high_is_worse")
+    factors_cfg = config.get("factors") or {}
+
+    factors: dict[str, dict[str, Any]] = {}
+    factor_bands: dict[str, dict[str, str]] = {}
+
+    for sub in scale["subscales"]:
+        key = sub["key"]
+        cfg = factors_cfg.get(key) or {}
+        values = [
+            _generic_factor_value(items[iid], answers.get(iid), lo, hi)
+            for iid in sub["item_ids"]
+        ]
+        total = sum(values)
+        count = len(values) or 1
+        multiplier = float(cfg.get("multiplier", 1))
+        score = _round(total * multiplier)
+        factors[key] = {
+            "name": sub["name"],
+            "sum": total,
+            "mean": _round(total / count),
+            "score": score,
+            "item_count": len(values),
+        }
+        band = _band_for(score, cfg.get("bands") or [], cfg.get("direction", direction))
+        if band is not None:
+            factor_bands[key] = {"level": band["level"], "label": band["label"]}
+
+    total_cfg = config.get("total") or {}
+    total_keys = total_cfg.get("subscales") or [s["key"] for s in scale["subscales"]]
+    key_set = set(total_keys)
+    total_ids = [
+        iid for sub in scale["subscales"] if sub["key"] in key_set for iid in sub["item_ids"]
+    ]
+    total_sum = sum(
+        _generic_factor_value(items[iid], answers.get(iid), lo, hi) for iid in total_ids
+    )
+    total_count = len(total_ids) or 1
+    total_mean = _round(total_sum / total_count)
+    aggregate = config.get("aggregate", "mean")
+
+    result: dict[str, Any] = {
+        "scale_id": scale["id"],
+        "direction": direction,
+        "aggregate": aggregate,
+        "total_sum": total_sum,
+        "total_mean": total_mean,
+        "factors": factors,
+        "factor_bands": factor_bands,
+    }
+    if aggregate == "sum":
+        result["total_score"] = total_sum
+    if total_cfg.get("bands"):
+        basis = total_sum if aggregate == "sum" else total_mean
+        band = _band_for(basis, total_cfg["bands"], total_cfg.get("direction", direction))
+        if band is not None:
+            result["total_level"] = band["level"]
+            result["total_label"] = band["label"]
+    return result
+
+
 def score_assessment(scale: dict, answers: dict[int, int]) -> dict[str, Any]:
     scale_id = scale["id"]
     if scale_id == "mht":
@@ -178,4 +294,6 @@ def score_assessment(scale: dict, answers: dict[int, int]) -> dict[str, Any]:
         return score_mssmhs(scale, answers)
     if scale_id == "teacher_ref":
         return score_teacher_ref(scale, answers)
+    if (scale.get("scoring") or {}).get("method") == "generic":
+        return score_generic(scale, answers)
     raise ValueError(f"Unsupported scale: {scale_id}")

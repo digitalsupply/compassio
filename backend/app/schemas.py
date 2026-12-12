@@ -207,6 +207,8 @@ class LLMConfigOut(BaseModel):
 
 class ScaleDefOut(BaseModel):
     scale_id: str
+    name: str
+    audience: list[str]
     version: str
     loaded_at: datetime
     item_count: int

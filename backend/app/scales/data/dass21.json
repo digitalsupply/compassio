@@ -1,0 +1,108 @@
+{
+  "id": "dass21",
+  "name": "抑郁-焦虑-压力量表简版（DASS-21）",
+  "origin": "Lovibond & Lovibond (1995), Depression Anxiety Stress Scales",
+  "version": "1.0",
+  "audience": ["senior", "college"],
+  "response_type": "likert4",
+  "options": [
+    {"value": 0, "label": "不符合"},
+    {"value": 1, "label": "有时符合"},
+    {"value": 2, "label": "常常符合"},
+    {"value": 3, "label": "总是符合"}
+  ],
+  "instruction": "请仔细阅读以下每个句子，并选择最符合您过去一周情况的选项。没有对错之分，请不要花太多时间思考。",
+  "items": [
+    {"id": 1, "text": "我觉得很难让自己平静下来", "subscale": "stress"},
+    {"id": 2, "text": "我感到口干", "subscale": "anxiety"},
+    {"id": 3, "text": "我好像一点都没有感觉到任何愉快、舒畅", "subscale": "depression"},
+    {"id": 4, "text": "我感到呼吸困难（例如在没有运动时也气喘或透不过气）", "subscale": "anxiety"},
+    {"id": 5, "text": "我觉得很难主动去做事", "subscale": "depression"},
+    {"id": 6, "text": "我倾向于对事情反应过度", "subscale": "stress"},
+    {"id": 7, "text": "我感到手抖", "subscale": "anxiety"},
+    {"id": 8, "text": "我觉得自己消耗了很多精力", "subscale": "stress"},
+    {"id": 9, "text": "我担心自己会在某些场合惊慌失措而出丑", "subscale": "anxiety"},
+    {"id": 10, "text": "我觉得自己对将来没有什么可盼望的", "subscale": "depression"},
+    {"id": 11, "text": "我觉得自己变得烦躁不安", "subscale": "stress"},
+    {"id": 12, "text": "我觉得很难放松自己", "subscale": "stress"},
+    {"id": 13, "text": "我感到忧郁沮丧", "subscale": "depression"},
+    {"id": 14, "text": "我对任何阻碍我继续做事的事情都感到不耐烦", "subscale": "stress"},
+    {"id": 15, "text": "我感到自己快要惊慌起来", "subscale": "anxiety"},
+    {"id": 16, "text": "我对任何事情都提不起热情", "subscale": "depression"},
+    {"id": 17, "text": "我觉得自己作为一个人的价值很低", "subscale": "depression"},
+    {"id": 18, "text": "我觉得自己很容易被激怒", "subscale": "stress"},
+    {"id": 19, "text": "在没有运动时我也感到心跳加快", "subscale": "anxiety"},
+    {"id": 20, "text": "我没有明显原因就感到害怕", "subscale": "anxiety"},
+    {"id": 21, "text": "我觉得生命没有意义", "subscale": "depression"}
+  ],
+  "subscales": [
+    {"key": "depression", "name": "抑郁", "item_ids": [3, 5, 10, 13, 16, 17, 21]},
+    {"key": "anxiety", "name": "焦虑", "item_ids": [2, 4, 7, 9, 15, 19, 20]},
+    {"key": "stress", "name": "压力", "item_ids": [1, 6, 8, 11, 12, 14, 18]}
+  ],
+  "scoring": {
+    "method": "generic",
+    "direction": "score_high_is_worse",
+    "aggregate": "mean",
+    "factors": {
+      "depression": {
+        "multiplier": 2,
+        "bands": [
+          {"max": 9, "level": "normal", "label": "正常"},
+          {"max": 13, "level": "mild", "label": "轻度"},
+          {"max": 20, "level": "moderate_plus", "label": "中度"},
+          {"max": 27, "level": "high", "label": "重度"},
+          {"level": "high", "label": "极重度"}
+        ]
+      },
+      "anxiety": {
+        "multiplier": 2,
+        "bands": [
+          {"max": 7, "level": "normal", "label": "正常"},
+          {"max": 9, "level": "mild", "label": "轻度"},
+          {"max": 14, "level": "moderate_plus", "label": "中度"},
+          {"max": 19, "level": "high", "label": "重度"},
+          {"level": "high", "label": "极重度"}
+        ]
+      },
+      "stress": {
+        "multiplier": 2,
+        "bands": [
+          {"max": 14, "level": "normal", "label": "正常"},
+          {"max": 18, "level": "mild", "label": "轻度"},
+          {"max": 25, "level": "moderate_plus", "label": "中度"},
+          {"max": 33, "level": "high", "label": "重度"},
+          {"level": "high", "label": "极重度"}
+        ]
+      }
+    }
+  },
+  "risk_rules": [
+    {
+      "id": "dass21-depression-severe",
+      "severity": "high",
+      "condition": {"factor_score_gte": [{"factor": "depression", "value": 21}]},
+      "message": "DASS-21 抑郁维度达到重度（标准分≥21），建议重点关怀与专业评估"
+    },
+    {
+      "id": "dass21-anxiety-severe",
+      "severity": "high",
+      "condition": {"factor_score_gte": [{"factor": "anxiety", "value": 15}]},
+      "message": "DASS-21 焦虑维度达到重度（标准分≥15），建议重点关怀与专业评估"
+    },
+    {
+      "id": "dass21-stress-severe",
+      "severity": "high",
+      "condition": {"factor_score_gte": [{"factor": "stress", "value": 26}]},
+      "message": "DASS-21 压力维度达到重度（标准分≥26），建议重点关怀与减负支持"
+    }
+  ],
+  "license": {
+    "type": "free_noncommercial",
+    "note": "DASS 可免费用于非商业用途；商业部署前请向原作者确认授权。标准分为原始分×2。"
+  },
+  "sources": [
+    "Lovibond SH, Lovibond PF. Manual for the Depression Anxiety Stress Scales (2nd ed.). Psychology Foundation of Australia, 1995.",
+    "中文版 DASS-21 在大学生群体中的信效度研究（公开文献）"
+  ]
+}

@@ -75,6 +75,30 @@ const scales = [
     audience: '教师',
     structure: '60 题 × 4 维度（自我 / 社会 / 工作 / 生活）',
     scoring: '分数越高，心理健康资源越充分'
+  },
+  {
+    name: 'PHQ-9 抑郁筛查',
+    audience: '初中 / 高中 / 大学',
+    structure: '9 题 · 过去两周',
+    scoring: '0–3 计分；0–4 无/极轻，5–9 轻度，10–14 中度，15 分以上建议转介'
+  },
+  {
+    name: 'GAD-7 焦虑筛查',
+    audience: '初中 / 高中 / 大学',
+    structure: '7 题 · 过去两周',
+    scoring: '0–3 计分；0–4 无/极轻，5–9 轻度，10–14 中度，15 分以上建议转介'
+  },
+  {
+    name: 'DASS-21 抑郁-焦虑-压力',
+    audience: '高中 / 大学',
+    structure: '21 题 × 3 维度（抑郁 / 焦虑 / 压力）',
+    scoring: '原始分 ×2 为标准分，按维度分级；无单一总分，按最重维度提示'
+  },
+  {
+    name: 'SDQ 长处和困难问卷（学生自评）',
+    audience: '初中 / 高中',
+    structure: '25 题 × 5 维度（情绪 / 品行 / 多动 / 同伴 / 亲社会）',
+    scoring: '总困难分 0–14 正常、15–17 边缘、18 分以上异常'
   }
 ]
 
@@ -103,8 +127,8 @@ const roles = [
           <a class="ghost" href="#features">了解它能做什么</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong>3</strong><span>套测评量表</span></div>
-          <div class="stat"><strong>10</strong><span>个心理维度</span></div>
+          <div class="stat"><strong>7</strong><span>套测评量表</span></div>
+          <div class="stat"><strong>30+</strong><span>个心理维度</span></div>
           <div class="stat"><strong>5–8</strong><span>次/份 LLM 调用</span></div>
           <div class="stat"><strong>100%</strong><span>纯确定性计分</span></div>
         </div>
@@ -129,7 +153,7 @@ const roles = [
         <div class="about-card">
           <el-icon class="about-ic"><Aim /></el-icon>
           <h3>精准筛选</h3>
-          <p>三套权威量表 + 纯确定性计分，分级清晰、口径统一、可追溯。</p>
+          <p>多套权威量表 + 纯确定性计分，分级清晰、口径统一、可追溯。</p>
         </div>
         <div class="about-card">
           <el-icon class="about-ic"><Sunny /></el-icon>
@@ -151,9 +175,9 @@ const roles = [
       </div>
     </section>
 
-    <!-- 三套量表 -->
+    <!-- 量表清单 -->
     <section class="section scales">
-      <h2 class="section-title">三套测评量表</h2>
+      <h2 class="section-title">测评量表</h2>
       <div class="scale-cards">
         <div v-for="(s, i) in scales" :key="s.name" class="scale-card">
           <div class="scale-index">{{ i + 1 }}</div>

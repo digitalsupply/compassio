@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM 192.168.67.202:8443/compassio/python:3.11-slim
 
 WORKDIR /app
 

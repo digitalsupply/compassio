@@ -117,3 +117,7 @@ kubectl rollout restart deploy/compassio-backend -n compassio
 ## 五、一句话总结
 
 > Compassio 主库由 CNPG 管理，1 主 1 从、异步复制。主库宕机时 Operator 自动选主提升并重指 Service，**数据库层 RTO 约 30–90 秒**；因后端未配 `pool_pre_ping`，应用侧有短暂报错窗口，**综合有效 RTO 约 1–2 分钟**。当前最值得做的加固是给引擎加 `pool_pre_ping` / `pool_recycle`，让应用主动探测坏连接、缩短恢复时间。
+
+## 延伸阅读
+
+- [`docs/41-CNPG主从复制与同步策略.md`](41-CNPG主从复制与同步策略.md) — 主从复制本质、异步/同步取舍、`synchronous_commit` 模式、生产同步策略。本文档聚焦切换流程与 RTO，41 聚焦复制模式与同步策略，两者配套。

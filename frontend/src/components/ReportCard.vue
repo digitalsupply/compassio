@@ -60,8 +60,8 @@ const invalidNote = computed(() => props.report?.is_valid === false)
 function renderChart() {
   try {
     const data = dimensions.value
-    if (!chartRef.value || data.length === 0) {
-      // 空数据安全：不 init，避免 echarts 抛错打断整页。
+    if (!chartRef.value || data.length < 3) {
+      // 少于 3 个维度时雷达图没有可读性：不 init，表格单独展示。
       if (chart) {
         chart.dispose()
         chart = null
@@ -152,8 +152,8 @@ function print() {
       <p><strong>{{ overall }}</strong></p>
     </div>
 
-    <div class="two-col">
-      <div class="chart-wrap">
+    <div class="two-col" :class="{ 'single-col': dimensions.length < 3 }">
+      <div v-if="dimensions.length >= 3" class="chart-wrap">
         <div ref="chartRef" class="chart"></div>
         <div v-if="dimensions.length === 0" class="chart-empty">本次测评暂无可视化维度</div>
       </div>
@@ -230,6 +230,9 @@ function print() {
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   margin: 20px 0;
+}
+.two-col.single-col {
+  grid-template-columns: 1fr;
 }
 .chart-wrap {
   min-height: 320px;

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a2d29dcaad935a44a53b63173dfab5a9ef7bf7e1895930a7567be21f31450bc2",
+  "claims": [
+    {
+      "id": "claim_480424cbaf9a4ce3948eb48ab2ae7b1d",
+      "statement": "The student screen fetches the next item on mount, so a page reload resumes an in-progress assessment, and each answer is followed by a fresh next-item request.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L107-L119",
+          "version": "repo-lines-v1:sha256:95a47c4ca1147b98392d536d23fae154c6074adad659f0836656ea4b2233a601:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYzkyMDZlM2VhMjMxYTg2MzM0NjliYjE1NmQ2YjIzMWJkZTgyZDJkNTU3Y2YwMGNlNTUzNWNiYmIzMzE1YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNTg4ZmFhZGVmZGIyZjVhOTNmMGM1ZGU4YTY2OWQyNDkxMDg0NzAwYWJkYjllZWFiNjE0NGFkNDU1NThhOWMifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L82-L137",
+          "version": "repo-lines-v1:sha256:ef95051c24922f4773355ddacacce56539200b60c92d20cbfd80a44e82113ed9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMTBkNTY2YjYzMDAwNzVkM2Y4M2UzNjM4NTAwNTU3MmVkNTM4NDY2NjQ2NDUwOGVhOWExZGY3MWQ1YTc3YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NmJjZDRmYjA4NzBmNGQ5NDU5NmNkYTAxMzEzNWUyYjBmNmI3MzM3MWYxNTg0NjQ4Y2VhZDEwYTIzZDU5NzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17fd00bf2c6342cb845d56f7f62f10f1",
+      "statement": "Answer options are rendered from scale metadata returned by the API rather than hard-coded per instrument, and the home screen maps response types to labels with a generic fallback.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L118-L140",
+          "version": "repo-lines-v1:sha256:b84a6b336befa9e7fcbbaee045cceed9058eed5cdaca3ae1f35ef212c5cb9d2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzN2JkMjYyMWRlNTIzNDVlNjhhMjk4M2ZlYjNiNmIzNTI5ZmQ2YzQ5ZmZiZjYyNDRiMzM1Y2NlM2M5NjQxYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNzA0YmRiYWY1OGY4NzFiYmY0NTc0Y2I0NTZkNDUyNjFhYTRlMmE0M2M0MWUxZDhlOWQ5OGU0ZDhmYjJjYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNGUyMDAzYTUxMGM3Y2NlYmJhNWE5OTZiZDBlMDliMDc2ZGE1NmUxMWVjMDVkMGQ0YTBhNjVkYzcxNjdhMTcifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L180-L190",
+          "version": "repo-lines-v1:sha256:75d6a50004122f1e9567f016ac45caa54f34fae6f6d5e570e95165aaaed97e75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YzYyMTg3OTRkM2Q0NzM4NmUwNGZhNDNiODVhYWYzMjMzZWMxZTNjOTBhODUzNGE2ZjAzNzg3MWMyMDg1NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZjNjZmQxMWRhNjE1MDE5N2FjZWVkMDg0MDZhYzY0YjA1MDM0MGRlN2JjMDQxMjRhNGNiN2VmYTY3MTM0MGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2OTk0MjU2MTRhM2ZlMDA5ZDM4MmJjOWM1NzU0ZTI1NzI3MGY3NDc3NjBhMDlmNGUxYTIxMTc2MjVlMTc0ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyZTE4NTY4OTBkOGVkZDkzZTRiYTlkOTkwZjAzNmJiYjgwODhiOTI5ZjRlZjgwM2I5ZDRjMTgzYjNjN2U0YzcifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentHome.vue#L93-L105",
+          "version": "repo-lines-v1:sha256:ce1f2a4f98c6db77d75c8c880a27f7c825e93812062a82d807f9d276c3155e63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMzAzODRmYjdmOTcwYWY0OTE5YjQ1ODhhYzFhOTM1NzgwYmVmMWMyYTQ2MDI2MDU2NDA2Mzc3ZTE2NGNiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5ZTI1NTJlZjU1ZmIyY2NmNjM4NDAzMGY1ZDJlOGFjY2I0ZmNhMjM3NzkzZTRlZGNlZGE4ZDI5OTAyMzAyM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_55a0b1ff7c68468f9ee31423f794091d",
+      "statement": "Starting a scale is blocked when it is already completed, resumes an in-progress attempt, and asks for confirmation before starting a second instrument.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentHome.vue#L55-L84",
+          "version": "repo-lines-v1:sha256:86a5a02bf9af5295bee10be41fb1b7bb7dcccf13ed478cc0079b96fe3b1cf54a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwN2M4N2M5NGZjNGYzOTEwY2EyYTZlMzRiZDI5OGViOWQ5OTU5N2MzMzcyNzc5NDk2YzhjZjY4MTM1ZWE5ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhM2I0Y2NkNDFiZGEzNGZkYzM4MGNhZDc2NTJiNWY3MGFiZjA1MDE1ZGIwNDJkMmY2ZjhkNjQ3ZTk2NjY2MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9d8a299af0447e19485992a3aef150b",
+      "statement": "The current assessment id and scale are persisted in local storage and used to offer a resume card.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentHome.vue#L16-L24",
+          "version": "repo-lines-v1:sha256:da4bcb7299ece1093f7b482c8cd3a6cd099ba8f8fcc80c368370bf79653c124a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAxNzQ5MWFjZjI2YTNiOGMzYzJiZmU1YzY0NGYwODFhMzc3YzFiOGQ2MGY4ZGFhODBmOGUzNjMxN2E5YTYzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNiYmRkNTg1NDQ5ZDVhM2NiYmViOTY0YWU0ODFlNjkwNWFhMGY2NmQ5OTM4YzQzYmRkNzVmMjdmNWE0NjA3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNlOTcyOWFkZmE2MDgxZTY1MmQ0NGE5MWQxOWY1OGI4N2Y2YWU1Y2NlMmQ3NWQ4NTI0NmY1YmUwZjRjNDVjZCJ9"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentHome.vue#L40-L49",
+          "version": "repo-lines-v1:sha256:959860535ea694d208f305699f595931c7266bb547f22312bc7599f07770c9ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YjZjODY4NTRmN2E3ZTY5Y2ZhZmNjMzRjOTgzMTI3YzJhNmU4MzEwYmM2NmEzZWExYzg5NTA2NjNhNDlmZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzVlOTRhOTA0YWM0OWIzMTU0ZDQ2NzJhNjZlODYyOWI4NmRhYzc0ZTNlMjkzN2JlNjkyN2FlM2RhMTFjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjOWNiZmY4MmI3ZTAyYjBlZGY0NzVjNmRlNDMyYzZjOWE3NzVhNmQyN2NiNTE0MjI2MmRiZDM5MWExMTQ5YzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80f551711d1f4af8af269877c5bd02f7",
+      "statement": "The slow-request hint appears only after 400 milliseconds, the transition bubble lasts 2.5 seconds, and the fusion notice appears for llm_fusion responses.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L20-L56",
+          "version": "repo-lines-v1:sha256:be09a874b93b5440da3a6be616a20209005f0e7f8725507c349b004906e69c0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNDQ4ODEyZWYyMTgzYTQ5Y2EyNTIzZTI2OWIzYmMyYzVlNzEwZGI4NWZkMzFjZjAyMzllYjgwYmQxOTZmZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NzI2OTI1MGM4ZGI1ZjU3ZTYwNzc5ZWViYzgzZTE2NDNkNTVkOTA1YmM0YzkyMGViNmQyNTgzYTUyYjRiYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YmZhZDdhZWE2OWNjZmE3OTczNmRhYTc1YzJmZDk2YTJjYTUyYTY3MzZhMDUwN2FjYTEwYzYxY2RmMjJlNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NDdkMTFkM2U3OGEyZjJmZjAyMjRkMThhZGMwMmQ3MzU0MTMzYjZkOTY0NmRkZmFkNDA1OGMwNmM4MjcxZDQifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L87-L99",
+          "version": "repo-lines-v1:sha256:8dd040c54345f66c044f8dfa42e1436a55357c3b4cfbe1a373c6fb9d8f868ea6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzRkYmRmMmI3NmVjZTg5ZGRlZDVhYjE5ODQ2NGQzZmJlZGYyNjFlMTRlMGZkZTkxNTExYWQ4MjgwODYyNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5N2Y4ZDI0N2FlM2VkZGMwMzYxOTNhODA0OGFkNzZkYjFhZTZjMzg2MGQzYjRmZWFkMzdhMzUwZjgxMjQzNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2Y2NiMGZjNjdjYzI0OGU0MzAxMzM5OTQ2NGQ2MmE2ZWQxY2U3OWM0NTU3MTI4MDkzNjRlNTI4ZDUyNWM0OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YzAwODFlZjNmODYxNjNlNzA0M2IwM2ViYmYyM2Q3NjQ5OGZmNzYxZWI5NjA4Y2FkNmQyOTgyYjZkZjI1OWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a7047b504984a9e91f8fd4c39a39e7d",
+      "statement": "Finishing is triggered automatically when the next-item response reports finished, and the completion dialog navigates to the reports screen.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L96-L132",
+          "version": "repo-lines-v1:sha256:5724684426094102956011e4133fe00410f8f6430eb7568311d458dc59af50bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExOGNkMzNiOWM0OTBhMTgyODA0MmJhMjY0NWI5YWQ3YzdhZmIyYmIwMWExMTQzMjdlM2U2OTVhYzg2NmExYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNzRkM2ExNzE2ZTVhZjI0MTg0N2YwNjc3MjBhZmE5MDQyNGQ3MDhhOWM1NDFhM2Q3OWRjN2QzYjVmYTFhYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYTlmNzU5ZTRiNmJmNDdhYTlhODYyNDg4ZWE0ODJkODZjMWE2YWE5Yzc3M2VjMDRmOTk1MWRiNzZhOTE4ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a2f8617095040caa55bf840a5185903",
+      "statement": "The reports screen selects an attempt from the id query or defaults to the most recent completed attempt, and routes in-progress entries back into the assessment.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentReports.vue#L65-L89",
+          "version": "repo-lines-v1:sha256:c037beb6c0f0228fbf9d3b82317bcf59acb7e8b8c36f7b47dde536ace2fe9400:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NzY4YzJlNTE1ZjAyMjhhOGQyMDUzMjVmZjdlZTFlZmNiODNlMDRhZWY5YTM5YmM5Yjg3OTA1MWZlNTFjM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MGFkMjQ1YWRkMDk3NGNhNmVmNWI3OTQ1ZTY0ZTVlZTdjNDA5OGU1MWI5Mzc2MzYzNWM4NDFiOTFjMDUwN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f82ef519a0e841aa99be886b45b9871d",
+      "statement": "The reports screen captures child render errors and shows a retryable error state instead of a blank page.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentReports.vue#L106-L112",
+          "version": "repo-lines-v1:sha256:f50611847e284b9d910458911798e422df488aa36c1914bb0e973fb2b0ccdb21:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU5MTQ2MDY1ZmViNDA3NjM1MjBmNTVmZTQ0NTI5ZjE0NzNjMDY3ODQ5Mjk4MzVhZDg4MDM2NWMzMGVmMGM5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA1NjMwNGIwZWVhYmQ4OGFkNGNiZGQ2MGJkZjQ2NjUxYWQ4NTdhZDFlMDEwNGU0MmFiZmY2YjA0M2FlOGVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzJkZmYwYTI2NmExZDliZDhjMzllZjZhNDViMTEzMzljNDIwMzg2ZDdlYTY3OTIyYTJmMWY1ZjU5ODA1YjY3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhkYWUyNzk1MDk4YTkzMTdkMzAyM2Q4NDk1NDY0YWY3YzUxN2IwZWFlYjJkMTM1ZjIwZTgyYTU2ZmM2N2NmMyJ9"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentReports.vue#L93-L97",
+          "version": "repo-lines-v1:sha256:a9d64c7ebf3ed48f9a022a0cc2c487f8a402138cffc78f171a6c991b7cf62c87:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlmZDYyNDYyMGQ5YmRjNTZiOGNiN2E1MjM5NjhjOTJkOGYyYzc1YjQwYjcwZWQyMzE5MDhlZTFmM2M2ZDQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzkwYWQyNDVhZGQwOTc0Y2E2ZWY1Yjc5NDVlNjRlNWVlN2M0MDk4ZTUxYjkzNzYzNjM1Yzg0MWI5MWMwNTA3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2VkMDZiNjk2NDEwNDBmN2Q2NDNiZmI3MTY3ZjM0NTg4ZWI4ZjZjOTE2ZmQzYzdlNDdiZDYwODIyMzA5ODViOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ca90cbaea30424891468055166906cc",
+      "statement": "ReportCard plots subscale scores or factor means, renders level tags when labels exist, and shows validity, risk and narrative blocks conditionally.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/ReportCard.vue#L14-L56",
+          "version": "repo-lines-v1:sha256:b35923e7541503e316afa97f0171f71ad82754663c22bd598e3e0dae6e6944f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlODVjYjBjMWJiZTMxYjc4YzgyYmU2NTkwM2IwMTgwMmUyNThhNTBkYzUxOTI5MjRhNTQ0MDljN2E2YWI1MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYTI2OTUzOTdjMTkxZTc0NTc3ZTkzNmJhZjZiZWNjODMxZWQwODFjODVlZTZhMWMyNmExMGNlZDgxYmIzYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMzBmZTMyNGI3YjhjNjE2ZWIzYmE4YzUwMGEyMjQ0YWRlNThhZjUwNzRkYWY1ZWVlY2U2NjY2Y2I3Zjk1ZmIifQ"
+        },
+        {
+          "resource": "repo://frontend/src/components/ReportCard.vue#L140-L198",
+          "version": "repo-lines-v1:sha256:9f59ccad25341d1b602db2e81e42feb14c2adf5e75231a34c6bf0a6cbe9c767e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDI5OTk2MTNjOGIzYWRiNjFkOTRjOTQ2NWM5ZWIxNzk1ZjhiYWYzZmM1NzRiMTNmMjhmZDIyZjI4NTJhMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhZDBhNmNiMTc5YWVkNTg0NDlkNTY3MmM3NjE5YzI4MzQzZWZjOGI2ZDI1ZjkwMWZjZDM0YzRjODgwMzUxMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMGFmZDdmNzkxYTA1OGFmOTdhY2Y5YmJiOGFhZTQzODJmZTFlNmEwZWQzMTQxNGU3YzBmNzI1M2MwMDU1MDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f56d101f25345aab5f7cb9ef06fdb27",
+      "statement": "Printing hides navigation and actions, adjusts the chart and layout, and reveals a disclaimer that results are developmental screening references rather than diagnoses.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/ReportCard.vue#L286-L309",
+          "version": "repo-lines-v1:sha256:d25a2788c8d04524eda08e025511245c4a21f978ae8e132747c891421fdd882e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTdlNGUxNzY0NjlkZmVmNjI2M2UyOThmNjA0YzhhYWJlNzhmNmEyYTgwNjgxNzg2MzM1MTYyNTU4ODNmNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNTk2YWQ4ZjAzNjAzMTFmNDAwYWYyNTYwMWJjZDViODg0MDU0MTViMzI1M2MxNzgwMzM0YWM1NDNjYzBjMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiOTAwNDUxNGRkOGJiNTI4N2I1OGUzODVhZTM4NzJiYjllZTdjODllNjFjMGM1ZmUxYWI4NTBmZWE1NjVhNTcifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentReports.vue#L213-L220",
+          "version": "repo-lines-v1:sha256:7332106da9df14003e0bcb7a970d7e5da46e128276bb53f7d882b60fee500b71:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxN2U0ZTE3NjQ2OWRmZWY2MjYzZTI5OGY2MDRjOGFhYmU3OGY2YTJhODA2ODE3ODYzMzUxNjI1NTg4M2Y1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE4NmZlMTQ1Yjc1ZDQ5NzBiYjg5Y2U4YzlkZDFmMmQ5ODI4ZDY5MTg4Y2ZlOWM5YWY2N2UzM2M2MjNmMjBkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI5MDA0NTE0ZGQ4YmI1Mjg3YjU4ZTM4NWFlMzg3MmJiOWVlN2M4OWU2MWMwYzVmZTFhYjg1MGZlYTU2NWE1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_54010cec34974431b389491e965c0461",
+      "statement": "The teacher assessment screen reuses the shared AssessRun component, so the question loop exists in two implementations that must be kept in sync.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/teacher/TeacherAssess.vue#L6-L6",
+          "version": "repo-lines-v1:sha256:0ec925c7723e115025f2dfee4929d4614f5947ab9d8410773e573a14c516dfae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVjOTI1Yzc3MjNlMTE1MDI1ZjJkZmVlNDkyOWQ0NjE0ZjU5NDdhYjlkODQxMDc3M2U1NzNhMTRjNTE2ZGZhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVjOTI1Yzc3MjNlMTE1MDI1ZjJkZmVlNDkyOWQ0NjE0ZjU5NDdhYjlkODQxMDc3M2U1NzNhMTRjNTE2ZGZhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY1NjY2Y2ZkOTEyNzUxNjRjN2Y1OGY3MDZiYjI4OTllOWExZGExZGYyODc5YzA5ZTZmYTQxNzRkZjJkYmMwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUwMTMxOWFjYzc3Yzg0YjBjMTU5OTk4MWZlMjZhODJhNDRhZjcyNjRhYzI2MmFjNzQzMmFjNmQzNmRmZDFlMiJ9"
+        },
+        {
+          "resource": "repo://frontend/src/views/teacher/TeacherAssess.vue#L80-L86",
+          "version": "repo-lines-v1:sha256:d883c61bfd1a5a7db5bb32542902794aa6c6cc1c542ac40bc99b833402b70dce:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgzMjg4NTU5YzdjMzk3N2Y0MDdkNTIyMjM1MWFmMmY5NDUyZTRjMDJhMmQ5ZjBlMjQ4Mjk2YmUwZTEyMzk4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdhZDZhN2JhYWRiNzA4MDM0NTc0ZWUwNDBjYjhmMDVlNzk5NWNlNTA0OTRlMjJmNTIwNmU5YTBhMTY3ZmJkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzIwZWY2ZWI0MmZmNmJiN2E1MTk5YzE3ODZhMDhiNzdjMDY2NzRkNDMxOTA3ZDM1NThiMTk0OTQzZjAxY2RkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFiOTNlYmQ0YTI4ODhlZjJmNDBkOWM2MzA2ZGJhOTQzMzhmMzgyYzMwN2M5OTkyNjRiN2EyOTc4OGNlNzU0YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_27fafcf87a6746738a9ac0deb657c114",
+      "statement": "The radar chart is only rendered when at least three dimensions exist; one- and two-dimension reports dispose any chart and show the table full-width.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/ReportCard.vue#L155-L160",
+          "version": "repo-lines-v1:sha256:e8d41f033b7d7f07090aae98bdfe3ae8f66431fb97b3f4566fdccebf64eb19a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE3MmE4Mjk3Yzg3ODA0MWZhNWJlNTIyNDhkYzhmNTljODI2YTUzM2Q1NTQ5ODliNzdjZjg4NjM5ZDZjZGVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ3MjQwNGRkZTYyZDZiMzk1YmUyY2ZmZmJlZDc4NmQ1Y2Q5ZmI1OTQ2NjE2NzViMjYwNDEyOTAxMTA0OGE5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk2OWYzMDY3MzMxNzEyNTE4MWEzMGE4YjM2NTcxNjQ4NDJhYTFiYWRmZmFhYmMzZTVmNGY5M2U3MmRkMGZkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2U5N2E4MDdkMWRhZTliYjZjMGZjZmE5ZjZhZDc1MGY2NjMxZWIyMGJiMDFhMGM1MTA3NDFlZmU3YjdkNjQ0YiJ9"
+        },
+        {
+          "resource": "repo://frontend/src/components/ReportCard.vue#L60-L90",
+          "version": "repo-lines-v1:sha256:e040d2241bdd8b8a5ea88b24ec8c30429a02ae631a0aedd32347bedb3866a61b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNDMxODVmMzkzNjE1YmYxNzdlNTlmMzBmMTYzZWMyMGFiNjlhNzliZTU0ZDgwNjk4YTM5YWY2NDg4MzlhZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzODJmMjUyNDAxMTJiNjExNGUzZDMxNTg4ZDU2ODAxNjA1Y2YxMWI2NWFlMDczZjk0OTk0YTNiYzBhOThmMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMzBmZTMyNGI3YjhjNjE2ZWIzYmE4YzUwMGEyMjQ0YWRlNThhZjUwNzRkYWY1ZWVlY2U2NjY2Y2I3Zjk1ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhNmU0ODkxYTAwMzU4NDc3MzIzNTBmMGM3MjU1YjMxZWMzMTg1ZTM1OTQxMWY2NWJmYTM0ZmFlZmNmMmE0MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcfe87e9aa174ca79333f4a6e593e11c",
+      "statement": "The teacher class-results screen loads its scale options from /api/teacher/scales and drives summary, results and export from the selected scale id.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/teacher/TeacherClassResults.vue#L163-L166",
+          "version": "repo-lines-v1:sha256:19ec262a64ebfbb961a30e3e3abb1bc020d48aa445a121edf6bc80b5a283e8ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYzNThmMDM3MWE2ZTczMmM0MzQwMzMyMjM1MTk5ZGNkOTFlYmM0NjIzOWE1ZGRjZmU2ZjlhNjNlNmViZWNmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMyMDM5ZmMxMmUzZmUzNGYzZDJhZTA5MTJhZWU3YWNmYzdmNjI1NzVmM2UyZDkzMDJjZDAwMThkMTk1OTU5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJkNzAzMjY2NjcyZTYxZDRkZmU5MjRkNDNjZTAwYTAwYjQ2N2NjNmE1MWFhMjFkMTEyNTFlNDRhMDAxMjZhZiJ9"
+        },
+        {
+          "resource": "repo://frontend/src/views/teacher/TeacherClassResults.vue#L36-L45",
+          "version": "repo-lines-v1:sha256:8c08b5f9d56858901e337d48f7d5927a98db073979fb6ba5d6d83e1f6a406ff5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3ZTJkNGQ2NTBiM2IyZTJlODVkMmUzNTMzOTMyMTZlMjdiZDUzNTMwYzIxOWRmMjI0ZDk3MDA4MWY5MWZkNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ODUwMTBjZmE1MWNiNDM5ZTUxYThjN2Q1MjFmZWMzNzQ2NzcwODVjYjI5ZWNlOWMzM2ZhMDJmY2M5YzFlYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZjVmZGU0MDdiNmUyMGRkMDVlNWNjZjMzOTk4MDA4MzYyNzkzYjhjNzgyYjViNTIyNzIxNDI1MmJkNzU3YTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31c6f6326941494da57a8be774e38cb3",
+      "statement": "The administrator class-report screen builds its scope options from the administrator scale catalogue, filters out the teacher instrument, and disables export for the merged scope.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/admin/AdminClassReports.vue#L21-L45",
+          "version": "repo-lines-v1:sha256:4f0a67ceb1bfdd9c78e176ea95f94070d61cb80de993cc721b50812fdee633da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMjc5YTJhMmI3ZDEzYTkxZWVlY2JkMTE0ZDVlMmQ0ZmM2YjkyYTkzMmM0ZTRhYmI0YTM3ZDgwZDAzNWNjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNDhiOGVmYzgyOTA2MmJjYzg4OWRjM2QyM2I1YjFiYTk4Y2U3MmZkODExMjk1M2IzM2E0ZTZhOTA2ZGM4YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNzE1MTczMTg0MDQxM2NhNjc3NDQzMDU0ZTAzMWQxNmE3ZGRkYWU3ZDA4ODJmN2NmYjRhY2U0N2I2ZTM2MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxOTkwNmM2MDJmMTA4YzYzNjVlMzg3MDM5MTkyZGE4OTllYTA4YTVlZmY2Y2UwOTQ0YmYwMTk4ODNiNTRhMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_917e6bfb08e040b18bbd6f683330b73e",
+      "statement": "The student home explains grade-based matching and labels each eligible instrument as comprehensive (50+ items) or focused screening.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L69-L86",
+          "version": "repo-lines-v1:sha256:afc564089b00f343082d066aeac5929abf5f5060b62c6286033f5934848da3f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMDQxZTE4YTIxMjkxZTA2OTA0NGI1NzRlN2I0OTQyNjg0NGVmODc4OGE0ZGM2YmM1NzBkODdhYjNlMWJhMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YzFmZTc2N2FjODk0NWFkODgyNDg4NGE4ZmQ4ZjlmZjU0MTY5NTgwYzc2MzFmNGJkYmUzNTljNzU2NDU0OGEifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentHome.vue#L120-L140",
+          "version": "repo-lines-v1:sha256:200b1806f9c6871b8bf7ae86b44936efa33ad4a1ca9e62734eec703f1c32642b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1OGIzMDgxYjM1MWQzOTAzY2RlZDAxNzE3MjI4YTZlMzY1MDE2ZGZhZWFiM2I1OTcwNjM1OWI3ZTdlYjRhOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkOTE3MThlNGU4ZTQ1ZTA0OThiOGQxOTNiMjdiZmFmZjFhYTA3M2QzNDU5YzUzYTk3OTM4ODM2YjA0NDBmNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNmEzMzYzMjI5NjY2NGNmZDQ3Mjk0ODgyZmZiMjQ1ZDVlZDdjYTFiOTE2YzYzNjYxZmQ3NDkxZmQ4OTc2MjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_696e18dfce1c449dbd5a2f85f63f7a12",
+      "statement": "The teacher assessment page states that it only offers the teacher self-assessment and directs teachers to the class-results page for student scales.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/teacher/TeacherAssess.vue#L55-L63",
+          "version": "repo-lines-v1:sha256:42378926fcfd4326c736866255740581e52fafd22d8577eed85a695cf4a6b14c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdhZDZhN2JhYWRiNzA4MDM0NTc0ZWUwNDBjYjhmMDVlNzk5NWNlNTA0OTRlMjJmNTIwNmU5YTBhMTY3ZmJkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTExODNkZDA5NWE2NGE1ZjE4MzhkMThlNzU5MTk1ZjFkMzA5MDJiMzZhZWYyZjJkNTBkZGU0YTRhOTdjY2YxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE2YWRhMDIwZmMxZDZjNDhmMzIzY2IxYzEzMDI4YzMzNWMwZGZiMzE4MjFhNTA1ODQyOGE1YmE1YjVkNjZmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c26f2f1c86a347a28758d446bb3e8c27",
+      "statement": "The administrator scale page shows each instrument's display name, student/teacher role, applicable grade levels, version and item count, with per-scale JSON replacement and a button that syncs missing bundled scales.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/admin/AdminScales.vue#L30-L45",
+          "version": "repo-lines-v1:sha256:f386db9d634472f28a8a6c8d459394b2e98b781d518a4e2328573a60ed6c02d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlM2Q4ZTAxZTZmZDkzZTIyMzA4MDE4MDA2NjVjZDA1YjdhMmYzNjE0MmRmNmUxZDk0ZWY0OWZkMmEzMGJhZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZDFmYmQ0ZGExZjI4MzdmMDVjOGZjNjdmY2QxOTYyYWMxMjVhMGQzYTk2OGU5ZDZhOGQ4MDcwNzAzZWI5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhODVhN2Q4MjgzYjhiM2NiZGE4MDhiMTQzODMxYTdjYTZjMTkyMTY4ZWQ3MjQwMzJkYjNmZTNkMjcxNDcyMzAifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/admin/AdminScales.vue#L80-L100",
+          "version": "repo-lines-v1:sha256:5d4b95cc8c39b1cedb82ab140643c9c9ffde8ac3e458897f5a55426812df9bc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZmQxZDQyODYwNzdmYTRkOGUwNGI2NjZiYzc4MGRmMGU5YWVlYTNkYzg5NjM3N2E5MDYwMjA1YWEzODMxZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMDZmOWE5MzkyMGQ1ODhiYWVkYmUxZjE1MmNkY2I0MDBjMjhlYWRjNzQzOGFmODE0OWFiZjJkODc0OTZkYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0ZTdhNjZlNTRkNjUwYmQwNzJhOGFkNDk0YjgwNTVlNzIyYmMxMmRhYjJhYzRkMDJiZDE3OTBiYTM4YmU4NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjZTlkZDFjMDI2Njc3OTE3MWZmYWVmYjQxZjkzZGExYzEwYjgwZjdmYmEwNTJmNmIxZjA0ZjdhOGUzOGEyZjUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

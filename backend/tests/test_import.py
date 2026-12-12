@@ -26,6 +26,8 @@ async def test_teacher_import_sets_class_and_homeroom(client, db):
     resp = await client.post("/api/import/teachers/commit", files=files, headers=headers)
     assert resp.status_code == 200, resp.text
     assert resp.json()["created"] == 2
+    # 导入后的名单与账号页共用紧凑排版（两人一行）。
+    assert '<tr class="pair">' in resp.json()["roster_html"]
 
     zhang = (
         await db.execute(select(User).where(User.real_name == "张三"))

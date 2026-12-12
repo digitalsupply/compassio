@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:28c42a97f9c100481de7e38a6d42bd72713d5d1708bf3b1a94d1c7ee66a05c38",
+  "claims": [
+    {
+      "id": "claim_737211f2bc934ea39d830018eadeeefd",
+      "statement": "Prefetch is scheduled after starting an assessment and after every accepted answer, and it is skipped when prefetching is disabled or no event loop is running.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/next_cache.py#L174-L192",
+          "version": "repo-lines-v1:sha256:69c877fd89629d04a2e00e76844dd90e75e5c9bbd71f9d4168be3ac0f1f05f82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNmZlOTEyNjlhMjM1MDU2Nzc0ZGU3ODI1YThmMWMyZTc2MjI3ZWQ3MmM3YTQ0NDQzNWUzN2FmOGQ5M2YxMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZjc3OTU4MWI1M2M0OTM5ZmIxZGNjY2ZkNTc0ODJjMjkzOGI1OGE5ZGQzOWJlNjBlOGJjNzkxMjk2OTJmZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMGQzYzVkYTQ4NWNmNWUyYjQ0NDY4ODlhN2IxMmNjMTAxZjc3YWY5MzZjZDljNDY2ODI2ZWI2YTczNzhhNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMjM2N2JkMGRmMGE2MmRmYzNkMTIxOTkxYjI5OGZlNGU5YzNkMzI2NzUyZTY5ODU1OTQzYjZjZjRiMjQ4M2QifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L158-L170",
+          "version": "repo-lines-v1:sha256:2e0ee6d426bf93dd5386b892b04abe4d40ba359c898543763326e68459da54ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YzM2NzAyMmE5YzIyZDNjOThiMzY5ZDIxM2I1ZmMxNmEyOTk2ZjBkMjU1MWM4MmQ1OWQ5YWIyYzk0MzFlNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZjU5YWQ0YWY2ZjcxZDRhNGNkOTE1ZTRlYjcwMTcxY2M2NjRmZDJkMDIwOTkxYmE0MTU5ZGI2NGIyYTdkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ODI0ZmFkMDMzNjk0YmVlOGU4MDE5OTYwMWRmZmM1ZTdjMjFhMDdmODM1MzdmOTY4N2Q4M2U4NDQxYjg3NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiYmE0ZTdkZTViNTg5ZDdmNzc0MWMyMzA2NDU2ZTE3NGI2ZWEwMjZhOGM0OGQzMDc2YWU4YmRmYmRhYzhlYmYifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L312-L315",
+          "version": "repo-lines-v1:sha256:e1ed5d227136cf136af1fcedb6a8e5ff21bf7485c23c5b221ad826175c95be1b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNjMTkxNzU1YWU2NjM3MWJiNzQ1Njk1MDE1YTI2MzVlNzNiMTA0MGM0MmZlNjczMWFhNTVmZWFlZDM2NDAwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZlMGMwZGU3OTAzNWFlZmNlMzc5NzRhYzRjNTA5OGRkMGM1MGU3NWQ3M2Y3MjcxNWU4MzQ2MTJjNmUwN2YzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJmNTUwZTJkOWUyMjA1OGQ0ODJmNzcwMTlmM2VjMDI4NjkyZjJkNzlmNmVhYWFkMTM1YzcyZjJmNjJhNWM3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cd897ab03554c859bf79566681208d4",
+      "statement": "Background prefetch tasks are kept referenced until completion so they are not garbage collected mid-flight.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/next_cache.py#L42-L43",
+          "version": "repo-lines-v1:sha256:9fa6cc477942829b590f67dc7933b6952805d7c7243703e37367d98422c894d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTUwZjQ5MzVjNTAxMjYxNzQ2OGNiNGU0ZDM5MTg0OTA1ZWQ0ZjJjMTRjODc3NTE2Yzk1NjRjNzkzNDhhNWY4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc5MmFhZjBmMWE5YTQ4MjU3YTM4YzRlNzQxNDJlOWQwMDk0ODc1YzY2ZDc0ZGEyMjlkZmVhNmI3ZGI3ZDRlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q1NDc1YzEwMmU0MWExYzMwNWZjYjkxNjM1NTMzMGI0MmE1NWU3NzFmZDQyYTFhODgyZjU1YzdlOGY5NGE4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg0NTE1NzhhYzQzZTg3YWM0ZmM1MGI1NmJlYTJkNjlmOTdhN2U1ZWQ1NTg3ZDYyNmNhOGQ5N2I4NjUxYjE4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_440d3c9b872541f9b859484c8ff58242",
+      "statement": "Prefetch failures are swallowed and counted, so a failed prefetch never surfaces to the student.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/next_cache.py#L155-L171",
+          "version": "repo-lines-v1:sha256:85e4ae87d82789e2685c256424ae8a3bb7f7510f9ff63be4299d4de2003620a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2M2ZkNjk3MmRiNGVjMGM0Nzg4MDZjM2VjNzQyZTRiMWNlMWI1MzZkZTM1ZDlkZGZkMTQxY2RjODYwYTIzOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNjlkZjA5MGY1MzM4NjVmMmRjNzA3YjE0YWUzYjQyMTYyYzgzNzlmODNlNmJiMzU0MWMwMzhmZTViNWE4OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4YjhlZGQ2NDYxNWYwYjllN2E4MmVmMzA3YTY5MjVkYmI3MjAwNTBlNWYzMzM3ZjhhOWY0ZjhiMGRmNGZkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZjQyODhiZDllOTQ0MWNiYmQyY2UwMDYzMjY5YzViNmU4NzhhMDUwNThhOGUxNTA4NmJiYzc5NDAzMTA5N2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59933eb7514b47609a7e8c773ecc257d",
+      "statement": "The cached next item is stored with a 300-second TTL under a per-assessment Redis key, with a 500-entry in-process fallback when Redis is unavailable.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/next_cache.py#L35-L68",
+          "version": "repo-lines-v1:sha256:63dc4e38b8cdf9556c40a9866cde2f8a1c7a5bffd179a82a31ac62ec6dd54bcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNjE1ZTRiYWI3ODkzZmNmYzZlZDdjOGExNGNhMjBhZTI3Nzc3NGZkYjgxNmNjNTQzYWU0YmJlN2ExNDg4ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMDg1MWFjNWEwNGQ5MDdlNjRjOTA4ZTUyMDQxMDI4YmI4M2ZkMGZlYWE3Y2ZlNTdjYjBjZmM4NjQxNDA2NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNDcxZTRmMGQ4NDIyNDNlYmYyMzgyYjg5ZWYzYTQ1MmJmNWVlMTAxOGUxZGJhMjUwMDI1NjYwMzE1NGQzMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2YTgzZTM4M2FkZWRmNjg2ZDMxYzkzYTIwZGE3MzdmMTU0MDA0NzllNjVmMzhmZjcyYjk3YjczOWI5ZmNmODgifQ"
+        },
+        {
+          "resource": "repo://backend/app/next_cache.py#L71-L87",
+          "version": "repo-lines-v1:sha256:2ed5bf7f2ad46856effed3d95a7a47ef0f1ff4876c729f81b5b8df3b2238b76d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNjVjMjYwMmEzZDMxYjBlMmNhNzBlMWY5MTM3NzY0OTllZWNiYjc2ODAxNDg1Y2UzOWFiYjc4M2M5MTdiMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiZWYzNjM4YzJjY2I1ZmFmZmE4ZGUxMTZjMTZkNTk3OTQ4NmYzMmM5ZjYwNjE0YzI3NjI4MmIzMTM0MDI2NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMTg0NGZhZDI3Nzc4N2MzZjhkZjViMzQxZWNmNzIyM2Y1NTQ5Yzg0ZjI3MmUxOTdjYjE0MTI2ZjAyYzc3NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ZDU0ZjhhZjliOGRkMDk5NDA2MWI5ZDU3YzAwNWExMjA1YmM2OWM5YzE0YzM2ZGJjNmUyMzhiNDBmMzQ4MTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9727d27492c416796ea22ee9cfc604b",
+      "statement": "Reading the cache consumes it: the key is deleted or the local entry popped, so the same cached item is served at most once.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/next_cache.py#L90-L108",
+          "version": "repo-lines-v1:sha256:c276dbf75544d7c441cb03779cd02bedcb96a80d869b20b8917fd754504d8d8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYTI5YzgwMjZiNmY0OTU0NTU4NjczZDlkMTFlMzljOGRkMzM0MDc5N2JhZWIxZWRjOGM4YzUyYzM2YmYwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMjM0N2NmYWEyYzE1NGI2MmUzZjdkM2M0OWFkNTMyODQ5OWZhNTIxNGYyYWY3ZTM1MjQ2ODk3MTcxOTUwMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZGJiNWE1Zjc5NzIyZDVjYjRhMDhiNmQ1ZDk3NGNmZDk4ODNmYjM4ODAzZWE4Mjk2MGJhYzQzMGRlYjAxNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5M2U0ODFiODg1ZjcwYmNmZDAxZDM5NTE2MTY0NjBjM2Q5YjZmZDUzZTE3YzU0NjUyNWUwZDA2MDUxYTE0YTcifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_next_cache.py#L31-L41",
+          "version": "repo-lines-v1:sha256:18f3ae5bd8d4c73347d3c48a97edb52de02ebdb7f5196ff7b4166d9bbed3baff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3ZmY0ZGI3ZDQ2YWMyMzQ4YmY4NTdiMjUyYWFkOGM3ZTc5OTllNzdmZTU1N2I4OTIwNDdjNmE0YTQ4YTk2MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlOTFlMTZhOTQ2Y2QwYzk4YTUwMDJjMWUyMTBmNGYyMjc1N2YyZWIxZDU4YjkzNmQ3ZmI0ZWU3NThjNzI4MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxYzMyYTY4NDQ5N2RkZDkwNTU5YjgzODI3OTYzYTQ3ODAzYjdiYjAyNGNmMDNiZmU5NjkzOWM3YmE0YTViMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4f87b54d04145129777695712ff3b96",
+      "statement": "A cached item whose id is already in the answered set is treated as stale and the next item is recomputed from current answers.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L210-L233",
+          "version": "repo-lines-v1:sha256:817bc1a750a2eacb2547117b8be4990d98d872d50fa7261cecaad70ac80e0e71:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MzliY2U2MzQxMmRlOTE0YmRiZjIzYjFjYTJhMTA4NmQyNTg0M2YxNDZhN2M0ZjRkMmZkZWUxMDdiMDQyY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNzY5MDY3NWI3Zjg5Yzg0MTJlYjhiMDNkMWEzODFkMGQzYzhjYzgyZDQ0OGI4MjhiODE4OGU3MGEzOTVjNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkNjYyMjQ0YmEyZWY3OTc1NmViNTIzNTBlM2Y4ZWY4MjJhNmYyZGQ4ZTgwZTNhN2FiOGQ5ZmFjNmMxYjFiMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZTMyMjBjMWFhZTZkZjc2YjE1NzZkZTA3NDE1MDdkYThkZWIwNzlmMmJiMzk5Mzg2OWI0MDAwNTBjOGRmZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_024ca3343215455c90b5e09edb045717",
+      "statement": "Cache misses are labelled llm_blocked when the synchronous selection consulted the model and no_prefetch when rules served instantly, with finished responses excluded.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L233-L241",
+          "version": "repo-lines-v1:sha256:815f9ec657926583ac09994bb10ee07c59a90135b6d6b251ec8d2019cfee4217:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA3NjkwNjc1YjdmODljODQxMmViOGIwM2QxYTM4MWQwZDNjOGNjODJkNDQ4YjgyOGI4MTg4ZTcwYTM5NWM0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODYxMjdhOWVlMmNkY2M0YjIwNmZhMTlkNTM0MmQwNWY3M2Q1YmNiNjFiMWUxODQ5MzU2ODRhYTkzYTliZDIzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzUzNmI5ZGYwMWQ0ZjhmZmFkN2RmMjI2OGRmNThmNTJmYWRkMjJjNjllZTNjNTc4ZjM4YTAwZmYxMWQ3NzkzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8423833c1774a2e95535087e1400c29",
+      "statement": "The student-wait histogram is observed only for foreground requests, never for background prefetch or rule-based selection.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/adaptive.py#L339-L343",
+          "version": "repo-lines-v1:sha256:4dd44dc49cb74c24cc99e67a8668c147cfa5d8fe8238f785731ff275d26a5df2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk4ZGFlMmI4MWMzNjNkZjVmYjU3OGYyY2NmOGZmNTQ5YmQwYmY4NjJlMWVjNTNkOTRiZDM4ZDZlZDQwNWFkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBkMjRkMzY4NjJiYmVlMjVjMTI5N2VkNDhmZmVjYWJkYjVkNTg5MjUyMTMzZGVmMGYyM2M3ODQ1MDBmZWQ0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI0ZGU4ZGJjNThiYjIyZGM0MjM2OGU4NjcxYzI2YmE5ZDU0ZWFmYTNlYTk5YmRjMzY3ZmVmYWI5MmEzMTY5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc0MThhNzMxZjhiMzhlYTIwZjQ5NGM2MTMzMTBkNGRjZDZjMjM0MThjY2JkODk0ODc2ZDhhZGViOWEzZTZlNCJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_observability.py#L64-L91",
+          "version": "repo-lines-v1:sha256:1fbea87585ac314f29265c88339f2438be69a7f1cb37d1de6b927f434fbd956b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NTI2NWM2NzJhOTg3Nzg5Mzk3NjM1ODMyOTVlNWQ5MjdkNDYzOTJjYjVhYjFlOWE2YTA1ODBhZWFkZGYwYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MjE5Yjk3N2JlODhhYzNhMzk0YWU4YjMzMjBjYTNhMWYzMmExN2ExNjQ3YmJhZTVlZDY0ZTEyZWZhNGZiOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMGE0N2YxNzA2MzA5YjAyMGU0NGIyYWM4ZmRlZjAwZjA5YjJjOWRkMzliNDc2OTJkZjczYjJmOTdiZWZjZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNjY3ZjdmNzYwMWNjZTgwMTY2OTliOTRlYzc5NTliOWNjYjNlMjUxNmU0ZGNlMjQ4NzQ0MDUyY2YyNmYyZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7d623a140e44578ae29b776dec58ccc",
+      "statement": "The assessment UI shows its slow-request hint only after 400 milliseconds, so a cache hit produces no visible spinner.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L24-L56",
+          "version": "repo-lines-v1:sha256:4ae3b6dc3047ef212c444496617dd129e3f8b0890ec7c2f24934b735b1fb8c27:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYmIwNTRkYjEzNmMwYzA0NDUyMzQ4ZjllOTc5ODgxMWQwZWI3YjA0NzUwM2UzYTFjZTBkNzU1NjZhNTFmNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NzI2OTI1MGM4ZGI1ZjU3ZTYwNzc5ZWViYzgzZTE2NDNkNTVkOTA1YmM0YzkyMGViNmQyNTgzYTUyYjRiYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyNDIyYzNjNzJjYTU2MjMyZjI2MWI4MTllZGE5NDRmNjY0NWI2MWE3YTAxY2NlZmM2MGRlNjA0YmI0ZTk5MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NDdkMTFkM2U3OGEyZjJmZjAyMjRkMThhZGMwMmQ3MzU0MTMzYjZkOTY0NmRkZmFkNDA1OGMwNmM4MjcxZDQifQ"
+        },
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L82-L105",
+          "version": "repo-lines-v1:sha256:236f7d4e255fc0589c89a2a898f91f83662ddb55f769ddd54dff620ee3d9fcf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMTBkNTY2YjYzMDAwNzVkM2Y4M2UzNjM4NTAwNTU3MmVkNTM4NDY2NjQ2NDUwOGVhOWExZGY3MWQ1YTc3YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ZTllYWY5NzI5OTNiMzg1YTVmYjc3MTdmMjg2MjY2YmIzYzY0NWQxYjNkODZlZGIyODY5ZjE4OTQ2NTUzYmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3017395b2794b5e9ba4b5f4a261c1e4",
+      "statement": "A returned transition is displayed for 2.5 seconds and an llm_fusion source triggers a one-time auto-dismissing notice about adjusted ordering.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/views/student/StudentAssess.vue#L87-L95",
+          "version": "repo-lines-v1:sha256:edd724e30dbb45fbe84c2dcf4a487113b272ffd9050b3f96fa12d3820fb9071b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODM3NGRiZGYyYjc2ZWNlODlkZGVkNWFiMTk4NDY0ZDNmYmVkZjI2MWUxNGUwZmRlOTE1MTFhZDgyODA4NjI3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZjY2IwZmM2N2NjMjQ4ZTQzMDEzMzk5NDY0ZDYyYTZlZDFjZTc5YzQ1NTcxMjgwOTM2NGU1MjhkNTI1YzQ4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZlNjYyZjU0YTBlYmY5NjAxMDBlYzQ2NGM4NWYyMTQ3NGU0OGY1OGI1MmRmODUyZTBkYjBlZWIxMjJhZjNhMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T13:48:15.878Z"
+  }
+}

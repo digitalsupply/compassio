@@ -1,0 +1,127 @@
+{
+  "id": "sdq",
+  "name": "长处和困难问卷（SDQ）学生自评版",
+  "origin": "Goodman R (1997), Strengths and Difficulties Questionnaire",
+  "version": "1.0",
+  "audience": ["junior", "senior"],
+  "response_type": "likert3",
+  "options": [
+    {"value": 0, "label": "不符合"},
+    {"value": 1, "label": "有点符合"},
+    {"value": 2, "label": "完全符合"}
+  ],
+  "instruction": "请根据您过去六个月的情况，对以下描述选择最符合的一项。请尽可能真实地回答，不必过多思考。",
+  "items": [
+    {"id": 1, "text": "我尝试对别人友善，我关心别人的感受", "subscale": "prosocial"},
+    {"id": 2, "text": "我不能安定，不能长时间保持安静", "subscale": "hyperactivity"},
+    {"id": 3, "text": "我经常头痛、肚子痛或身体不舒服", "subscale": "emotional"},
+    {"id": 4, "text": "我常与他人分享东西（食物、玩具、笔等）", "subscale": "prosocial"},
+    {"id": 5, "text": "我觉得非常愤怒及常发脾气", "subscale": "conduct"},
+    {"id": 6, "text": "我经常独处，我通常独自玩耍", "subscale": "peer"},
+    {"id": 7, "text": "我通常依照吩咐做事", "subscale": "conduct", "reverse": true},
+    {"id": 8, "text": "我经常担忧，心事重重", "subscale": "emotional"},
+    {"id": 9, "text": "如果有人受伤、难过或不适，我都乐意帮忙", "subscale": "prosocial"},
+    {"id": 10, "text": "我经常坐立不安或感到不耐烦", "subscale": "hyperactivity"},
+    {"id": 11, "text": "我有一个或几个好朋友", "subscale": "peer", "reverse": true},
+    {"id": 12, "text": "我经常与别人争执，我能使别人依我的想法行事", "subscale": "conduct"},
+    {"id": 13, "text": "我经常不快乐、心情沉重或流泪", "subscale": "emotional"},
+    {"id": 14, "text": "一般来说，其他与我年纪相近的人较喜欢我", "subscale": "peer", "reverse": true},
+    {"id": 15, "text": "我容易分心，我觉得难以集中精神", "subscale": "hyperactivity"},
+    {"id": 16, "text": "我面对陌生环境会紧张，很容易失去自信", "subscale": "emotional"},
+    {"id": 17, "text": "我对比我年幼的小朋友友善", "subscale": "prosocial"},
+    {"id": 18, "text": "我经常被指说谎或不老实", "subscale": "conduct"},
+    {"id": 19, "text": "其他小朋友或青年人经常欺负我、作弄我", "subscale": "peer"},
+    {"id": 20, "text": "我经常自愿帮助别人（父母、老师、同学）", "subscale": "prosocial"},
+    {"id": 21, "text": "我做事前会先想清楚", "subscale": "hyperactivity", "reverse": true},
+    {"id": 22, "text": "我会从家中、学校或别处拿取不属于我的东西", "subscale": "conduct"},
+    {"id": 23, "text": "我与大人相处比与同辈相处融洽", "subscale": "peer"},
+    {"id": 24, "text": "我心中有很多恐惧，我容易受惊", "subscale": "emotional"},
+    {"id": 25, "text": "我通常把一件事做好，我能集中注意力", "subscale": "hyperactivity", "reverse": true}
+  ],
+  "subscales": [
+    {"key": "emotional", "name": "情绪症状", "item_ids": [3, 8, 13, 16, 24]},
+    {"key": "conduct", "name": "品行问题", "item_ids": [5, 7, 12, 18, 22]},
+    {"key": "hyperactivity", "name": "多动/注意缺陷", "item_ids": [2, 10, 15, 21, 25]},
+    {"key": "peer", "name": "同伴关系问题", "item_ids": [6, 11, 14, 19, 23]},
+    {"key": "prosocial", "name": "亲社会行为", "item_ids": [1, 4, 9, 17, 20]}
+  ],
+  "scoring": {
+    "method": "generic",
+    "direction": "score_high_is_worse",
+    "aggregate": "sum",
+    "total": {
+      "subscales": ["emotional", "conduct", "hyperactivity", "peer"],
+      "bands": [
+        {"max": 14, "level": "normal", "label": "总困难程度正常"},
+        {"max": 17, "level": "mild", "label": "总困难程度边缘"},
+        {"level": "high", "label": "总困难程度异常，建议进一步评估"}
+      ]
+    },
+    "factors": {
+      "emotional": {
+        "bands": [
+          {"max": 5, "level": "normal", "label": "正常"},
+          {"max": 6, "level": "mild", "label": "边缘"},
+          {"level": "high", "label": "异常"}
+        ]
+      },
+      "conduct": {
+        "bands": [
+          {"max": 3, "level": "normal", "label": "正常"},
+          {"max": 4, "level": "mild", "label": "边缘"},
+          {"level": "high", "label": "异常"}
+        ]
+      },
+      "hyperactivity": {
+        "bands": [
+          {"max": 5, "level": "normal", "label": "正常"},
+          {"max": 6, "level": "mild", "label": "边缘"},
+          {"level": "high", "label": "异常"}
+        ]
+      },
+      "peer": {
+        "bands": [
+          {"max": 3, "level": "normal", "label": "正常"},
+          {"max": 4, "level": "mild", "label": "边缘"},
+          {"level": "high", "label": "异常"}
+        ]
+      },
+      "prosocial": {
+        "direction": "score_high_is_healthy",
+        "bands": [
+          {"min": 6, "level": "normal", "label": "正常"},
+          {"min": 5, "level": "mild", "label": "边缘"},
+          {"level": "high", "label": "异常（亲社会行为不足）"}
+        ]
+      }
+    }
+  },
+  "risk_rules": [
+    {
+      "id": "sdq-total-abnormal",
+      "severity": "high",
+      "condition": {"total_score_gte": 18},
+      "message": "SDQ 总困难分≥18（异常范围），建议进一步评估与支持"
+    },
+    {
+      "id": "sdq-total-borderline",
+      "severity": "info",
+      "condition": {"total_score_gte": 15},
+      "message": "SDQ 总困难分≥15（边缘范围），建议持续关注"
+    },
+    {
+      "id": "sdq-prosocial-low",
+      "severity": "info",
+      "condition": {"factor_score_lte": [{"factor": "prosocial", "value": 4}]},
+      "message": "SDQ 亲社会行为分≤4（异常范围），建议关注同伴交往与社会支持"
+    }
+  ],
+  "license": {
+    "type": "free_noncommercial",
+    "note": "SDQ 可免费用于非商业用途；商业部署前请向 Youthinmind 确认授权。本条目为学生自评版（11–17 岁）。"
+  },
+  "sources": [
+    "Goodman R. The Strengths and Difficulties Questionnaire: a research note. J Child Psychol Psychiatry. 1997;38(5):581-586.",
+    "中文版 SDQ 学生自评版信效度研究（公开文献）"
+  ]
+}

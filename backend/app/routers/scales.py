@@ -6,6 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db
 from app.models import ScaleDef
+from app.scales import scale_order
+from app.scales.service import sync_scales
 from app.schemas import ScaleDefOut
 from app.security import require_admin
 
@@ -18,16 +20,33 @@ async def list_scales(
     admin=Depends(require_admin),
 ):
     result = await db.execute(select(ScaleDef))
-    scales = result.scalars().all()
+    scales = sorted(result.scalars().all(), key=lambda s: scale_order(s.scale_id))
     return [
         ScaleDefOut(
             scale_id=s.scale_id,
+            name=s.payload.get("name", s.scale_id),
+            audience=s.payload.get("audience", []),
             version=s.version,
             loaded_at=s.loaded_at,
             item_count=len(s.payload.get("items", [])),
         )
         for s in scales
     ]
+
+
+@router.post("/sync")
+async def sync_builtin_scales(
+    db: AsyncSession = Depends(get_db),
+    admin=Depends(require_admin),
+):
+    """Insert bundled scales missing from the database (idempotent).
+
+    Useful after a deployment, a database restore, or when a scale JSON was
+    added while the process was already running. Existing rows are untouched.
+    """
+    added = await sync_scales(db)
+    result = await db.execute(select(ScaleDef))
+    return {"added": added, "total": len(result.scalars().all())}
 
 
 @router.post("/{scale_id}/reload")

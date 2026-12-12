@@ -19,6 +19,8 @@ const transitionVisible = ref(false)
 const loadingHintVisible = ref(false)
 // 当选题来源为 llm_fusion 时出现一次的温和提示。
 const sourceNoticeVisible = ref(false)
+// 本题已提交、等待用户主动请求下一题（给预取留出思考时间，见 answer/goNext）。
+const submitted = ref(false)
 const scaleId = computed(() => (route.query.scale_id as string) || '')
 
 // 请求超过 400ms 才提示，避免命中预取缓存（<400ms）时闪烁。
@@ -105,17 +107,25 @@ async function fetchNext() {
 }
 
 async function answer(value: number) {
-  if (!current.value?.item_id) return
+  if (!current.value?.item_id || submitted.value) return
   hideSourceNotice()
   loading.value = true
   try {
     await assessApi.answer(assessmentId, current.value.item_id, value)
-    await fetchNext()
+    // 不自动请求下一题：等用户点击「下一题」再调 /next。
+    // 这段时间正是预取（/answer 触发、含 LLM 调用）的执行窗口——
+    // 自动跳转会把窗口压扁成两个网络往返，LLM 路径预取必然 miss、白烧一次调用。
+    submitted.value = true
   } catch (e: any) {
     ElMessage.error(e.response?.data?.detail || '提交失败')
   } finally {
     loading.value = false
   }
+}
+
+async function goNext() {
+  submitted.value = false
+  await fetchNext()
 }
 
 async function finish() {
@@ -177,7 +187,7 @@ onUnmounted(() => {
         <span>正在为你斟酌下一题…</span>
       </div>
 
-      <div v-if="scaleInfo" class="options">
+      <div v-if="scaleInfo && !submitted" class="options">
         <el-button
           v-for="opt in scaleInfo.options"
           :key="opt.value"
@@ -188,6 +198,17 @@ onUnmounted(() => {
           {{ opt.label }}
         </el-button>
       </div>
+
+      <el-button
+        v-if="submitted"
+        type="primary"
+        size="large"
+        class="next-btn"
+        :loading="loading"
+        @click="goNext"
+      >
+        下一题 →
+      </el-button>
 
       <el-empty v-if="!current && !loading" description="暂无题目" />
     </el-card>
@@ -268,5 +289,9 @@ onUnmounted(() => {
 }
 .opt-btn {
   justify-content: center;
+}
+.next-btn {
+  margin-top: 20px;
+  width: 100%;
 }
 </style>

@@ -1,12 +1,10 @@
 import asyncio
-import json
 import logging
 import os
 import re
 import time
 import uuid
 from contextlib import asynccontextmanager
-from pathlib import Path
 from time import monotonic, perf_counter
 
 from fastapi import Depends, FastAPI, Request, status
@@ -17,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import get_settings, validate_settings
 from app.db import JsonType, db_session, get_db, get_engine, get_redis, ping_redis
 from app.llm.service import resolve_provider
-from app.models import Base, ScaleDef, User
+from app.models import Base, User
 from app.observability.logging import setup_logging
 from app.observability.metrics import (
     CONTENT_TYPE_LATEST,
@@ -48,6 +46,7 @@ from app.routers import (
     teacher,
     users,
 )
+from app.scales.service import load_scale_payloads, sync_scales
 from app.schemas import HealthOut
 
 logger = logging.getLogger("compassio.access")
@@ -58,29 +57,15 @@ _ALL_ROLES = ("school_admin", "teacher", "student")
 
 
 def _load_scale_payloads() -> list[dict]:
-    data_dir = Path(__file__).parent / "scales" / "data"
-    payloads = []
-    for name in ["mht.json", "mssmhs.json", "teacher_ref.json"]:
-        path = data_dir / name
-        if path.exists():
-            with open(path, "r", encoding="utf-8") as f:
-                payloads.append(json.load(f))
-    return payloads
+    """Compatibility wrapper around the shared scale service."""
+    return load_scale_payloads()
 
 
 async def _seed_scales(db: AsyncSession) -> None:
-    for payload in _load_scale_payloads():
-        scale_id = payload["id"]
-        existing = await db.execute(select(ScaleDef).where(ScaleDef.scale_id == scale_id))
-        if existing.scalar_one_or_none() is None:
-            db.add(
-                ScaleDef(
-                    scale_id=scale_id,
-                    version=payload.get("version", "1.0"),
-                    payload=payload,
-                )
-            )
-    await db.commit()
+    """Insert bundled scales missing from the database (startup + admin sync)."""
+    added = await sync_scales(db)
+    if added:
+        logger.info("seeded scales: %s", ", ".join(added))
 
 
 async def _apply_light_migrations(conn) -> None:

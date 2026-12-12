@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:418fddb3593f24ee426647f8c589d669e5751633443ca2d9977a4051c10b565b",
+  "claims": [
+    {
+      "id": "claim_f9e0a37f45854fd7b3ff76a80d389f42",
+      "statement": "score_assessment dispatches to dedicated MHT, MSSMHS and teacher scorers, falls back to the generic JSON scorer when scoring.method is generic, and raises for an unknown scale.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L291-L299",
+          "version": "repo-lines-v1:sha256:41d897bb7776fd612da51ce077afc4f651f3dd5625197dd619514e6a813657c5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFkMGQ4MGE3NWIxOTE3N2IxODllMzIyNzA1NTQxZGI5YWI1NzJiZTc2NjhhZWI2YjM2OWFhZmY3Y2UxNWNkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY2ZDI4ZDA5ZjVhMTQ0MTM1MzVkMTU3MjA4ZWRlODU1Mjk3Y2ZhYzlmMzdjMzM2NWIwNWMyY2JjNGYyMjZiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYwMjg1MmNlODM4MTA5NThmZDk2NTViOWVhNDZhMGY0NzM4MThhNGE5OThhMTBkYjQzYWIwNTc5ZDVlYWY5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e44970b6ce7f42cc8bdc385ccff99f6e",
+      "statement": "MHT sums ten validity items and marks the assessment invalid at a validity score of 7 or more.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L51-L52",
+          "version": "repo-lines-v1:sha256:37e7d93002e962e2222f125823bd0d15b2ce5f598f5bc9a72c4e0daeccefe8ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk5OTA1MTM2NzMxYjUxOTFjYTQzYmFlYzU1YzAxMjVhNmVjYjljOTgwYTY0Y2Y2ODYyM2Y0Y2ViMzMxZTYyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE1MGM0ZmQxM2MzY2E4NjM5NzBkMDliZDQ3MDcwMGU5N2VmYTQ3Zjc1ZGY3ZWU2ZDIyMDFkY2QxOWI2MGI0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGEzMzU3MzZjZGM4MDU0ODQyMjBjOGU4NzNmMDI2Y2EyNjQ1YmZkNzdjYzVjY2Y2OTRkYTQyZWRhZjA3NmZjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU1Y2Q3NDQ3NGExMWZhZWU5N2Q5NzEyOTcwNTFlYjhlMzdhYjM2MDEyYTk5NzI2Yjg0OTdiZDRhNTI3NWE1MCJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L125-L130",
+          "version": "repo-lines-v1:sha256:afb703aea188e662f945600d937662707332dfe39f73015e363a50f2ec1ca1e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQzZTk5ODYyNDMxY2FlY2Y2N2E0NDc1N2VhZTg5MzljOGY0MjVjZTBlNDY0ZTdkOGZjMDEzM2RiMTYwOGJhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA4NmE4ZDMyMGRjMDJkMzJmNDM1NjI2MzI0Y2VkODJkZWFjMzA2ZjA4OGVkMDg0NjU4MmNjYjc4ZjdkMDhhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjAyMzFlNjg5ZWRmYTBhZjQzM2YwYjczNzIxNzg1YTY0YTk2MjEzNzdlMzZmY2JlODMyMzIzNTUzN2JhZjZkOCJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_scoring.py#L26-L40",
+          "version": "repo-lines-v1:sha256:8d36cd9d49f2c3abb8dd83f4f68c1a0cb29f685c983076bd0bf51bb1de71adec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMzRlMmI0MTllZWM5YWY2NjYzZDEzZGI5MDZlM2UyZjkyZGRkNTFiYjdmZTY1ODQ2MDBhNjQ5MzgyZTU3ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZmQ0NGYzOGU1OGJmYTNmMDE3YmNhYWI3YzA2NjZkODBhZjU2NWQ3NmQwYTVmZDdiNmE5N2I1ZjQ2MGM4MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMmNlYmVhMTAwODdiZWE0MzQ4ZTQwOTg1OWUxNzliODllY2Q3NzYxNzg5ZDZhOTdjZGQxOTY2MmI4YmRkNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0YzczNDZkMGJmZDc2OTlmZDc2ODU2ZjhiZTg1NzI2NTFlZTk3MjVhNDgzYzEzZjQ1ZDNhMTUyMzQzNGRiNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b14d2245e59545268cf8750558bc8e64",
+      "statement": "MHT total score excludes validity items, has a maximum of 90, and uses bands of at most 55 normal, 56 to 64 subthreshold and 65 or more high.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L54-L65",
+          "version": "repo-lines-v1:sha256:14ffd7bdf5457396e5a844fa3c8dcd524208d71c9eee93920e8881fff3c0a846:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOWJlN2YxNDc5MWZmYTA4NTMzNWM2MzFkNGMyYzUyYmNhODM0NjdhZmY3MTNmMzk4NWM5ZGU5NDliMGJkNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNDg1ZmEwZDY1NjU4ZmEyMzA4MDFlNmE0OTAyMjdjMDlkNjJjOGVkYWJkNjhhZGRiN2NkYWY5ZWNkNGRjZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxOWFlNDk2MmEwMDZkNGQxNGUzZDYxNTZiOTY3MWIxNjFhMzI5YmJiZjM5MWI4MjQ0Njc2ZjgyODg5ZjM1OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3M2QzOGIyMTRkMzczZjk5NjU2NDFhODYyZWRiYzkzOGYzNTBmZTU4YzY3N2YzNmNiZWRhYWYzYTFjYTg0N2IifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L132-L137",
+          "version": "repo-lines-v1:sha256:3033199d57dfc12c698706d2bf8c6357e6e8f646b99dab2eda0a1bce4a0a2727:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYxMDk3MWU0YTBjOTIxYWQ4YjM0YWY0OWQ3OGRlZDM0ZjU4NjY4Y2ViNTU4MTJmNTgxMjA1MmU3NDZlMDRkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzZDUzNWNlMzgwNjNkNmI0YzUxZDhjMzg2YTdmOWIzZTU4MGExNGExMGMwN2IxOThkZmFmMTljOTNhM2JmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYzMjM4NWRhYmE3OTc1MzFjMjcxZDFhODJmY2ZmZDY4ZjMzZWQ3MTRhMGYyNDlmYzg0OGU3YmVhZDM2ZWVjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjlhYzA0OWU0MWE3NDBiNGRhNjUzZGY4OGU4NWZjZTQ4MGYwZDhiMWE1ZWJiM2U2YWQ0MWI5Y2Y3ZWMzOGQ5ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e0836c33e084cf3884ddc4525952d32",
+      "statement": "MHT subscales use low cutoff 3 and high cutoff 8, producing normal, mild and high levels with labels, and any subscale at or above 8 is recorded as a concern.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L8-L49",
+          "version": "repo-lines-v1:sha256:d886bb07aaf5b6233cf116d40f8d7fc2db8cf53cb5db8b73a5d016846f714fad:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YWY5YzI4NmQ4NjhjNGI3Njg3ODIzNWM1MjVmZWEwMGNiZjkzNDVlOTlmMzUyOThiZTRhMjljZjZhMGMwNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MTAyYzM5N2YzMmY4ZTExMDFlOTk5MWE2MjExZTdhYjFjMmM2YWYxYWYyYTg2Yzk4ZDBkMDZiOWVhZTVkYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMjI3MDVmMzI3NjE4Y2Q2ZTIxZTc3ZWFiYWIxYWFlMmJhOWIxNTY0OGQ2ZTJiODlhNzlmZThhOGFiOGQ0Y2EifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L116-L123",
+          "version": "repo-lines-v1:sha256:367fa36a8b3820d0d011ffb034ff2cd0abc9469d31c6b08e295ee8b7d05135e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM5NzU2MGE0ZjAwNjgyNWE1ZmVjZTk4YzRhNTE0ZDhhMTUzNWE5ZGRiNzg4YTkxYzIzYjA0MTViMTUxODBmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDBkYWYyYTZmZWU0YWYzMThjZjZmOGYzYTRkNDhhMWVjZTVhYWJjNzRiNTc1MGRjM2IxOWZhZjViYzYzMjNhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjExMzYyNTI2NTQ1ZmY0ZmE1MDFhNzY5ZTk0NmYzYTZlZGM5NDM1YWEwNDVlOTAxZjI3ZDc5OWMyNTlmMGYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmEyOTg2NWY3YzJkNzUzN2IwMGE4NjI4NmZiM2RmZmQwYmJhMzRhNjlkOWY0MmQ4MzQxMjRhOGQ5ODNkOTE0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cec438542d84da891200897417a629d",
+      "statement": "MSSMHS factor scores are item sums divided by item count, with bands below 1.99 normal, below 2.99 mild and the remainder moderate-or-above.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L87-L107",
+          "version": "repo-lines-v1:sha256:5c9810da01ceb4a0785508cb1033d9fe2cc01821d5502760dfadaf9124fa1691:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Yjg3ZTc3MDUyNDQwOGVkNjExMzA2MWM2ZjJjY2VmNjNkNzU0OThkMTNlY2ZkYTVkNTIwZDU5ZjcwNzMwMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZTYxNmNlNWQyNGEwNDc1YWUwZDQ2ZTM5MTc4NjMwMjFmMzIyMmRhODA2NDBkMzQ2NzY5NmNkNzkzMTBkYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MzNkYjk0MGIxMzA3Yjc4OGEyNjhkZWM4ODY0NDY3ZjUyNjMzMDhiNWMwZTA3ZDc3MmU5M2NmNmMwOTJhM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxMDkwNjBlYTlmM2UwMDZjMzdmNDY2MWYxZTA3MDhlY2FjMzNjY2ZjYmJlZThjY2YzYWEzY2YzMDgwYjk3OGQifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mssmhs.json#L90-L98",
+          "version": "repo-lines-v1:sha256:051c0ccb73e1345c068807eb364a3c77ea6857c5d90957681f2e7a222def3bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg5YzkwY2Y5MDBlMzc1ZWJkYzlmMmRlZjUxY2UyYTRkNGVjZmRmZDVhZmMzMGM0MzZjYmE0OGVkMGIyNzdmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE5NjMwZTE1ZWYxMWE1ZjlhMmRlMmE3NWVlOTE5MjM3NTQxZjY2NDFhNThhMjYzZTExNmU2MWRkOGIzNWQ5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcwYWU0NTNhY2I5MTk0YmE2ODgxMTg5ODkyYzU3ZDRhMmY1OTg3MDg1ZGJhMzgyOGE5ZmJmN2EwNTAyNjA5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8676fe87e17549b0a294c6eafba1e50a",
+      "statement": "MSSMHS overall level is normal only when the mean across all 60 items is below 2.0.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L109-L119",
+          "version": "repo-lines-v1:sha256:69c4a0655d33fc52476da4adeb39d03343a3af5a172578fffe5cbf8f829ff838:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMTIzNmYyNTA2Zjg0M2RiNThiMDU2MjJkNTliNTZkOTU1NzU2NTk4YmE5YWFhMGYxOGI2NmUzMGRlNDNmYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYTgwZDUwZmUzOGI3ZmJiMGRkZDc5NWYyODkzYjY4YzdlNjdhOGY2OGE3NmE0N2FjMGY2MTQ0OTQ4NGI5MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxYzUyNTY0Y2NlMjUyZTUyYzk4YWNkZDU2NDE2YjljNTAxZTI0NzIzYWNlNTAxZTk0NDU5YTcyYmE1YzY3NWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3187c0a3668847a082929f441b5b5f81",
+      "statement": "The teacher scale reverse-scores 28 items as 7 minus raw and treats higher means as healthier, with bands at 4.5 and 3.5.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L122-L170",
+          "version": "repo-lines-v1:sha256:933d29f23e775cffbf513b7aa8b8df5ef180a3773f31c973996b2db1d5ddc309:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiODdiZTU0M2NhYmJhMDMxOGRjNGU0ZDU0NzUzOTA0MDZkOWM5MWFhOWMyOWY2OWE3MTI1YmEyNmY5YjgxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMTAwYWMxZGY4NGQ4ZTM0NDdmM2RjZjk3ZTVhNmNiOGFkYjQ2ODgzMmM4ODc1YTEyZTI1N2MxNTYyZDM2OWIifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/teacher_ref.json#L88-L98",
+          "version": "repo-lines-v1:sha256:b0acb2a840f99573829b328296c8cd4168f03422bc28892cf7483af9933f0d97:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYjM0NGQ0ZWZhNmIwNDU0YzYyYjA1ZTJmZGE1OTYxNzg3Y2E2NzE4NDBjOTllYWNjNTQ2NGQ0ZDAxNmIxOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NjRkNzI3OTI2OWRiYzljNmY1YTlmNTViNGFiZTM1YzAyYThmOWYxYzA2NmI2ZGM0MmNhZGNhNWQxMjg3OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NWI5YWI5YTBmNTM3ODJjMmY5ZWZmZDVhYzEyNjRmNjFmNjViYzhiZjNhNTMxZTYzMTk3MGY4YTZiYzRhNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMjZlMWI2NGRjNTAxYWJhNDQ2Njc3NDEyN2MzYmU1M2RiY2JkOWMzOGZjYzE5MzY1ZTZhNTAyYzBiMTE5NjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fd13cddaef34fb191f6b367c6f9918f",
+      "statement": "The teacher scale declares itself a self-built reference version that is not psychometrically validated and must not be used for diagnosis, appraisal or evaluation.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/teacher_ref.json#L1-L12",
+          "version": "repo-lines-v1:sha256:9ac0eb369baa8d9edce5540a97041a54a55593d88b8a11874556c832024c0465:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNTNjODliMjFkYjk3ZTE5NGJmZjRhMzMyODliMjg2ODVjZjM4NzYyMjZhYTUzMGE4YmIyZjY5MGRjOGU0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNjFjOGFjOTc5ZThhYThkZTliMzY1OTkxZjU2MzM2OGQzNTRkMTA2NDE4OWE2ZGQyNjFhZTFmYzQzYTYzNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bda659d591624a9eb56ded5f931abbf9",
+      "statement": "Administrators can replace a scale payload by uploading JSON whose id matches the path, and the payload is otherwise trusted including items, cutoffs, bands and risk rules.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/scales.py#L53-L75",
+          "version": "repo-lines-v1:sha256:6e4cb00c55c79456908c6f35bb5620d2f012a1d6fb3ac92d64c8b27750fc1a27:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYWEzMmY1MmRkZDllMjcwZDc5YjRiYmNjMzExODFlYzE2NjI1MWM2MGVhYjgxOGIyOTZhZjVhMjBiYzZhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NGNjMDYyYzdmMTJkNzViMjE0N2JmN2ZmZWEzOGVlZmI5YzhiM2U5N2YzMmFlZDNlMTEwMTQzOTMwYThlN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYTJhOWZkMDFiNTc2YjE2YmM2YmIxMjJhN2Q5MzU4Mzk1N2JmZGMzZDU3MmFhN2ZjMWJkZjQ4ODJlNmRiYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33b8e3aa90ef4b32b26e937d9d07bbfa",
+      "statement": "Results are stored at finish rather than recomputed on read, so a scale hot-swap does not retroactively change completed assessments.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L405-L420",
+          "version": "repo-lines-v1:sha256:5a209e171617c88e54f82bbc8932ea7ce0fc10445a56afff697263a8212a1648:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZGJjMDQ5YTcyNzRhNTU0M2Y3ZmU1MTRjMzJkM2EzNjNmMDJlZTg4ZDdjZGI4ZjUxYzNkYTI0N2RkOTg5NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmODM0NWFmNmJkYzI4OWUxMDU2OTQ1MzRlNzFjZmEyNjFmN2IzYmYxYzBiNTNmNTQ5MmE1MmRkMWQ0MDYyZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZjExODA1ZWI0MmE2OWQwNzY5OTI0MGE0NjNiODcxMzVhNWQ0NDZhZjM5NDY2YzgzY2ZjM2MwNDA3OWYyYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNDZmZGRlYTY4ZTI5MDEzZGZiMzcxMGU3OWE0YzAzOTYzZDBlZjg1ODU2NTliODBiNjY4ODRiNGMxMjM0MjUifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L531-L543",
+          "version": "repo-lines-v1:sha256:4380a15ec18295311dc478bd8fc9f73345e26d09a2d0aad4b689f7cee652b557:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYjBkMjcyMGExZmZhZjA1NDIxN2U3MDhhYTFjNTFiNWY3MzU4NjYyZTliN2VlNmEyMTU1YzIzYzVlNjljNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNzU5NTA4N2NhYTJkZGY2OThkMDczYjJmODc1YTY0YzBlNjM3ZTRhYWMzMzc5ZTEwZWEwMWYwM2FlNGE1ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fca950345dd14f92bfc5b449bf758886",
+      "statement": "The generic scorer supports reverse items, unmatched answers contributing the scale minimum, per-factor multipliers, sum or mean totals, and subset totals that exclude factors such as SDQ prosocial.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L180-L292",
+          "version": "repo-lines-v1:sha256:bab31671757fb1c15ebcd8a752c6c68061db1c753896f11f31a5883157b62af3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMThjYWYwNjcxOTg2ZDcxYjljNjRiNDk4NzUwYzRlYjBmYTMyM2I0NzBlNmJiYWI0OWZkNjc4NDQ4NTViNzUzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0Y2MyNjc0ZGM1YzU3MmRmZjllMWRiNGQyZmQ1NmZhOWJmYTZiMGIwNTM3N2I2YjExYzFlMmIwZWZhNmQ0MjdmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYTA3Yzc5YmVkM2RlOWMwYzQwZmNmNjEzODY4OWQzNTkzZDJjZmU5MGRjNTU1MTgwMDc4YTZkYjBkOTFkNzZmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiMjM3NjYwYzM2M2Q2NjFiYTU0MmEyYTA0NmMwMTIzMjVkYjU2YjFmMjkxYmU0ZGRlZTU2ZTAxNDllZWE1MWE0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a2e1a3c06244af19e534e3522cbc524",
+      "statement": "Band selection is direction-aware, using max thresholds when high is worse and min thresholds when high is healthy.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L180-L198",
+          "version": "repo-lines-v1:sha256:48c522c968dd3a852cbb2be128facfeeda5d030f8bdc328dd7956fd9e5cf0939:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxOGNhZjA2NzE5ODZkNzFiOWM2NGI0OTg3NTBjNGViMGZhMzIzYjQ3MGU2YmJhYjQ5ZmQ2Nzg0NDg1NWI3NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMGExN2JkYjMzMWJhMmVhNWVhOTZmMjYzODcxNGQ4MWZiMmYyNWQ2YzkxZTFlN2ZkN2JlZTdmZGNkNjI4YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMDdjNzliZWQzZGU5YzBjNDBmY2Y2MTM4Njg5ZDM1OTNkMmNmZTkwZGM1NTUxODAwNzhhNmRiMGQ5MWQ3NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0Y2U4OTU2NTRiZDVjMDFiODFjMDE0ZDI3ZDk5NDM3NGVmMzQ1NWU4OWNiZTA4OTZmZjQ2MDBmNDFlMDdmY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3512a5ac3d0443a59f9bc1e5241095d6",
+      "statement": "DASS-21 factors carry multiplier 2 so the stored factor score is the standard 0-42 score, while the mean remains on the 0-3 response scale.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L237-L264",
+          "version": "repo-lines-v1:sha256:9662a2ec5e961200a6fef6d1e2079b5795be3eb78bb41d82bd20339ec02214cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNmQxZjMwNzNjZjVhNzAwN2E3NjRhZGZlZjc3YzUyNjY3ZGFhNzk5YzdiODVjYzYzMzRjZjliYjQ0MWQ0NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZTRhZjMwMTdlZGRkMWM2ZmJjNjhkZDdmMzBkNGYyM2Y3ZjYwZDgzNmI3NmU3ZDVlMjE0NTQ2M2M2NTBlNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3ZWE4OWE3NjEzZDQ0ZDEzMTY0ZjI2NGQzNTU0NGQzYTZlZWU1ODRjNjcxODdiYzkxMmFmOTUyZGM2ZTc3MzIifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/dass21.json#L45-L79",
+          "version": "repo-lines-v1:sha256:1fc05ddad1807a81045a0c92e42d9b7b1af80d617834d608c4db48c2e3545e89:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMWQ0YWJlMGQwY2Q4NzY2ODllYjJiNTM5MTRlNDg3ODM4ZDRiMzA5NDEwNmU2OGY1N2I2NmE4ODU4ODU3ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwOTZiZmE5NzhlMGZmNjBjY2I2NGZiYjAyY2M3MjExNDY3OTY1ZTM2YzU3ODg5MTEzMTEyNzhmMDFlZDY2ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YTQyZTUwYTc3NjY1ODQ0MjEyM2Q4NDdmNTI0MjJkOGJmNzI4OTQxM2JjZWNjODc3N2QyNmNhYTM4MTc4ZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ae5e1bed9944397a764aeb7d9ff51c6",
+      "statement": "SDQ total difficulties sum only the emotional, conduct, hyperactivity and peer factors, excluding prosocial.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/scoring.py#L266-L281",
+          "version": "repo-lines-v1:sha256:0918966884dc15ca1153af3773cf50b8c80df2e09e41d2de7aa43b3dfc6ddf2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMTIzNmYyNTA2Zjg0M2RiNThiMDU2MjJkNTliNTZkOTU1NzU2NTk4YmE5YWFhMGYxOGI2NmUzMGRlNDNmYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYTJhOGRlMWNkNmQxYzY2NDBkZTkxZjBkMDE5YWZjMTdlOTkzMTA5NmIwNWMxNzA2YTMzNmZmMWZkNThkYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZTBjNTc1MWQ4N2JjYTc5NzY0YjQyMTcwYzk4MjdjNDdmNmFhY2NjNDNlNmFlMzc4M2VlMjI5NDUyM2IyZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MWUxMDhmZTNmNWMxNTIwYjhkZDhjYTRkYmIwZjljZDkyOWQxYzg4OWFmMGI2YTg4NDEwMjFiNzkxZjM4Y2MifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/sdq.json#L53-L60",
+          "version": "repo-lines-v1:sha256:5525eeffba29540421e6fedaa18717b4e578779b0e74b327fed1593570eda502:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY4MGE0ZGM2M2E4Y2VhMzdlYWZiYzhhOTIyOTM4Y2JjMTc4YjJjZjNmNDUzOGUyODEyZDFhMGFjNTZhOGZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBkMzlhN2Y1OGJmNDE1NWQwMjI0OWJlYjg0MWM5NTQzOWIyYWQwZjg4MWViYzJkOWU1OGVkZmIwMmUwMDBiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTkxZGFmNmQwYmY5NDM0YjFhYjI1ZDhjYjI1ZjhkNTdiMTJhOTVmMGI4MjNmYTg1ZGNkNGQ2ZjExYWIyM2NkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQxODUwZjY1YmFmMGQyNDI5ZWE3MGUwMmFmMGVmYTdlMDYzYTMyOWY5ZDE5ZDg1MjdiNjcxMDlkNWM3ZTViNyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

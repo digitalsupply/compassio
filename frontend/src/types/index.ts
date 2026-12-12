@@ -121,6 +121,8 @@ export interface LLMConfigIn {
 
 export interface ScaleDefOut {
   scale_id: string
+  name: string
+  audience: string[]
   version: string
   loaded_at: string
   item_count: number

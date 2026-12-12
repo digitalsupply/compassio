@@ -16,7 +16,8 @@
 | 通知渠道（一期） | 仅站内通知中心（前端 5s 轮询，critical 告警需在管理员页面顶部红色横幅+声音提示）；架构预留 webhook 扩展 |
 | 教师量表 | 参考版（`teacher_ref.json`，`is_reference: true`），题目库 JSON 可热替换，不改代码 |
 | 教师结果隐私 | **硬规则**：任何接口/查询/导出/统计都不得向 school_admin 暴露教师个人测评内容；预警不通知管理员 |
-| 题目库 | `backend/app/scales/data/{mht,mssmhs,teacher_ref}.json` 已就位，**禁止修改这三个文件** |
+| 题目库 | `backend/app/scales/data/*.json`（MHT、MSSMHS、教师参考版、PHQ-9、GAD-7、DASS-21、SDQ）；启动时按文件名自动装载，缺失项自动补齐；管理员可在线上传 JSON 热替换 |
+| 量表扩展 | 新增量表 = 放入一个符合约定的 JSON（含 items/subscales/scoring/risk_rules/audience），无需改计分代码 |
 | 部署 | 双模式：docker-compose（推荐，单机即可，无需 K8s）+ K8s kustomize（可选，自备集群） |
 
 ## 1. 技术栈
@@ -84,7 +85,7 @@ compassio/
 | 教师结果 | **✗（任何接口不存在）** | 仅本人 | ✗ |
 | 通知中心（critical/high） | ✓ | ✗ | ✗ |
 | LLM 配置管理 | ✓ | ✗ | ✗ |
-| 学生可选量表 | — | — | MHT(小学四年级+)；MHT 或 MSSMHS(中学生，自选其一) |
+| 学生可选量表 | — | — | 按 `audience` + 班级 `grade_level` 判定：小学 MHT；初/高中 MHT、MSSMHS、PHQ-9、GAD-7、SDQ；高中另可 DASS-21；大学 PHQ-9、GAD-7、DASS-21 |
 | 教师可测量表 | — | teacher_ref | ✗（学生账号访问教师量表 → 403） |
 
 - 量表准入按 `scale.audience` 与用户 `grade_level` 双重判定；学生不能填教师量表、教师不能填学生量表（403）。
@@ -147,6 +148,14 @@ scales: `GET /admin/scales`(当前题目库版本)、`POST /admin/scales/{scale_
 - LLM 失败 → 模板结论（按评级+预警维度的确定性文案拼接），`fallback_used=true`。
 - teacher_ref 结论同样生成，但更强调自我关怀与求助渠道，绝不出现"问题/障碍"字眼。
 
+### 6.5 通用量表（PHQ-9 / GAD-7 / DASS-21 / SDQ）
+
+- 由量表 JSON 的 `scoring.method = "generic"` 驱动，纯确定性、无需为每个量表写计分分支。
+- 支持：反向题（`(min+max)-raw`）、因子标准分倍率（DASS-21 原始分×2）、总分口径 `sum`/`mean`、按 `max`（越高越严重）或 `min`（越高越健康，如 SDQ 亲社会）选取分级。
+- 总分可只统计指定因子（`scoring.total.subscales`）：SDQ 总困难分排除亲社会维度。
+- 风险规则新增 `factor_score_gte` / `factor_score_lte`，可按因子标准分或原始分触发。
+- 新增量表只需投放 JSON；接入、导出、班级统计、报告与教师端下拉均自动识别（教师量表按 audience 排除）。
+
 ## 7. LLM Provider 抽象（llm/provider.py + presets.py）
 
 统一 OpenAI 兼容 `POST {base_url}/chat/completions`，httpx.AsyncClient，支持：
@@ -181,7 +190,7 @@ env 默认（config.py）：`LLM_PROVIDER=opencode-go`、`LLM_BASE_URL=…`、`L
 - 账号管理支持按当前筛选（班级/角色/关键词）**批量重置密码**为统一密码（默认 `Compassio@2026`，可自定义，至少 8 位）：重置后 `initial_password=统一密码`，便于一次性打印下发（**不强制改密**）；**始终排除管理员账号**，避免管理员被锁。所有被重置账号共用同一份 bcrypt 哈希（明文相同，避免 900+ 账号逐个哈希拖慢）。
 - commit 返回可打印名单（HTML 表格，`@media print`），管理员可批量打印下发。
 - 多工作表 xlsx 按工作表名匹配导入类型（含 `教师/teacher` 或 `学生/student`），匹配不到才退回活动表；教师性别列可留空，记"未知"（学生仍必填）。
-- **导入非幂等**：同一份表重复导入会生成带序号后缀的重复账号（如 `s01tiananya2`），重复前先清理（见 `docs/02-CI-CD运维手册.md` 第七节）。
+- **导入非幂等**：同一份表重复导入会生成带序号后缀的重复账号（如 `s23baihexiang2`），重复前先清理（见 `docs/02-CI-CD运维手册.md` 第七节）。
 - 批量导入性能：bcrypt 轮数由 `BCRYPT_ROUNDS` 控制（默认 10，887 人实测 ≈1分45秒）；nginx 前端已放宽 `proxy_read_timeout/send_timeout=600s`、`client_max_body_size=20m`。新增列走启动时 `_apply_light_migrations`（`ADD COLUMN IF NOT EXISTS`），无需手工迁移。
 
 ## 9. 前端页面

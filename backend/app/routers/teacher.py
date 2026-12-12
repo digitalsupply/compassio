@@ -15,12 +15,53 @@ from app.db import get_db
 from app.export_service import ExportError, build_class_export, render_export
 from app.models import Assessment, AssessmentStatus, Class, ScaleDef, User, UserRole
 from app.schemas import TeacherClassResultOut, TeacherClassSummary
+from app.scales import scale_order
 from app.security import require_role
 
 router = APIRouter()
 
-# 班主任可查看/导出的量表（学生量表；教师量表永不进入本班结果）。
-_CLASS_SCALES = ("mht", "mssmhs")
+
+async def _class_scale_rows(db: AsyncSession) -> list[ScaleDef]:
+    """Student-facing scales available to homeroom teachers.
+
+    Teacher self-assessment is excluded by audience, so teacher_ref can never be
+    requested through the class endpoints.
+    """
+    rows = await db.execute(select(ScaleDef))
+    return sorted(
+        [
+            scale
+            for scale in rows.scalars().all()
+            if "teacher" not in (scale.payload.get("audience") or [])
+        ],
+        key=lambda scale: scale_order(scale.scale_id),
+    )
+
+
+async def _class_scales(db: AsyncSession) -> dict[str, ScaleDef]:
+    return {scale.scale_id: scale for scale in await _class_scale_rows(db)}
+
+
+async def _require_class_scale(db: AsyncSession, scale_id: str) -> None:
+    if scale_id not in await _class_scales(db):
+        raise HTTPException(status_code=400, detail="scale_id 必须是已启用的学生量表")
+
+
+@router.get("/scales")
+async def list_class_scales(
+    db: AsyncSession = Depends(get_db),
+    teacher: User = Depends(require_role(UserRole.TEACHER)),
+):
+    """Dropdown data for the teacher screens (student scales only)."""
+    scales = await _class_scale_rows(db)
+    return [
+        {
+            "scale_id": scale.scale_id,
+            "name": scale.payload.get("name", scale.scale_id),
+            "item_count": len(scale.payload.get("items", [])),
+        }
+        for scale in scales
+    ]
 
 
 async def _homeroom_class(db: AsyncSession, teacher: User) -> Class:
@@ -80,8 +121,7 @@ async def class_summary(
     db: AsyncSession = Depends(get_db),
     teacher: User = Depends(require_role(UserRole.TEACHER)),
 ):
-    if scale_id not in _CLASS_SCALES:
-        raise HTTPException(status_code=400, detail="scale_id 必须是 mht 或 mssmhs")
+    await _require_class_scale(db, scale_id)
     cls = await _homeroom_class(db, teacher)
     students = await _class_students(db, cls)
     student_ids = [s.id for s in students]
@@ -136,8 +176,7 @@ async def class_results(
     自动可见：按「本班学生 + status==COMPLETED」查询，不再依赖任何人工分发。
     教师量表结果永不出现（学生角色过滤 + 量表白名单双重保证）。
     """
-    if scale_id not in _CLASS_SCALES:
-        raise HTTPException(status_code=400, detail="scale_id 必须是 mht 或 mssmhs")
+    await _require_class_scale(db, scale_id)
     cls = await _homeroom_class(db, teacher)
     students = await _class_students(db, cls)
     student_ids = [s.id for s in students]

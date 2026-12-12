@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: compassio
+resources:
+  - ../../base
+images:
+  - name: 192.168.67.202:8443/compassio/backend
+    newTag: v0.0.1
+  - name: 192.168.67.202:8443/compassio/frontend
+    newTag: v0.0.1
+patches:
+  - target:
+      kind: Deployment
+      name: compassio-backend
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 2
+  - target:
+      kind: Deployment
+      name: compassio-frontend
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 2

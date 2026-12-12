@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5384bb19c9de0f0369f7627e85420403462508c1f235b7b87c2d339a8414e8db",
+  "claims": [
+    {
+      "id": "claim_087f0962d08a48f0a106035e00c5de9c",
+      "statement": "The schema is nine SQLAlchemy tables covering users, classes, scale definitions, assessments, responses, results, notifications, LLM configs and audit logs.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L45-L226",
+          "version": "repo-lines-v1:sha256:0a73479a012210f83d614288d023d3e8e8b3e2c8fc25b9948d7f39b36efdffc6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMDNkNDAxMjYyN2E2NWQ1NWZhMjFjMGE4Zjc3ODY0MGYzYWY3ZjQ0MDdlZGY2NGJkNTJmOWMwMTkwZWZmNzg1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhOGQ1ZDJjNmIwY2E3MzQ4MmIwMzk0N2QxYTZjZDYxNmIzODMyMjBlYTJjMTg5YzZlZDQ1ZWJiMjdhNzExMTViIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZGExZTU3NGIyMGUxMzQ2YzU4MzA4MGE3YjgzNmRmZTUyMzgxOTM2MTRiMTI0NTllNzNkMGU2YTY2MzgzMThmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d213272ad86147509b3b88382f38a585",
+      "statement": "users.class_id and classes.head_teacher_id form a circular foreign key resolved with use_alter, and the unnamed constraints prevent drop_all on PostgreSQL.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L62-L68",
+          "version": "repo-lines-v1:sha256:85e18f680d569997a1550bf90a8d1eda717d8c39807c90a03ee0c9759428a9a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk1YzZhYmQ1ZjVkMGVjOGYzYzBiN2Q4MjBlYmM3MGIzMWVkYjkxMzY1OWI1YmM2ZDVhZjE4YmY4NWVjZDUwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE0ZDVhNDUwMzZhMTI3N2FiM2YwZmU3YjcxY2Q5MjIxODE1NWM0ODcyYzZhNjU0NmQ2YTc0N2NmMjIwNDUxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI2OWFhYmMyMDQ3Yzk1ZWZhYmQ5ZDRkZTJiNTNhM2Q0MzlkODM5Mzc4YTJkNmM2NWI1ZTBkY2MxNmQ5MTFjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJlYTJmNWJhZjNiOTk2MzUyMGRkNDBjZTI5NDAzMzk0ZjczNWIxNDg5NGQxMzIxMTNkODYwYjM5YTc3ODZlNiJ9"
+        },
+        {
+          "resource": "repo://backend/app/models.py#L86-L88",
+          "version": "repo-lines-v1:sha256:c96bce2496492dd337656e88fb746da4b94ae70a578128772f2bb14fceea2313:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg0ZTYxZWQ0M2E3OTlhYmZkNGYyMzU0YTQzZWVhZTJkMTZmMWExNTdjZWRiMTk0NTVmNjUzNWMzZTQ4ZTk5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZjYTBlNTZkNjQ1NGRiYzQzN2YxOWYzY2M1OGNiNjlkNmEyZGIzNjk2Njg1MTllOWEzYmQ1NzU1NzdmNTI5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI1Zjc4ZjgwNTFmNDU3OGMxMzgzZWUwODQxZGYwOWY3NjA4MGM0NDc0OTUwNTZiZWRhY2UwZTVhMDlmNTY2NyJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_postgres.py#L50-L58",
+          "version": "repo-lines-v1:sha256:a4fdb9a31afbfe61873145fe6f5e742c12b0efcbddc4238976eb9c3fa59fe777:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk1NWMwOTYxZDNmOTczZWU2MjAzOWU1ODNmYWRhOTJlMDFjYWNkMWMyOWU5YzFiMjhiYzk2MDM1MDA5OTAyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI2ZjVmODgzNmQ3ZTVlZjczNDRkNjIzMTk2NjM1MWVjNDAwZDZlY2YxMWViZmYzZTk4MmRiOGI2MTRiOGQ5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5NTg1ODNiN2Y5MmYzNDM1ZTc0Y2E5ZGUwNDYyODlmYWExNzA5YWM4MjgzOGM3YjhmN2M1OGNjN2QxNDk0YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3636a2e3dda343a1ac6023f2dc50d476",
+      "statement": "Relationships are declared with selectin loading because async SQLAlchemy raises MissingGreenlet when an unloaded lazy relationship is touched.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L70-L77",
+          "version": "repo-lines-v1:sha256:9cb984f6e968b926f9545c689d4bd50e646af75adfd7a759ae4a1ccbbe40ee83:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThkNWQyYzZiMGNhNzM0ODJiMDM5NDdkMWE2Y2Q2MTZiMzgzMjIwZWEyYzE4OWM2ZWQ0NWViYjI3YTcxMTE1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxMmMyZmYyNDg0NjQ2M2U3NjJjMzMzYWRiMjcwYmYzOWI3ZDk5ZWU4YWM3Y2M4ZjJiNDE4ZjdjMmJmYzYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhkZmFiOGNmYmJlMzRkZGMxMzkzZDljZGEwM2U0MTM5MmQ0ZDE1NzNiZTJhZDBmOGJiMGM3ZDIzN2ZlOGIwZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8dfe7df83b2a43aa8070ff132ed72abd",
+      "statement": "Scale payloads, result scores, risk flags, extra headers and audit details use a JSON type that becomes JSONB on PostgreSQL.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/db.py#L13-L19",
+          "version": "repo-lines-v1:sha256:96ec49cfe12f7d3802ad95db76785ab7bb962da5749fbc97e3473071611086ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDUwNDE4M2NkYzFmN2MzNmM0ZmQwNjA2YzE1NDc1YmU4Zjc2ZTlkOTYyNGI1NDYyMmY1MGU5MWQ0NDkyOTYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkMDQ0NDA5NGQ3OWZlZmIxOWMzNjMzODJkNjJmOTkyYTdiMGNlMTY5NTc5MDc0ODBlZGEzOWMyOTQxMGI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI1NGJkMjA5NzVmYWI1Y2ZhZWVlZTZiYmJiYzk1NjhkOTIyZTZlNTBhNzNhNTZiNzQyZjVmYTcxOTNjY2RmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhiYzQ1NjZiYTUzZDczNDk1OTNiOGJjYzFhZDczNzc0MTA0MjJjNmY4ZjNkNDkwMjA1Y2NhY2JhM2ZmYmJjNyJ9"
+        },
+        {
+          "resource": "repo://backend/app/models.py#L105-L112",
+          "version": "repo-lines-v1:sha256:96909d54bba12d40a8c7bd4dd5d458977c9254e9712a33df871edfcb048acac7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhiZmU2NDYwZjVhM2FmMGVmYzI5YmYxOTQ1NDIyYTQ3NWQ5ODliZTBmZTc2NmY5NDJmYjRhZmVhYWU4ZjUyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiMDZkZWQ3OTgyOTU2MTJmODQ0YWU5MmE4MWM0ODE4M2QwMjQ4N2JiNTYzZjJmMTAxMjZiZDdlYTNkYWE1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNmOGE4ZDMzZGZhY2IwNjBkNjY4MzU3NzcxMDgwNGEyNWY5NGQ1NTZiOWQ3Njk1NDFkOGJmNWU3NTdiYTgxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdiYzY2MjczODc5NmFmYTE1Mzc0YTM0NjMxNGJiZjFlZGZkMGM0ZTFmYjI1ZDEyOTE2YTIwOTg4MTc3N2RmYSJ9"
+        },
+        {
+          "resource": "repo://backend/app/models.py#L159-L168",
+          "version": "repo-lines-v1:sha256:1dce7201617031a95177bc52a77f9a9b04adc1979b70da0f2bbb1be56338b4be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NjZiNDZkNWUwNjk3YWQ4ZTc0OTgzYjY5ZDY3NmI2ZmI0NDdhMThiYzQ5OWI5ZDk0OWY0MTc3NDE0YWY5N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDVkMmM2YjBjYTczNDgyYjAzOTQ3ZDFhNmNkNjE2YjM4MzIyMGVhMmMxODljNmVkNDVlYmIyN2E3MTExNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YmEyNWIxYzlhNzU2M2RhMWQxZTAxZDdmOWQ5NTVjMDZkNjFkNDkxNzAwYzZkNzAzNmNiZmJiYjMyNjg2NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYmEwZTM3NjZmMzkyNTI0N2VlYmIwNzg3MTUyOTFmYjYwY2RlNGMwYjg1MDc3ODM4ZjZjODk2MzMwZGYzMTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c273b77b9161418cb6e34dae0ad38092",
+      "statement": "Assessment.item_order uses a dedicated MutableList-wrapped JSON type so in-place appends persist, while a separate instance prevents other JSON columns from becoming list-typed.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/db.py#L16-L19",
+          "version": "repo-lines-v1:sha256:72988f2ba718515f9a635e0c537a0af9010a7724cb44d5f0abf7ccf8cfe9ac53:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJjYmI4NTRmMDdkN2RlZTJhYjg4YmUwMDE4NmI1ODJkMzAwNzMxMzhkMTg3YThhYTM2YWU3M2E5NDA5OTlmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkMDQ0NDA5NGQ3OWZlZmIxOWMzNjMzODJkNjJmOTkyYTdiMGNlMTY5NTc5MDc0ODBlZGEzOWMyOTQxMGI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAyZDMzNTgwOWY2NTE1NzdjMDIxNTNjYjFjNjE0NjU1ZmI0NmM0ZmNkZDVmMjYyMmE2OTU0N2Y0ODc5NWJiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhiYzQ1NjZiYTUzZDczNDk1OTNiOGJjYzFhZDczNzc0MTA0MjJjNmY4ZjNkNDkwMjA1Y2NhY2JhM2ZmYmJjNyJ9"
+        },
+        {
+          "resource": "repo://backend/app/models.py#L124-L127",
+          "version": "repo-lines-v1:sha256:1a22e216ae15c3ccc1831f204985f338b95223cee12d98f6848252995c6aff0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNiOWRkZjMwZTgzMmRlMTY1YzUyNmZjMTE1OWM0ZjBiM2E3ZjQzYzdhMGIzNWMxNDBhOGQ0NTU0ODdhZmYxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZhMjY4NTEyMDk4ZDJmYTc5YjgwYmRjODJjZjMyY2JhMDMxNDg1N2I0MjIwM2M0YWM5Mjk3NmVhYzAxZWNkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdmNDk0YThmYmRhMDliMmU5MzUwOTNhYzJjNmM4MWMzNDliOWM4MWM4NjYwNDcwNDQ5ZWNjMTAzMTJmZTViNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMyNDVjNWM0OTU2NDk5ZWI4NDQ5M2M3MjdlYWIxYTFkYjZiYWU5YWUwNWI3NmRkNTAwZTZiNDEyZjE4MDQzYiJ9"
+        },
+        {
+          "resource": "repo://backend/tests/test_item_order.py#L14-L33",
+          "version": "repo-lines-v1:sha256:8a15e9fcb133bb13a93696148b2aa31ba9a1cb908914ff3ef797d24d28156d8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNWIxNWQ1MzkyM2JhM2M4ODg5NGVjNjI2NTY2NGNhZmU3YjRiOGZkMzMxMTYxMGYwNzZmMzE4Njc2Yjk0NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MmJkYThlNDJlMzZjMGQ3MGM4OTI3MjFmNDc2YzgxMWNmMmIxMGExMzA2NjU0NDgwMGQzNzZjMjM3YTU2YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzZGQ1NjRiYWFkMDZhMmQ1NDNlOGI5MWE5NjgzMTYyMWZiZGVkMDU4ZDFjZTY0ZmRlNDRhZGE0NjlmZTJiOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_262c8d97bc3f49d1b2e6d2d7564cd058",
+      "statement": "A response is unique per assessment and item, so answering the same item again updates the existing row.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L146-L154",
+          "version": "repo-lines-v1:sha256:cac09c9e086b4b9aa6fed447f0cd840850ab1899c67c63b40a5cce1bb7308d0d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcwZjllNGU3MzU1OGI5ZThjYzkwZDE0YTIwNjdjYzQyZjRiNjc3YWQ3ZTMxZjBmODFmYjQyMjU1ZmY1MDJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGMzM2ZhNGQ2NDQxZGNjM2UwZmNlYTI0MDRhODQ1YTRiYzYxYmUwNjAwMzc4N2NlYzdmZGVjM2U1MzU4YWIyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE5ODQzMTdkN2VmMzM2ZTEwMDllNmM3Mjg5NWJhNDZlYzA4MWExOGRlZTljYmJmNDA3NThiOWIzZDdjNTUwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c21fb06cbf534cacba75b4e6afb0b598",
+      "statement": "Notifications declare a unique index over recipient role, referenced student, title and body, and the insert path uses ON CONFLICT DO NOTHING on PostgreSQL and SQLite.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L175-L190",
+          "version": "repo-lines-v1:sha256:e1f950fda6551d82ccc1b7f018279f642484e2e3286c17cdd2b562f7cbb0df5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNjI2ODMzZjc5MjYzNTU3NWNjZjUzOWMxYWI4M2JiNWExY2FhNTc3ZDdmY2NhYTQ5N2I0NDhjZWQ0MDJkMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MzU5ZWFhM2JhZmZiY2NhZTUyYzE0NjIzNmZlYmMxM2U3YTM1MTQxMmU1OWEzOTc5NDVhY2MyM2U0ODU4MDcifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L348-L369",
+          "version": "repo-lines-v1:sha256:37acc25eb7e38939be1f4a715b512f9cfa38f53b4f1ebc31f288f1948c2cf137:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjY3ZTU4M2EzMTc0ODA2ZjU4YjgzOTYyN2MwMWIyMTU4NjU5ZGRlZTBmZmQ5YTFhNjRkNjQ0NDdkMjQ0NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MDQ3ZWU1OGFhZDA5NzgyN2ZiNjBmMjJkM2VkN2I3NzY0ZDRmOWY5MmRkZjI0YzljODZjMDI4MDdlZmQ5ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjODZmMTRmMWY5MTZiYzU4ZTVkZTk2NWYwM2RhNTEwNzZmZTYwOWE4YmE1ZWJkMTAzNjc4M2M5M2JjZmRkZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNGQyMzBlZGQ3YTM4MjEyNjllMGM3MjU1MDc0MzJjYjc3ZTU4ZDRmZWEwYTFjNGRjODQ5MGQzMDRkMmU0Y2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61ffb97efa804ab586ef11141f36eda1",
+      "statement": "Startup applies PostgreSQL-only idempotent light migrations that add the is_homeroom and initial_password columns and create the notification dedup index on existing databases.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L71-L94",
+          "version": "repo-lines-v1:sha256:51492e4e1771414fc373b71dfca18a14f281af0c0a652dbf649c55d351546645:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MjliZjYwOWY4ODAzNGViZDRmY2I5Y2ViODJkYzdkZDQ3YjYyYzE3MjEwOTAxMjk3ZGYyY2VkZTljNjEwZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNTZlNzhhY2RhNzEzNGVlMTBhMDIwZmNiNTJmZWVkYjFiZjg1MTE3YjdjM2ZkNWFhZTEwYTk5OGRhNDIwNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMDJmMTZmZTZiZTg1ZDlhYjZmMDA0NzQwNDQ3ZjUwYTMwOTE0NGYyMTg0ZjY1YTYzZjcyMGZkYTg1MDRkYzgifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_postgres.py#L144-L175",
+          "version": "repo-lines-v1:sha256:2b65d0bd27483166e134aeb5e4403e67394cc1fbf5c875d0f0fe9379f4af886d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNTJmYjdjNzdkMWVkZjU3ZTUyMmVlMjQ0MTJhZDI1NjFmMjgzZTYyZWMxZWQ3MDg4NGM4MGRkYjNmNjI0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiODAyZWIwMWQyMGYwMTIyZWViNzNjMzFjNjdmYjg3M2Q5MmU1MzIyMjA3ZDY0NGE3ODhhYzMxN2YyMDc4NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NDAwY2U1MTBlNjFhZjI2MTE3OWU1Mzc3ZTQ4YzE0NjBkMTgwMWQ5ZTNlZTc1NmE1OGQ1NWYzNmIxMTAzZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_268f851958f94788b8324f83a9278f27",
+      "statement": "The schema is created with create_all rather than a migration framework, and the SQLite branch skips light migrations because tests build a fresh schema.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L350-L352",
+          "version": "repo-lines-v1:sha256:c99eaef6383b520f31f55e1c4336338df8a6a4b3b6413746e4dc5225aa547baf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE2ZTcxZTNlNjYwMzZmNzA0YTg3MTVkNDkyYzExNWIxNDdhMjQ2ZGRkZjkzZTdiYmMxMjk0ZjkwY2Y0YmJkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU1NzlhYTlkNmRiODg3OTcyNGExZTIzZmExOTk4YmFkODY5OTkxNDBhZGQxYjBmNTUxZGI4MmZjZjBmZWIyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzU0MDljNjNiZjdiYTYzZjE0MzMzNmI3OWExMTY2MmExODBiNTJmZjcwYjMwZDkzMWViYjU3OTNlODM4YmFmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc3ZmY1MTk0OGUzYzczZGY5YWJiZjA0NmUxMmFiZGIxNjY3ZDhjNTAwMWNmM2VkYjJkMGVkNzdkMDA1NmI0YiJ9"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L73-L75",
+          "version": "repo-lines-v1:sha256:17f39006413280c9d80d7795a647b65500f416bc1d9580a3ea3fe5df9541599b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA2NWFhZmZkODJiYWQ5Mjc5OGE2OTIzOWM2MWYzMGI3ZTNkYTE3NWJlOTQ1ZGVhZTRhMTVhNzE2MjE1ZTJkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM2NGQ5YmZmZmNlYzQzNjI1NjlmOTJhOWNjMWNhZTlmYjM4MDVjZWRlZDEwOGQ4MTZmZTA4MjQwYmI3NDUzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWJhYzc5ZGY0ZDBmNDVkMDI5N2MwMGVkOTIzNDViZTM0MDFkOWM3NDA2NzcxYzFhZDVlMTE2MTdiY2QxY2E3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhlZjA3MmU3NGU3MDYxNjg1ZjhlZWZjNzY0MGUzZmVhMTk2MTMwNjZhNWEzYWQzNjQ3YTc1MDIwMDdjMTZjMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d94125837303441d81236030d9d29274",
+      "statement": "The deprecated distribution columns on assessments are retained for migration safety and are no longer read or written, though deletion still nulls them.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L130-L135",
+          "version": "repo-lines-v1:sha256:e37f37566f18ad1b3d5bdd927b9106dcaeb21300a2195906c07a1841a3fa05b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU5M2IxMTFjN2FmNjkwNzI1M2ExN2YwNDlkNWJjNTlmNDE2YTJiZGYyNDgzNGFmNmRmMjVjMWFmYTZkMjI5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMjk3Yzk0Y2E3MTE2NDBkYWVhNjI5YTNmMGY2MTkxNjZiODcyYjQ4NDYwZDEzNjAyMjgzN2UxMjAzNzI4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQzYjhjNWY2N2M5MjdmY2QzMGZjMTYyNjE1M2JhYzUzNTIzMmIwY2FiZmIwOWU5MTdkYTMwNjBlYTM4ZTYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTVjOTVjN2U3MWIzZjBlYTllYTQ5MGI0Y2M0MTEwZjBjZjUxMjc4MjE3Yzg4ZTI4ZWExM2MzMDBkOTcwYTlmZiJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/users.py#L405-L409",
+          "version": "repo-lines-v1:sha256:584e7381ff5ffcf877711014b5ce76395b871ced9e730fb78fae0994661f0fac:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcxNjdjNjgxN2U5NWQ5M2NjZDFmMWQ0ODIzYjc2NDYxZTVjOTgwY2FkZjRkYWVhMjQwYjBjNjVjZjNlYjQ3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQwMThiYmIwMWE3MzhlMTRhMWM1N2EwNWYzZWZmNWE5NzYxMGJlNGIzZWNjYTdjMGI4ODQyOWE4YmJkMmFlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFlY2FiOWQwZjViY2EyYjYzZDZjNDkxMDNjYmI4Zjc5YjAyY2VkMjQ0Y2NkYTI2MjI1MzU3ZTAwNmRmOTQ3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea0e5aa8ff614b4e94078999b5b5d76e",
+      "statement": "GradeLevel is an enum with primary_g4, junior, senior and college; college is additive and requires no column change.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L26-L32",
+          "version": "repo-lines-v1:sha256:c0b1dacbbf8e31ae61102967229d4c9dd222ca144570af808acb7ad33f74615b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdhMGY1YjQ4MTczMzIwZjRiYjM1MmYxMjBiNDFmYjc2OTBkYjM2NmEwNTZjYmZmZTUwZTY2MGNmMmJmMGRlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDUwZWY0MjUzZGVlZTkxMWE4ZTQzNzk1Yjg3OTgyZWY3OGI2ZWM0YjU5YzVjZDFkOGUzNzNkODc4YWJmODQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZjMTg5MWM4ODk3ZmMwNGNmMTFmMGZmYjFhMmY4ODI4NGNmMDk4ZWU0MTBlMzNlYzY4OTg4NjZkNTZiMGVkOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae7ac74a6cb042e7956119190d41b75c",
+      "statement": "A scale is a single scale_defs row holding the entire JSON payload, so adding an instrument creates a row rather than altering the schema.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L103-L110",
+          "version": "repo-lines-v1:sha256:8a017debffddf7c91551465d60c588c3e59ff717f4b8ce9cffbd8a6b504231eb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRhZGIxYWRmZGFjMDNhMGQ4ODZhNjU2MjNkZmU5N2I0YjY2MTE1YzFkY2QyNTdiOTQ4NGJmMTk1NDA5ZWI5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE4ZDJmZmUzNWIzZGY3MTdlZjI3M2VmMjBhY2I4YTRjYWI5OGZhZmRjMDQyMWM2MDYzOTQ3ZjEzZmFlYzY4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk2YmFjNmQ0ZmQyMDJjNzA5N2Y1NzlhOGE4YTgxNjJhYjZlNzlkNDExZGQzMGM1ZGM5NGYzNjM1ZGMyOTZlMyJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/service.py#L33-L58",
+          "version": "repo-lines-v1:sha256:e59f798e39b30d412f85da28c86fbe339285333a25f599e163cc77a61620a86b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmODBjY2JlYjVjMGRjMjI5MzE2ZWQ4MDUzOGMzYmUxYjhmYmJkYTJmM2ZlMGYwYzNmOWQ0YmEwYTY1OGU1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzM2Q0ZGVkYzIyOGMyYTZlMmQ0YjYzNTdmZDI1ZWFiYTYwZDc4YjAzYjZmOWUwMzA2MDIyYWZmMDJhZjI2YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExM2Q2MGE1MTRhNzBjOWI0ZmNjMzMwMTg1OGI0MjM0ZmM2YmE4MTBkMTlhNDE5YzY3ZDYyNGI3YmFiNDM4MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MDgzOTNhMTcxNjI4Njk0OWQ1NWYyYzgxZjY2Mjg0NjY2YzE3MWVkNmUzMTgzMzRkODY4ZDA0NjM0ZWZhMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f18699535e0246a0924bd00784958c6d",
+      "statement": "assessments.scale_id is a plain string rather than a foreign key, so historical assessments stay readable if a scale definition is replaced or removed.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L113-L120",
+          "version": "repo-lines-v1:sha256:1ad42fd5d9d156b78afa4304bc6e57df6435cefafe6881a26a00439c375e114c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2EyNTlhNTdlYjUxODQwODJiOGIyZDcxZjc2M2RkYzE0ZDQzNDYwY2FjMTFhYThkZjAzNTFhZTJlOGM1YmMxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4NDYyNzJhZTNlYjQzMzhhNjYzMTA4NGVkNjI3NDljOWJjNGNiZjdkZGM1YjU0MDMwYTYyMTA0MjcyM2Y2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdmNDk0YThmYmRhMDliMmU5MzUwOTNhYzJjNmM4MWMzNDliOWM4MWM4NjYwNDcwNDQ5ZWNjMTAzMTJmZTViNSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}

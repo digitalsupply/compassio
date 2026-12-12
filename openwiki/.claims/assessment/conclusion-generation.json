@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:335e60cf57019b2f6141655ead9e5e15ab2332dba11fa1529315fb23422fd04d",
+  "claims": [
+    {
+      "id": "claim_08c11a0efdc34da0a4b36434b29c73b6",
+      "statement": "The conclusion is generated at finish after re-scoring and re-evaluating risks on the complete response set, and it is stored with a fallback flag on the result row.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/models.py#L159-L168",
+          "version": "repo-lines-v1:sha256:1dce7201617031a95177bc52a77f9a9b04adc1979b70da0f2bbb1be56338b4be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NjZiNDZkNWUwNjk3YWQ4ZTc0OTgzYjY5ZDY3NmI2ZmI0NDdhMThiYzQ5OWI5ZDk0OWY0MTc3NDE0YWY5N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDVkMmM2YjBjYTczNDgyYjAzOTQ3ZDFhNmNkNjE2YjM4MzIyMGVhMmMxODljNmVkNDVlYmIyN2E3MTExNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YmEyNWIxYzlhNzU2M2RhMWQxZTAxZDdmOWQ5NTVjMDZkNjFkNDkxNzAwYzZkNzAzNmNiZmJiYjMyNjg2NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYmEwZTM3NjZmMzkyNTI0N2VlYmIwNzg3MTUyOTFmYjYwY2RlNGMwYjg1MDc3ODM4ZjZjODk2MzMwZGYzMTIifQ"
+        },
+        {
+          "resource": "repo://backend/app/routers/assess.py#L366-L414",
+          "version": "repo-lines-v1:sha256:833cda20d62c3cfb8e46b5c885efae04eaa446230e7c1a9d5a3f272ee64aad03:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNGY3MGVkMWI4ZjE3YjFhMjkzMjYzNmUxODNmZTcwNGJjY2ZmMWYwMWM3MmMxZmIyZGZhODE0OTg0Y2VmY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmODM0NWFmNmJkYzI4OWUxMDU2OTQ1MzRlNzFjZmEyNjFmN2IzYmYxYzBiNTNmNTQ5MmE1MmRkMWQ0MDYyZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNTZlNzhhY2RhNzEzNGVlMTBhMDIwZmNiNTJmZWVkYjFiZjg1MTE3YjdjM2ZkNWFhZTEwYTk5OGRhNDIwNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNDZmZGRlYTY4ZTI5MDEzZGZiMzcxMGU3OWE0YzAzOTYzZDBlZjg1ODU2NTliODBiNjY4ODRiNGMxMjM0MjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d2858e5e6504e19a90544241388bbfa",
+      "statement": "The prompt receives only the score object and risk flags, never question text or individual answers.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L25-L57",
+          "version": "repo-lines-v1:sha256:219e26a942b4daa90938ffc746b0656f9105edf4e91503dadc60ba964c5d02a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYWY4ZDZjMzBhODZmMDIwZDNlY2Q1NzhhYjhlNjliOGIxZTNkOGExOTk5NzE2YTczNmNkZWRjODRmYmZiMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZGE3OTY3YmI5MjEwMTdmMTYyYTAxNjAzOGJhMThjZWM3YjNmMjYxOTViYTZjZTA1MDgxNWVlY2MxZDJjYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZGEyOTlkZDk3Yjc1OGFjMWJlNDYyOTVlMjZmNGYxZjM1MzI0ZjNmMDRkMDZlYmM2ODVmMmY5NDY4YjdkNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ad7cff7ead64e6a9747f9a8bdef13d3",
+      "statement": "Student-scale prompts require non-diagnostic language, positive framing, actionable suggestions, counsellor referral for higher risk and a closing care line.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L48-L57",
+          "version": "repo-lines-v1:sha256:034b87f625ba4230903100be9289be9ee3c8a1459d653816ce8d688fe84d5c0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhODc1YzlhZWY5YjViYTgwOGJmM2EzNjUwZTFkNzQ5ZTRkMjU1MjBmMzBhMTIxZjJlZDdkZDRjNGFhNDg3YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YTYyM2FlNWU3NjE2MGYyYzM3YWUxODQyZGZjMDI1NzRlZWE5ODcyMmRiZGIyMmQxYmJjOTZjYWE4YmMzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZGEyOTlkZDk3Yjc1OGFjMWJlNDYyOTVlMjZmNGYxZjM1MzI0ZjNmMDRkMDZlYmM2ODVmMmY5NDY4YjdkNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_475b88e6d96242ceb97f5588880ebf2e",
+      "statement": "A critical flag forces the first sentence to state the immediate risk and forbids opening with an all-clear message, while a high flag requires an early but gentle warning.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L34-L47",
+          "version": "repo-lines-v1:sha256:88a045af2563b37c1c41ef139db7431eaed2a1d60ae67f15eadd184446ad62fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyN2VkZjRkOWNiYmQ2YWY3M2U0NzQzNjRkN2ZhZGI0NzFhMGMyZjQzMWMwYzc1ODY2OTc5MDM0NDhiMWZmYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzMTM4Njc0YjhhNjdmODJkZWViMDA4YTUyMjFhOWRlMGZhNWMyMDZmNTQzYzc5ZDFiZWVlYjkyMGE3MTBmNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1OGExNDEyMjU3OTU0NjhiZmNjYjYxOTRiYjU5NTJmYjU2MWI1MDZkZWE1YjIwMzI3NDEwYTA0ZGQzMDA2ZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2026283342243498e0150ad596ab88c",
+      "statement": "The teacher-scale prompt forbids problem, disorder and diagnosis wording and asks for self-care, feasible suggestions and help channels.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L25-L31",
+          "version": "repo-lines-v1:sha256:814129b48fbf933c85c0aaa00e5391bf05ab61dfb9195bab58ce760b0c9a5625:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNhZjhkNmMzMGE4NmYwMjBkM2VjZDU3OGFiOGU2OWI4YjFlM2Q4YTE5OTk3MTZhNzM2Y2RlZGM4NGZiZmIzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwZWVmZDY0ODYzNTIyZDBiMGU5ZWQyZTkxNmYzZGRiMGZjYzBmMGE4NjFlMGIwYmZiNWYxNTFlMGRiNGU1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRkYTc5NjdiYjkyMTAxN2YxNjJhMDE2MDM4YmExOGNlYzdiM2YyNjE5NWJhNmNlMDUwODE1ZWVjYzFkMmNhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY5MGJhZjMxNjJiMzE0MTI5YWI0NWJlYWM2YzNjOWE5ZTY2Njc4OWMxMmZiYjRkYjBmMDE4YTVmNzE5ZDZmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_42a150da600f440aa225f1e41c816cba",
+      "statement": "The model receives a 1200-token budget at temperature 0.6 and must answer with a single Chinese paragraph without JSON or Markdown.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L59-L74",
+          "version": "repo-lines-v1:sha256:c1699cebe000c98289dc019fa556c336d1406bc7461759898a1305e63a3eaccb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMDc2NDhmZTE1Y2M2YTNkMDkwOTRhMjAyODFlMDI1ZjZiYjg4ODBlNzFkNzg3MDY3MmUwMzdlMDgzOWFiMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1Yjk2MGMyYjMyZTYxMTFkYWU3MTAyMDQzMThlYjcyM2I2NDFjZTg3NDVmNTAwYzllYjRmYjM2NmZiNWYwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNjliODFiMzFlMDVkM2E2YTRmMmI1YjA2ODE0MDkzNTYxYjM2MjAzMmVmYjUyYzU1NGZhODI5YzY5NGFkMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e4a033f78c4482eba64d3d108052451",
+      "statement": "A response is accepted only when it yields a string of at least 20 characters; dict responses may supply summary or conclusion, and shorter or empty output triggers the fallback.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L75-L112",
+          "version": "repo-lines-v1:sha256:9b9b6dfced312ee427cf454731231c9708b01a463eec29ae7e00f3ab4ffd81d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNTdhNzk1MGE0MTljN2JlYWE3OGNlZjkxODU5OTcyMTM2ZjQ5MzM1NWYyMDRiZTcyZDFmYjZmNWQxYzc0ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYjMzN2YxM2YwMWM0ZTFkNGY5OTVlZDYxZWY3ZGEzMjFlZjZjZWQ4NDRjMDk4OTFlMmZhN2ExYTBiNTM0OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxYWYxNjU2ZWMyNGQ2OTEzZTZiYjQ2YzdjZGRlZThlMzMxOTBkYTZjNzBjMmQxNWU0ZjkzMTg0NTkzNGFjYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlYzQyZDgzMzM2YTk2MTU0NWE3NDcwMzNkM2RmMDFlZTA4YTVmZjY0ZmZhNzY2ZDI4NjJmNWYxYmUzZmIwM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c428db17f554077a434ba926017b580",
+      "statement": "The deterministic template covers every instrument, names high MHT subscales and high generic factors, derives a severity from the worst factor when no total band exists, and keeps the same closing care line.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L115-L176",
+          "version": "repo-lines-v1:sha256:e9442617e6cd833b155be3521505d41c84ae6d7189abd0519d412f054001a665:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZWEwZmIxM2YyZGRhZjYwNDE3ZmZjMGU2NTRjNjMzMzQxMWM4ZGU0N2VlMmQ4MzkxZGNiZWM0MDc0ZTkwZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZGJmZDdkYTcwZWZkZWFiZGY5MDk1YzM0MWIyZWNjMzk5YTY2ODU5NzhiYmI0OGVhODlkNmQ3ZTBiYjg4NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1ZGQ4ZmM0MjhiYzVjMjJmOTJjM2Y0NGRlNDQ3ZWMzN2YxYjRhMzhhNmQ1M2IwMWZhNWQwYjVkYWRiYzk1NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57e8aadd0ce344a6bd6b228ce317af8b",
+      "statement": "The fallback flag is surfaced to clients through the report payload and marks exported conclusions as template-generated.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/export_service.py#L78-L85",
+          "version": "repo-lines-v1:sha256:68a3fd0056973b651b3fe7979cd20002af9c5a575d0f1ab953577346ec7eac91:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFhMDZkOWNmZjJkOTc5NDViODMyMzA0Njk0NjY2YzViZTY4ODE0MzgzMTlkNDY5YTI4YTU1MTIwNWVmOWFjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFiOGY0ZjQxMzU5ZjZjMGJmN2FiYzA0N2Q0YzU3NzQ1NzIyMzM0ZjVkMmQ2ZTcyZTE2NmE1NWIzYTA5NzQ3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE0NTY2MGM0ZDNiYzliNzU2OTFjZDM3YjAwMmI4ZmZhOTBiNTU3N2IzZmYyMWNhOGE4NzhlMmZjOGViNjgyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg5NjNkMjEyODM2ZGJiMDBmNTQ3MmQ1ZTdjYTU0MmNmOGM3MTkzNzk5Y2RiNTdjZDQ0OGUxZDZhNDQ2NzI2NCJ9"
+        },
+        {
+          "resource": "repo://backend/app/schemas.py#L1-L40",
+          "version": "repo-lines-v1:sha256:bc398a1ef41951cac9fd5561cfe6674ce4d4deacd71403588ee1e73f44143da7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZDAyNDdjYzA1Yjg2MWZlYTMzOTFlZTc2NTFhZWM0YmI1NzMwNGI3MWJlNmU5NmQyYjc0ZDE3MWM1NTFmNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMTQwMTk4ZTFjOTdkM2RkMWI0MDMxNTkwZDc3MTk4NDVmOGY5NzJiZTFhYWEyMjM3MDJjZjhmMTE0YjNlMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0ZDhjNGUyNTViZGM5NWU0MGE5MzE3Yjc1Mjg5NzNiOWIxNWQ4ZmJkODRjYjU1MmE5N2UxZGE5MGVmNjgyNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_420d99e7cc1b4040b21d211d85a8818f",
+      "statement": "The provider retries once with a larger token budget when a length-truncated response has empty content, avoiding a false conclusion failure.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/llm/provider.py#L72-L108",
+          "version": "repo-lines-v1:sha256:8410bd04baddbae778a73bcef1c7129bf5d9257abc212fe264d1e8726e74909e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZjU0NWFjM2JkYjE0MDUwY2NhYmY3MzVlMmQ4MTFlMjZhNzI5NTJkOTg5YjQ1ODczNzZmMzRlMDM3NTE2YmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYjMzOWMxN2Q0Y2M1NGU3MGM0ZmNmZWNiNjExYmI5ZTdkMzYzZjI1YjE4ZTA5MjNhMWQzMDZjYzk1OTI0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNjVhOTAyOGFjY2Y2ZDY0M2FlMmVhNmZhOWZiYjVjYmQ2ZWQxM2NhNGRmY2RiZDljNGEyNDQxZDEyOTdmOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNjRmN2RhNDMzY2JlZjJjOTY2MDQ0YTk3MmIzZTg5YTA1YmFiYWQwZjk2MjZiOGU2N2M1ZDRlN2YxOTA2MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_faff369e57f247bcadf636c2cb02cfec",
+      "statement": "DASS-21 has no total band, so the fallback derives severity from factor_bands rather than defaulting to normal.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L129-L146",
+          "version": "repo-lines-v1:sha256:f26eae600724c0883018ef55ed3b9fac4ef3fa0eff53e7606f626428271510db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MWVhMjBmOTM3NDI4OWE3NTdkNzYyNWEzYjAzNzQ3NTE5YzMzOTRjZjBlNmMwOTYwZWVhZDE1YzZkOWRiMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZjMwMjM5YmYyM2ZkZGFhZTUxNDVhOWE3YjliZWY5NTM2YmZlNzAwNTljMDA4YjQ0NzkxOTNlNjliNjBhZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2NTBhZjc5Y2JkYTI5MGVhOTQ5MThkOTkxODlhOGQyMmJjMGIxMWYxMmIwOTI0ZGFjYmIxZDEyNzYxOWIzYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMmM0NDRlMWE4ZWY3YWFlYmQwN2U1YTBhOWYzY2Y4YzlmNzJlZTNjN2IzN2RiMDVjOGI4MGRiZDgyODBiNTAifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/dass21.json#L60-L95",
+          "version": "repo-lines-v1:sha256:30baf059f4f418a74d29f00c7104b1ee78c3ef6ffa62e291c2a75e2ffd5d1277:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNTA2ZTc0YjhhODBmOGNlYzc1NGI5NWNlMDhkNWRhMThjYjg4Nzk2YjNkMWQ4MTJkMzI0OGExMjlmMzdlYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTU4MDIzZjJiODU0OTVmYWI1OGE5YTkyMTg2Y2VhZGMzODE5ZTU0MDBiZjRlMmVjOGI5YjZmZWI4YWE4MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNDc0MTczNTE0Zjg3MGNlNWM2YmJlNDUzMDA1MzVmMmNmZjllYzVmZjU3NmUzMGE5ZDY5ODM3Mjg0MGE0YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNjU0ZmQzMmM4MGNmMjU2ZjEwMjUwOTM5NjM3ZTUyNjM2Y2ViM2IzMzMxYTAxZTg4N2Y4MzEwMzEyNDY3YzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_751878a5bf524378a95e7908d9d036aa",
+      "statement": "The prompt's anchoring instruction references subscale/factor levels and factor_bands, not only subscale labels.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/engine/conclusion.py#L48-L58",
+          "version": "repo-lines-v1:sha256:b7ab854aa26e1bf3d3b0ab0028bae6ec57cbfe7b7ad61073a6fc58014c36db3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhODc1YzlhZWY5YjViYTgwOGJmM2EzNjUwZTFkNzQ5ZTRkMjU1MjBmMzBhMTIxZjJlZDdkZDRjNGFhNDg3YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YTYyM2FlNWU3NjE2MGYyYzM3YWUxODQyZGZjMDI1NzRlZWE5ODcyMmRiZGIyMmQxYmJjOTZjYWE4YmMzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMzAyNzFjOWEwYWE3MDUzMzhkNDc1NGQ0MWRkOGM0MDBjNTJjNzNhNWQxMTgzM2U0NDA3OThjMmFiZGMzZDEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T23:26:29.559Z"
+  }
+}

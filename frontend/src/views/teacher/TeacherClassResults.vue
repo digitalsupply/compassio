@@ -11,16 +11,17 @@ const summary = ref<TeacherClassSummary | null>(null)
 const loading = ref(false)
 const exporting = ref(false)
 const permissionError = ref('')
-const scaleId = ref<'mht' | 'mssmhs'>('mht')
+const scaleId = ref<string>('')
+const scaleOptions = ref<Array<{ scale_id: string; name: string }>>([])
 const exportFormat = ref<'xlsx' | 'csv'>('xlsx')
 const keyword = ref('')
 const lastUpdated = ref<Date | null>(null)
 
 // 当前统计与导出口径：同一选择器同时驱动汇总、列表与导出文件。
-const scopeText = computed(
-  () =>
-    `当前统计与导出：${scaleId.value === 'mht' ? 'MHT（心理健康诊断测验）' : 'MSSMHS（中学生心理健康量表）'}`
-)
+const scopeText = computed(() => {
+  const name = scaleOptions.value.find((s) => s.scale_id === scaleId.value)?.name
+  return `当前统计与导出：${name || scaleId.value}`
+})
 
 const filteredReports = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
@@ -32,7 +33,20 @@ const filteredReports = computed(() => {
   )
 })
 
+async function loadScales() {
+  try {
+    const res = await teacherApi.scales()
+    scaleOptions.value = res.data || []
+    if (!scaleId.value && scaleOptions.value.length) {
+      scaleId.value = scaleOptions.value[0].scale_id
+    }
+  } catch {
+    scaleOptions.value = []
+  }
+}
+
 async function load() {
+  if (!scaleId.value) return
   loading.value = true
   permissionError.value = ''
   try {
@@ -79,7 +93,8 @@ function exportClass() {
   const completed = summary.value?.completed ?? 0
   const total = summary.value?.total ?? 0
   const name = summary.value?.class_name || '本班'
-  const scaleShort = scaleId.value === 'mht' ? 'MHT' : 'MSSMHS'
+  const scaleShort =
+    scaleOptions.value.find((s) => s.scale_id === scaleId.value)?.name || scaleId.value
   let message: string
   if (completed === 0) {
     message = `${name}（${scaleShort}）目前还没有同学完成测评，导出的文件将只包含未完成名单，是否继续？`
@@ -99,8 +114,8 @@ function exportClass() {
 
 function scoreText(row: TeacherClassResultOut): string {
   const s = row.scores || {}
-  if (row.scale_id === 'mht') {
-    return s.total_score !== undefined && s.total_score !== null ? String(s.total_score) : '—'
+  if (s.total_score !== undefined && s.total_score !== null) {
+    return String(s.total_score)
   }
   return s.total_mean !== undefined && s.total_mean !== null ? String(s.total_mean) : '—'
 }
@@ -146,7 +161,8 @@ function fmtUpdated(value: Date | null): string {
 
 watch(scaleId, load)
 
-onMounted(load)
+// 选项加载后由 watch 触发首次 load，避免重复请求。
+onMounted(loadScales)
 </script>
 
 <template>
@@ -190,8 +206,12 @@ onMounted(load)
         <div class="toolbar">
           <span>统计与导出量表：</span>
           <el-select v-model="scaleId" style="width: 220px">
-            <el-option label="MHT 心理健康诊断测验" value="mht" />
-            <el-option label="MSSMHS 中学生心理健康量表" value="mssmhs" />
+            <el-option
+              v-for="opt in scaleOptions"
+              :key="opt.scale_id"
+              :label="opt.name"
+              :value="opt.scale_id"
+            />
           </el-select>
           <el-input
             v-model="keyword"
@@ -230,7 +250,7 @@ onMounted(load)
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="总分（MHT）/总均分（MSSMHS）" width="200">
+          <el-table-column label="总分 / 总均分" width="200">
             <template #default="{ row }">{{ scoreText(row) }}</template>
           </el-table-column>
           <el-table-column label="预警级别" width="110">

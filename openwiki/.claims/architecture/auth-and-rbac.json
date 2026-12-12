@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:87a14c616140f4c07c8405a2b8a8d66d6cadf1fbe40551f84fbfa7ffa2c5a9d9",
+  "claims": [
+    {
+      "id": "claim_4ce072f1f1284a4e909558127e027c33",
+      "statement": "Passwords are hashed with a single passlib bcrypt context whose cost is taken from the BCRYPT_ROUNDS setting.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/security.py#L17-L29",
+          "version": "repo-lines-v1:sha256:5e5f80e9a2eabc521b9c951bf9abf3b36ae2d2a4ae74644478a2efc571476b1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNzE3ODcwNWRjYmI5MDJhN2IwZDg2M2ZkODM3NDRkYzFjNmFiM2I2M2ZjMDkxNzdkZDZjMTA1MTQxNDc3OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZTlmMGYzNDA0MzYwYjkwNzFkY2U4NGM2Mzg0OGMzZmEyMDc4MDE0OGUwZTBiYzQ4MDE2NTRlZmFkZGY0OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NDg1Y2U3ZGRjOTFhNGY0NzI4Yjk2ZGZlMmQ1MWVjZjc5NmM4YTllMDMxMzYwZmNiN2UxZDUwN2Y3ZDg5MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxNjYyMzcwYzY5N2NmMDVlZmQ3MDQyZGM5MjkzYzA3NjdhZmYwZGNhZDJmZTVhZmVhNmZkMWU1ZWI2OWM2MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87c52f33916746279e97c732b7f34f53",
+      "statement": "Login issues an HS256 JWT containing the username subject, the role and an expiry derived from ACCESS_TOKEN_EXPIRE_MINUTES.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/auth.py#L42-L51",
+          "version": "repo-lines-v1:sha256:dcb1ba5a1179ee244f413670a95574f218ecd75015409ad917e1af3f9082852a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZWY5NWIxYjNkZTM2NWNhMTVlMDE3NDg2NmZjY2EwOTliMTNkZTA4MTcyYjk2OWRlNDA5ZjFmN2NkNjZjYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZjg3YzRiNmRiODQxNTgxYzdjNjZlNGNlMWQ5YzNhMTViMmQ3OTgxYTRlZTcwNzZjZDM0YmY4OGQ0M2JmZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZjQ3YzAzZjk4ZTdiZGQ5NDc0NzBlZjI0MzBhODk0ZTdhZDZjM2I3MTQxNzk0OTk4MDBkZTBjNDk2YWJjZmYifQ"
+        },
+        {
+          "resource": "repo://backend/app/security.py#L32-L37",
+          "version": "repo-lines-v1:sha256:36194cc810ff357f0990a77d0db0c9af107646b9cfe61fbb8d3c093535beff55:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZlMGM5ODZjZGMxOGZiY2Y4YjVhMzkwMzZjZTkxZWMxYmJkNzM0Yzk2ODFkNmY2NjU3MmUwNTJiZjQ5MTAzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNkN2RhNTIwZmU4NWY2M2JiMzUyZjA2MmVmZGMxYzE2NjI0ZmE3MGEzNDIxNjRiYzFjYWQ0ODQxOGI4MzJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDhhZDEzZWNmMzQzODYzYWJkNDliYzY2YzBlZDNlYmQ1MDVjYTM0YTcwNjExMjJjNmFlNTZhMzQyMWYxN2QxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA3MmRhYTAyNzBkNTFjNWIyYzg1Yzk4M2UzYjZlOTBlMDNlMGU0MWJjMjUwZTUyZGQwMzBiMDE2MTMxYjlmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb25ab8be79040fca99543937cd1ee14",
+      "statement": "Authentication re-loads the user by token subject on every request and rejects missing or inactive users, so the token role is not the authorization source.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/security.py#L40-L63",
+          "version": "repo-lines-v1:sha256:ab24409ced5d18970d74f963ddb5e705641e18bcb0e03aff39d5bd0b1b8d7fda:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMjdlY2VlM2ExODBkZWE4ZDUwZGViMzM2YTU5YWNjMzU2MWQ0YzlmM2IxMzUwNjgyOGY3MmZmZTBiNDQ0YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYzg4OTE4MzVlNDJmZmJjMWZkOGRkNWU4ZDY4N2FmMWEzZDk3OTZhZTkwY2JlNDMzYjU4NTYyOTRhYThiOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NGU3YmY1ZTdiMzE5YTcyMGQ5NzUwODZiOTQ3N2RhZTk0NjE5OTA1NDZlZjdmNmY5NmQyZTY3NWI0MzQ4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjNjQ4NTJhZmRmMzIzM2YzOTQ2ZTJjMWMyNjFkN2E1ZDhhMzE5NTMzMzg2NjdmMzZjZjk1MWY5NjkzNjdmYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abd9d0a79b9d4d11aad12f5e021449ac",
+      "statement": "Application startup refuses to run when SECRET_KEY equals the built-in default or is shorter than 32 characters, unless testing mode is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/config.py#L97-L114",
+          "version": "repo-lines-v1:sha256:cab35b3ccf3af2b9bec0f5387d62a408a6d507ce34f4eb2100ccb0f1d0acb9bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NzRkZTRiOGMwMWVkYTdhY2I4NWQyOGRjOTkyZWYyZTJiY2QyYWExNjlmN2EwN2JiZTlmMmI5NjczYTM3ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYjlmYTQ1YjBmMjA3MGM4ZTMwN2ExMGE2NDM2ZjcyY2I4YWZhYWVlYjhkNWU1OTlhNzY3ZWEyZmRkYmY5ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_575ade122ed844799f29d17fb095927d",
+      "statement": "While an account is locked by the login rate limiter, authentication returns 429 even when the supplied password is correct, and the lock is keyed per username.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/auth.py#L18-L29",
+          "version": "repo-lines-v1:sha256:9731bfc371faaa91bc471d9cba9893a2a762524f35111449796144a6408b7668:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNjQ5Yjg1Mzc1MzAwMmM4MGZjODRkMzlhZWU0NTgwNmRjYzVlOTQ3YjAwNzhiNjM1MWRmNjFhY2I5OWJhZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OGY4ZTBmZjEyYWE3ZTAyNmIyYWJlZjllMzJmZmU2MmZlNTE4OThkMDlhNjRlODZmNzk5NDNiOTZhY2QyMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NTQ3OTY4MWY0OTU5MzRkNjEwM2YyNGQ1YmY3NGI2ZTEwZjQ4OWNlNjFjYTYxZWYzMjBjZWU0YzUxNWZiM2EifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_login_ratelimit.py#L61-L83",
+          "version": "repo-lines-v1:sha256:1f6403bb7d50172b7ca227d6e7831708ec42e70f73958d5db9c91d1a6ae7af63:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMGU3ZTkyMDYyNTY4MWU2ZDRjZWM0M2RmZjVmNGM1MDI2MDMxMjI1YTY4NjM0MzdhNTczNjkxMGM0OTBiMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZDhjYjIzNjNiMTRmODIzZGUxNjdjNzViMjRmODc4NGY2Mjg3Y2I4NmYwMTRmYTU1N2NiZGE1OWFhZTJiNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YjUyMzkwZmJmMzAyZWRkY2ViMzY3YWQ1ZTA1ZGUxNmUxN2FiOTA3YWMwZDdiMTZkNzY0MjY2YmZlYTQ5ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NzlkNjRhYTlkNWRmNmQ2MDQ2NzBlMDBhZTc5Y2Y2ZDVmYWRkMzRmYTE0NTRiMjdhMGFjYmRjOGJlNDQ1NWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_951e206e536646d096afc994f9066c25",
+      "statement": "Login failure counters are stored in Redis under a SHA-256 hash of the username, incremented with expiry in one pipeline, and cleared after a successful login.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/ratelimit.py#L27-L75",
+          "version": "repo-lines-v1:sha256:cc786f696448969b6bff86cd7b8a099f0e4d4c04f9c27220eb4c676d5d48a870:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYjI5Zjg2ZDNlMTNlYTBlOGI0ZjY4MTU3ODVjM2QyNjRmYmNhMjQ5N2YxZTE1MjNmYjkxNWQ1Y2NiYTgyMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMThjZjRlNGEyNzhiNDAzMDFmNzhjMDgxZDEwMjU3NDgyMWZlM2UyNjE3ZGUzNzZiYWM1NTViMWM0YzcyMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyNGNkYTNiMzExOGUzMzc4ODgyZmMzZWIxZGNjYjI4ZmFjYTFjZTRkNTU0NGUxZWY2YThmZmE2NzVmYzMzZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NmQzYTQ4YjllNzdiYWYwZjZhNDQyOTI1MzgxNjVmZmM4Njc2ZDYzMTE3NGViNWFkMDBhNzMwZTE2MjBjZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b4c116a90dc49429dab4f52242e1174",
+      "statement": "When Redis is unavailable the login limiter reports not-limited and never blocks authentication, trading protection for availability.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/ratelimit.py#L33-L48",
+          "version": "repo-lines-v1:sha256:42d1a8996e2824edb9dea53b046059ece64d1528e8c12b57f09875615c114794:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOThlMjUzYzQ2NTIyYzVlZDU3ZjkxZDViNmRlZWY0ZGY5NDJlMGIwODlkMjI1NTAzMDgxNWY4MWQ3NDQ3MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NWI4YTMyNWZjODEwNTAwMDMxNmY1ODc2Nzg5ZWNmNDViMjk5MGE2MDFiNWI0YjM1NDkyMzBlZjM2ZTk5MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMmZmMGEzNGM0YTY1MGY3M2E4ZmRiYmFhMGRhZjliZDQ4Y2Y4ZjZhMWE5NzIwZTE5ZTM3ZjU5YTdiNzUxZWQifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_login_ratelimit.py#L121-L128",
+          "version": "repo-lines-v1:sha256:ca5c81033d7fc3f8948c1775e9c107ee3d56d1e6a84e6b7a3a758199c3f28f47:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEyZDNhMjlmMjFmYzNiYjY5MTVmNjZjNmExNTE0MGNjNjI5YTcyODgwZTZkNDE1NWFkZDk0ZDU1MDk2ZGFkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM5ZDIyYTJiMTczZmRmNDc0ZTI4ZjlmODczMTA1YWMyYmYyODViMTMxNmY4ZmUyZTAwOWYwMjUwODdmZDY2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRjYmRhMDhiYzI0OTY4MmEwMzVjY2Y3YmZlODYzZThkNjM2ZGJkNGQxNDA4NjA5YzU5YTUwMmFkMmJlYzlhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2418b9f8221246d390b88f5077fb5b45",
+      "statement": "Scale eligibility follows the scale audience rather than a hard-coded id list: teachers need 'teacher' in the audience, students need their class grade level in the audience, and administrators match no branch.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L69-L86",
+          "version": "repo-lines-v1:sha256:afc564089b00f343082d066aeac5929abf5f5060b62c6286033f5934848da3f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMDQxZTE4YTIxMjkxZTA2OTA0NGI1NzRlN2I0OTQyNjg0NGVmODc4OGE0ZGM2YmM1NzBkODdhYjNlMWJhMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YzFmZTc2N2FjODk0NWFkODgyNDg4NGE4ZmQ4ZjlmZjU0MTY5NTgwYzc2MzFmNGJkYmUzNTljNzU2NDU0OGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2141e269595f42d28af24cdd54d6766a",
+      "statement": "Report visibility allows a teacher to read only their own report and forbids administrators from reading any report whose owner is not a student, keeping teacher self-assessments private from the school.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/assess.py#L491-L512",
+          "version": "repo-lines-v1:sha256:1bba8bdd884b48d163358582fb178c45c5d09933e60f22fd86844423371a25ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMTFjNTE4NTJmMzk4ZWU0NGNlZDJiMDc4MjQ5Y2M3MDE2ZWZjNDFiYTJkMjYxNDQ0MzhiYzA4NzVkM2NiMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZmE0ODE5ZmU2MTZiNzU3OGQzOWZkZjFkMTY0NmYwMzA1MTkwODExNTBjZjlmOTM2MTI0YTg4MDMwOWQ4MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MzUwMGQ2NTgxMWY4N2JiYTQ4MzJiZTA2MDZlM2RlYTE4YmUyNDE5N2U1NjU0NjQ0YTFkYTc2MzA3ZTk4MGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c126f2295dc348aaac7aa24c6c66b87a",
+      "statement": "Teacher class endpoints resolve the caller's homeroom class and return 403 for a teacher who is not a homeroom teacher, then restrict results to that class.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/routers/teacher.py#L67-L81",
+          "version": "repo-lines-v1:sha256:8896fc2262b0aae29a981dd665c9646903d24b404e5437fa467bf72ae210db90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MjMwZDA4MmY4MGFjYTY5ODQ3MzU0MjE5MzBmNWJmODc2NzM5N2MxZDM4NjEzNjg2YTc5ZTc4ZTExYTU1ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MGQzMzdiNTU2MTJiNGNmNDlmYjAwMGRhZmJmMTBmY2ExMjE2ZDlmMDAxMWU1MTAxMWM1MjU1NTk3MTIxMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZGVhMGIyYzNkZWM2YzdjMThmMWY2NzA1ZDEwZjJlZWQ1ZDI0N2I3ZGY2MzU0NDkwNjhjMTIwMDA1NjkxYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ca85f62cb0b49b1b3facc2962c2814a",
+      "statement": "The Vue router guard only mirrors role rules from localStorage for navigation; all privileged operations remain protected by API dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/security.py#L66-L79",
+          "version": "repo-lines-v1:sha256:4b3c0076e22363560ce1ff806a67d262edd060712506069f2c5f8fb0ec967a2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYzk4YmZiNmQ2M2NjZjJlMWI4NDY4MmU2OTk5MjEyZjJjM2MxOTRjYjY3ZTk1OWE1MGJkNzkyMjNkNTQ5ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTUyODQ5ODEwZmI4ZDBhMzYzYWU3NzNjNDZhNThjNGY3MTJhMDNlYzQ0YjAyOTQ3YWFiMGFkYzc2ODRiMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNmY4NDU3ZmUwYjMxZjMyZDEyZjA0OWM1ZDgzOTc0ZWFiYTQ3ODdjZTgzMWNhODJmMzhjMDlkOTUwZjg0OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0ODRmMWRmYTVhNjgwNjA3M2IwOTE4MDY1NWZiZWVjYWE1OTZiNzZkNTViMDQ5MWQ4MjJmNTIyYTViNjhjNjUifQ"
+        },
+        {
+          "resource": "repo://frontend/src/router/index.ts#L106-L133",
+          "version": "repo-lines-v1:sha256:6f8c8a632021c4c829e329d52d113b2b7cf13594e6e278ef118df935509491ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNzNlNjhkNzBmZmNjMDE3Y2U0MDI4ZmM1MWRhNjY4ZjJhMjNiZTRmNjczODUxZjhjMGUwZDBjZGY4N2YyOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOGJkODUwYzNmMGI1ZjI4ZjI3NDY2OTE4MjQ1YWE3NTcwMjJmM2U5Y2Q3ODI5ZmQ4OWJiYzZjNmY2MzhhMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMjE2YjBmNTAwNzJkZDczYmQwYzIwMWZlMzk1NzhiMmRhNDhiYzc5M2U0MTgyY2UzNjI0MmViMGVkZTFhMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1da06b8f2880459b9176303f99191aef",
+      "statement": "College is a distinct grade level, and the new instruments declare it explicitly: PHQ-9 and GAD-7 include junior, senior and college, DASS-21 includes senior and college, while MHT and SDQ exclude college.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/data/dass21.json#L6-L6",
+          "version": "repo-lines-v1:sha256:78a2af15734b4d7640b6facd2e125c322de9aba8bde7197d4f934f73ad7aa1eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhhMmFmMTU3MzRiNGQ3NjQwYjZmYWNkMmUxMjVjMzIyZGU5YWJhOGJkZTcxOTdkNGY5MzRmNzNhZDdhYTFlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhhMmFmMTU3MzRiNGQ3NjQwYjZmYWNkMmUxMjVjMzIyZGU5YWJhOGJkZTcxOTdkNGY5MzRmNzNhZDdhYTFlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA1MWI5ZjU1YTRjYTllYWI1M2VmODQyMTEyNmFjYzZmZjEzZjQ4YmI0NDA2ZWQxMGI5NGI0N2E1OGRhZjNmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY2NTVlMDNlYzY4NTg1OTVjZDI5MzFlYzlmOGFjYmYzNmU3N2NhMjg5MjFiZjA1NTgyNGRjYWU5NDgyMTdmOCJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/mht.json#L6-L6",
+          "version": "repo-lines-v1:sha256:f081e174d0850f6d2999735499b15f5a5d0a57ed79026d2d360a2d7d6f5a910c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4MWUxNzRkMDg1MGY2ZDI5OTk3MzU0OTliMTVmNWE1ZDBhNTdlZDc5MDI2ZDJkMzYwYTJkN2Q2ZjVhOTEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4MWUxNzRkMDg1MGY2ZDI5OTk3MzU0OTliMTVmNWE1ZDBhNTdlZDc5MDI2ZDJkMzYwYTJkN2Q2ZjVhOTEwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgzYmZmMjE1MGNjMzdjZGI3Y2RkNGI2MjhlNWM5OTEwYjhlYTM3ZDdmMzUwYzcyN2IxMTU4ZWJlMDZmMWUzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWY2NmI0MWY2NDZhOTUzMDgzZmExNDkzMmE3ZWZkNWMyNWQyYTNmOTMxMzJjNzY4NWZlOTA4MDJmYjdhNDFiZSJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/phq9.json#L6-L6",
+          "version": "repo-lines-v1:sha256:79f69ebff335a8cc2a4f29d78f690f3d535dd1e35f9de7d560f95b308cfc2e49:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmNjllYmZmMzM1YThjYzJhNGYyOWQ3OGY2OTBmM2Q1MzVkZDFlMzVmOWRlN2Q1NjBmOTViMzA4Y2ZjMmU0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc4YmI1NjdhNjQ0MTE4ZDc0ZDk0OTVjYjcyZWY5ZGRjOWFmN2IwNzk1ZDc5ZjJhNjZhZmI4MTNlOGVjM2E4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk2MTcxOWE3ZTFlZmRjYjg2MjBjZjkxZDA3MjIxZjQwMWYxMDRlZTE5N2RhZmRiMjBhYjVmNjFjNThmNzY4NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/scales/data/sdq.json#L6-L6",
+          "version": "repo-lines-v1:sha256:36bb24b297afa8a7560733f7f373f44d69b34437f8a61ee0533ebe21c8886f35:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZiYjI0YjI5N2FmYThhNzU2MDczM2Y3ZjM3M2Y0NGQ2OWIzNDQzN2Y4YTYxZWUwNTMzZWJlMjFjODg4NmYzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZjNDQzNjgyYWQ2ZGYyZDcwODkwM2I3ZjI2MTUyNzljNWUyN2MxZTUwMDIwYThlMWU3YzA2MWM4OWYzZjUyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg3YjM3Njc3M2Y1NWQ5ZjkwNWJjMzk5YzhhODY0NzNiYTE1ZDY5YTRiMDY3OWUzODBjZjA4NDRkODRhMTNkZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-30T23:26:29.559Z"
+  }
+}

@@ -1,0 +1,86 @@
+# 应用密钥不在 Git 中管理。部署前由运维执行
+#   compassio-gitops/scripts/bootstrap-secrets.sh
+# 创建 compassio-app-secrets（见 compassio-gitops/docs/secrets.md）。
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compassio-backend
+  namespace: compassio
+  labels:
+    app: compassio-backend
+    app.kubernetes.io/part-of: compassio
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: compassio-backend
+  template:
+    metadata:
+      labels:
+        app: compassio-backend
+    spec:
+      imagePullSecrets:
+        - name: harbor-auth
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: compassio-backend
+      containers:
+        - name: backend
+          image: 192.168.67.202:8443/compassio/backend:v0.0.1
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: compassio-app-secrets
+          env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otel-collector.opentelemetry.svc:4317
+            - name: OTEL_SERVICE_NAME
+              value: compassio-backend
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: deployment.environment=prod,service.namespace=compassio
+            - name: LOG_FORMAT
+              value: json
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health/live
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 384Mi
+            limits:
+              cpu: 500m
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compassio-backend
+  namespace: compassio
+  labels:
+    app: compassio-backend
+    app.kubernetes.io/part-of: compassio
+spec:
+  selector:
+    app: compassio-backend
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000

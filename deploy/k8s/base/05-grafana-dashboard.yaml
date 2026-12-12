@@ -1,0 +1,77 @@
+# Compassio Grafana 看板（侧车自动注入：NAMESPACE=ALL + label grafana_dashboard=1）
+# 面板覆盖：答题延迟/预取缓存/LLM 质量/HTTP/业务指标/依赖状态 + Tempo、Loki 跳转
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: compassio-dashboard
+  namespace: compassio
+  labels:
+    grafana_dashboard: "1"
+    app.kubernetes.io/part-of: compassio
+  annotations:
+    grafana_folder: "Compassio"
+data:
+  compassio-dashboard.json: |
+    {
+      "title": "Compassio 校级心理测评",
+      "uid": "compassio-main",
+      "timezone": "browser",
+      "refresh": "30s",
+      "time": {"from": "now-6h", "to": "now"},
+      "templating": {"list": []},
+      "panels": [
+        {
+          "type": "timeseries", "title": "答题下一题延迟（P50 / P95）", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+          "targets": [
+            {"expr": "histogram_quantile(0.5, sum by (le) (rate(compassio_http_request_duration_seconds_bucket{route=~\"/api/assess/.*/next\"}[5m])))", "legendFormat": "P50"},
+            {"expr": "histogram_quantile(0.95, sum by (le) (rate(compassio_http_request_duration_seconds_bucket{route=~\"/api/assess/.*/next\"}[5m])))", "legendFormat": "P95"}
+          ],
+          "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []}
+        },
+        {
+          "type": "timeseries", "title": "下一题预取缓存（命中/未命中/写入）", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+          "targets": [
+            {"expr": "sum by (result) (rate(compassio_next_cache_total[5m]))", "legendFormat": "{{result}}"}
+          ]
+        },
+        {
+          "type": "timeseries", "title": "LLM 调用时长 P95（按阶段）", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+          "targets": [
+            {"expr": "histogram_quantile(0.95, sum by (le, stage) (rate(compassio_llm_request_duration_seconds_bucket[5m])))", "legendFormat": "{{stage}}"}
+          ],
+          "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []}
+        },
+        {
+          "type": "stat", "title": "LLM 回退速率（应接近 0）", "gridPos": {"h": 8, "w": 6, "x": 12, "y": 8},
+          "targets": [{"expr": "sum(rate(compassio_llm_fallback_total[15m]))", "legendFormat": "fallback/s"}]
+        },
+        {
+          "type": "stat", "title": "依赖状态 db/redis/llm", "gridPos": {"h": 8, "w": 6, "x": 18, "y": 8},
+          "targets": [{"expr": "compassio_dependency_up", "legendFormat": "{{dependency}}"}],
+          "fieldConfig": {"defaults": {"mappings": [{"type": "value", "options": {"0": {"text": "DOWN", "color": "red"}, "1": {"text": "UP", "color": "green"}}}], "thresholds": {"steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}}, "overrides": []}
+        },
+        {
+          "type": "timeseries", "title": "HTTP 请求速率（按路由）", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+          "targets": [{"expr": "sum by (route) (rate(compassio_http_requests_total[5m]))", "legendFormat": "{{route}}"}]
+        },
+        {
+          "type": "timeseries", "title": "业务：开测 / 完成 / 作答速率", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+          "targets": [
+            {"expr": "sum by (scale) (rate(compassio_assessments_started_total[10m]))", "legendFormat": "开始 {{scale}}"},
+            {"expr": "sum by (scale) (rate(compassio_items_answered_total[10m]))", "legendFormat": "作答 {{scale}}"}
+          ]
+        },
+        {
+          "type": "timeseries", "title": "风险预警（按严重度累计）", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24},
+          "targets": [{"expr": "sum by (scale, severity) (increase(compassio_risk_flags_total[1h]))", "legendFormat": "{{scale}}/{{severity}}"}]
+        },
+        {
+          "type": "timeseries", "title": "账号规模", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24},
+          "targets": [{"expr": "sum by (role) (compassio_users_total)", "legendFormat": "{{role}}"}]
+        }
+      ],
+      "links": [
+        {"title": "Tempo 追踪（compassio-backend）", "type": "link", "url": "http://grafana.zeroth.com/explore?left=%7B%22datasource%22:%22Tempo%22,%22queries%22:%5B%7B%22query%22:%22%7B%20resource.service.name%20%3D%20%5C%22compassio-backend%5C%22%20%7D%22%7D%5D%7D", "icon": "external link"},
+        {"title": "Loki 日志（compassio 命名空间）", "type": "link", "url": "http://grafana.zeroth.com/explore?left=%7B%22datasource%22:%22Loki%22,%22queries%22:%5B%7B%22expr%22:%22%7Bnamespace%3D%5C%22compassio%5C%22%7D%22%7D%5D%7D", "icon": "external link"}
+      ]
+    }

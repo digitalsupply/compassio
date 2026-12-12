@@ -36,6 +36,24 @@ def evaluate_condition(
                 return True
         return False
 
+    if "factor_score_gte" in condition:
+        factors = scores.get("factors") or {}
+        for entry in condition["factor_score_gte"]:
+            info = factors.get(entry["factor"]) or {}
+            value = info.get("score", info.get("sum", info.get("mean", 0)))
+            if value >= entry["value"]:
+                return True
+        return False
+
+    if "factor_score_lte" in condition:
+        factors = scores.get("factors") or {}
+        for entry in condition["factor_score_lte"]:
+            info = factors.get(entry["factor"]) or {}
+            value = info.get("score", info.get("sum", info.get("mean", 999)))
+            if value <= entry["value"]:
+                return True
+        return False
+
     if "subscales_mean_gte_3_count" in condition:
         count = 0
         for factor in scores.get("factors", {}).values():

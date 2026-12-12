@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e9f484d4daaaf431ceb498137a444f339241a053b639933926be825ba6fbd348",
+  "claims": [
+    {
+      "id": "claim_ed896d0679f94250a700a13a6816497d",
+      "statement": "Startup runs in a fixed order: logging, settings validation, create_all plus light migrations, scale seeding, user metrics, tracing, then dependency probing and the 30-second refresh loop.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L344-L377",
+          "version": "repo-lines-v1:sha256:197adb275e7d331177844197ee5ac2d96adbe986432a25d04ad850b32323b607:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3Y2ZmM2YxNzg0MmRlYzZlN2U5MWMzZTNiOGZjZTBhODIyZmMzMTEyNzM4MWIwMGY0NGE5ZjEzMzMzMDNhMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZWFkODkyNWU5YzZkZTdhNmI2MTk1YmU5YTlhNjIzYzBlZjA4M2M5MDQ4ZWIwYTI0Y2FjMmNmNDg5Nzc5NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZTVjNzU3YmVjYzlkZTllNTRlNWJlYWZiZjlmMWRjOGVjMzdmNmM1MTkzYjA3YmFkMGIxMWY3ZGQ0MGU1MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MGVjYTg0MTQ1MjMzN2UxZjIwMDg2ZjQ0MTg5NTUzNDM5ZjNiNDRhZjE5MWRmZWZiYmZkOGI3YTJhZmYwNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83fbf5ce97a7439daee2cd9c95e2862f",
+      "statement": "Scale definitions are inserted only when their scale_id is missing, so administrator-replaced payloads survive restarts and syncs.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/service.py#L33-L58",
+          "version": "repo-lines-v1:sha256:e59f798e39b30d412f85da28c86fbe339285333a25f599e163cc77a61620a86b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmODBjY2JlYjVjMGRjMjI5MzE2ZWQ4MDUzOGMzYmUxYjhmYmJkYTJmM2ZlMGYwYzNmOWQ0YmEwYTY1OGU1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzM2Q0ZGVkYzIyOGMyYTZlMmQ0YjYzNTdmZDI1ZWFiYTYwZDc4YjAzYjZmOWUwMzA2MDIyYWZmMDJhZjI2YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExM2Q2MGE1MTRhNzBjOWI0ZmNjMzMwMTg1OGI0MjM0ZmM2YmE4MTBkMTlhNDE5YzY3ZDYyNGI3YmFiNDM4MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MDgzOTNhMTcxNjI4Njk0OWQ1NWYyYzgxZjY2Mjg0NjY2YzE3MWVkNmUzMTgzMzRkODY4ZDA0NjM0ZWZhMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e6e35c0d80842c09b0b25ee07ac69c4",
+      "statement": "HTTP metrics use the resolved route template and a regex index built from nested routers, so concrete ids never become metric labels.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L394-L439",
+          "version": "repo-lines-v1:sha256:08d6a762560db66174acc34bf707f4c284b74627ed93cc7b4baa35a7695c77b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxZDExNGJkNGQwNzlhNzgyM2RmMjMxM2Y4MmMxY2I3OGRhMWY0OGQ2MDYyZmViNmExNzQwYWUwZTdmYzI4NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYjY1ZGE1N2Y1MmRlYzhmMDJiMGY0Zjc3NTdjOGFhNzE5ZTJkZjE4NDA5YTJlODIzYzczMDgyM2ZjYzk0NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNDBjNTgzZmNhNDYwNDI0YzY3Y2E2NmNjY2M4NTQ3Njg4OTI3MThmMTRlZWJmMDgxZWJiY2Y2YjQ4NjE5MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTliM2NmZGY1Njc4MTI3NzdlNTI4MjhiYzg4NzViMGQzNGZmNmFjYWU4YWU1NmEzOGJlNzNlYzcwYjhhYWUifQ"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L442-L459",
+          "version": "repo-lines-v1:sha256:dd44f321c78e03049e68ffcd1f8ea5fda8ef9179015b386c9620243e93b7097d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNWQ5ODg0OGQ2MWMyNzYwNzA1ZDlmYmQ3ODM3OTNjMjliODkwNWIyODMxZDBhZGFjZDUxOGI1Zjk0YjgzYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4Y2M5YjUzNDA2Y2U1ODJmZDE2MDIwNmRiZmIyYWZiODM2MTYzN2RiZDE1NTExYTY3NDc0NzIxZmZmZGI3MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyOTBiMmZiNzFlMjhhMGEyMGM1OGVkZWUxNWY2Zjc1YzcyNTczMjE4MDEwYjRjYmFhMGE4OTExNTI5OTllOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5a619025d894e23af3d1211222f68b8",
+      "statement": "The observability middleware accepts or generates X-Request-ID, attaches it to the span and request state, records duration and status, and echoes the id on the response.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L462-L476",
+          "version": "repo-lines-v1:sha256:ea35b28575ecf0588cb5dddf82022c62db87a9f819d8d8f962ec7c6aa3773b20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3YzBhNzhiYjZlMzQzNDljN2Y1NjlhNDRiYzk5NmFlNWIzZTQxOGNmNTIyNDNmNTllYTg3NTFhZDNmMjhiYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMDg1MzI5MTBjZmNlZmU1ODcwM2Q0MzQ0NWE5YzIwMmIxMjQ4NzcyZjE2ZWY1YTE2MzBlNjJmMjVkZjAyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNmEzOWFkN2E3ODcxZWU5Yzg1NGE1ZTZhZGJkYjE0M2JjOTgyNzIyMjQ5NjgxN2I0YjliMjAyMDU1YmIwYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd3940ae1d6d43669b334cdea425ab79",
+      "statement": "Liveness is a dependency-free endpoint while readiness checks the database, Redis and cached LLM health and updates the dependency gauges.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L297-L329",
+          "version": "repo-lines-v1:sha256:51a9ea1b1d1d89580dea00de6fccce6421e37dca6031417f7c8c1111631e4ef8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OTc5YmIzZGQyY2E0YTgwMThkYjJlMDBhZDgzMDFhNjA0NDI3ZDc2YTBjNjExOWZkMjlhZTE4YjgzZTI4NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ODYyOTEwMjU2MGEyMjY1YjViNzVkMmQ3ODg4ODdjMzhmNjlkNWJmMWM1Y2Q4ZmNhN2I2ZDQ5YzBjOTUyNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMDhjZmE4MGUwODIyNmEwODM0MzIyMTc3YWIzN2FmYWIzOTE5MmQyNDBhMzVhM2RhMDcwMDA3MTU4YmI4ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZWI3MDQ5NGRiNjUyMTQwZTIyNGJlMjZiODg1NGMxYzdmMjgwZTFiM2VjOGNkZDkwNzdkMjlmYjJkNjQ0ZDkifQ"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L485-L513",
+          "version": "repo-lines-v1:sha256:ed7cffe6fb26d3bf64b8bacda0db1555730c5e3c7ab8c9f92cbc0e18f470ce32:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NDNjYmIwMGJjYTZkM2RkYmQyNGEzMTlmOGRmNmUzOWU3MGNmNTJlNDgyMzI1MjkwYWY4NTI4YTliMjExM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NjY4OTI2MzIwZTdkOGEzODUyMDlmOGM2YTdhYTM0ZTkxYzBjMGEyMDYyZmQwNWZmOGU4NjE0NGM0ZTNmMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYmQxOTczNmU1YmE1NmNhNjIxY2M2MWZhMjBlZDQxYjUxOThlYmM5ODlkZDI3MmVhMjM0MzQ3MmNkNTA0OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0659534749f14885be5ae83f5a1d3a5e",
+      "statement": "LLM health is split into a token-free reachability probe and a billed ping, and both are throttled and stored in Redis so multiple pods and workers share one answer.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L145-L181",
+          "version": "repo-lines-v1:sha256:0d29016830feaffbaa8eb32883361899ab3cc176596fb315b3f65a5b550484ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZGUzODNhMTNmNWU2NmU3OWI5ODdmOGE0YTBkODU5ZTNkZTczN2IzMGY0N2RlZDk3OThiNGY2MmRhNDBiOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YzdjYTMxMWYzZWJhNWJhODU5MjU5OTI1N2M2Nzg4MzdhMGJjM2EzMWVjMTE1ODY5ZDJmODE4ODNhMGYwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNzM0MTZmZjY1MmNjOWFmMmVjN2JhZDI0ZjJkNzBkNjZkMmY0YzQ5ZjMxMWVlYjg3MTNmZWIyYjc1M2IwNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiYTg3MmExYTc2YjRkYTkyOWNhNjhkMzE0Nzc2NWYxNjRmYzlhNzQ2YmYxMGMwMWRlYTZkZmFkZjBjOTczYTMifQ"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L249-L279",
+          "version": "repo-lines-v1:sha256:e34866fbea23952acd5f9c566899cc726263bdacd8f2be4d4b4b48844779f74c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZTUxZTVjZDY3NGJlYjljNjkxYzQ1YTYxNzY2YmZkM2NiNTRlZmI5YjA1YWY5OTVjYmI3NjY4NjYyYjQwMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YzdjYTMxMWYzZWJhNWJhODU5MjU5OTI1N2M2Nzg4MzdhMGJjM2EzMWVjMTE1ODY5ZDJmODE4ODNhMGYwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YTE5YzQ5NGE0NDJkNGUyMzJhMzJkNGE0NzZmNjE1YjVlMDhkZjZiODkzMjhmNmJiNWI1ZjBkZDc1NjU2MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMGNkOTc5NmE5NzcwYTJhZTIzMjI3ZjQyZGIzNzFmNDU4MDgyMmQzY2RhNjZkZjdjOTFiNWIxZmNhODU0MTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_825b4b5a61f442bb8ae9bb5de11c0a1c",
+      "statement": "Probe slots are acquired with SET NX EX, so only one process probes per interval and other workers reuse the stored result.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L238-L247",
+          "version": "repo-lines-v1:sha256:77ca6daf63520101d2db9197debd881de25bc568908cd0ae34b87ffe705de21c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNzY3NTVjMzZjNzk0NTQ2NDQzNmJlOGU0NjA1MzQ0N2Y5NzA5NjUzMzcyNTRiNzZlYzhlZDA0YjNiNDY0YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMjhmMzA0MGRmYmViNjhjYzk0NjA4NDdiODVkYjU5ZDNlMGFkNzA5Nzk5NzFhNzM0YzQ5NWEyMTBiOWViN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODI4ZTZiODczYzYyMmUyOTFhY2NmYTkyNWE5ZDY1OWQ0ZDUwYmYwMzkzZTU2YmVmN2JlNWEzOWJkYjg2OTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b50ca86b3314f55bf82c9064f0b4f21",
+      "statement": "The reachability probe retries transient network failures up to three times but returns an authentication failure immediately.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L159-L170",
+          "version": "repo-lines-v1:sha256:aaefdf759502b2a0543154fec4f53af7400e7deffb28f254302b1c1f4becda1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YTA3ZmExYzdmZWYyNDg4MjFjN2U2ZDcxNmY4ODM3YzBlNGRlMTQyODYzZGE0YmNlNWQxYTExODhjMGVlOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3M2EyNTZkMTU5ZjEzYjYyNzJiMWNmN2ZiMTE3NWQzZTk0ZGVmZmEzOWI1MTE4OTViMTgxODBiYjVkYjIzODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwYTM0YjI5NmYwZTRjNWM5ZTY3NzhmNDA1ZmQ5ODkyN2RmNDE5YjA2ZWRiZjc3ZjcyYmEwN2U4YjIwMDMzZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNzkyYWFkZWZlYjE0OWQ1MzYxYTQ0NzMzYWUxYzkwYzYwNzJhMTg3OTQxYmIzZTdkODc0ZTJmYmZkYmI0NDQifQ"
+        },
+        {
+          "resource": "repo://backend/tests/test_llm_probe.py#L289-L330",
+          "version": "repo-lines-v1:sha256:3ff77c287b8a78d641e021ee96af14f9e4e1a5cc8851fb275c0f53e6c3914fd1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZTk2NjYzODMzMjNlMDJiOTBjNWFmODU3ZmY3ZmYzZDY4ZGFlMmYzNjk3OWRmMzBjYmYwOTgyZjRiY2U5YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkOTU4OTY4MDU0MDFmNjM4MDY0ZGNmZjA2NDUzODRiOTM1MDQzYTQ4MmY4OWYwNjFkMWQ5ZDY4YzlhMjk2NGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMTQzMDJmNWFlMmI5ZjNiOWMyZDEyNjE2YjQwM2M4MzgxODc0OTEyMGY2MjhmZDY0NGJmY2JmYTM5MTI2ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMDdlMDczODFjNzljYzBjOTQ4NGM5YjhkMWEwY2Y3NjJkOWY1NDQ0ZDE1OWEyNGFmMDU2ODU3MGEyOTczYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7d6e98783a14de3949ff1068568066c",
+      "statement": "Configuration is a cached pydantic settings object read from environment variables with explicit aliases, and tests clear the cache to override values.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/config.py#L14-L89",
+          "version": "repo-lines-v1:sha256:28f5561fa311d894e3d4ab4af58e74c783d838ce6555ca9c2b3e6f77d066f143:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjODYzMzFjOTBiNzhjZGI5MTdmZDViZDY5ZmMwNzE0ZDVhNWZlODQ2MGQ4NzYyNzllMTVmZjQyZmZjNzIzNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZmRiMzQ2MGYyODEwNmJjNTFlYjQxMjkwYTNhZGFiN2JjNzBiODliZGVmMTQ4MzEyZGEwZGZlOTE5ZjBiMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2MzVhYWRiNWI4ZGRlYzhhODUyZWZlNDViNmYxY2Y2ZDI3NDRmNjE3OThhMzExMGQwYmE5ZDBkZmQ5MTU5YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZjhjMGE5ZDVmZDlmOTM1ZmVkNWE0MmIxYzliNDBjNDY0YTEwOTYwOWJiMTAyZGEzNGZlZWJmZDg0YWI3ZjAifQ"
+        },
+        {
+          "resource": "repo://backend/app/config.py#L92-L94",
+          "version": "repo-lines-v1:sha256:93c690c91de40cee51bcd2fa2ed02584d77844901247badc1cb78b635a935b4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU5Y2M1ZjhmYWNjZmRlYmVlOThkYTk5ZGUxZjc0N2FkYzU5ZGM4ODczNGYyMTBhYmY0MzAyOWZiYjNjZjM0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJlOWI0ZDMyNWFlMDJhNjg2ZTUzM2Q1NzY5MGI2NmRhOTE3NzdkOTNjZDk2MzAxYjgwYjBiMmNmZmE5ZmU1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzUyYjA4ZjhiZWRlN2FjNmE5ZjM3ZDQzOGUzZmEyNzc3ZTUyMjNiMGZhOWUzNjY5NzUwYWI1ODdiOGNlMWY3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM5ZTI4MDg4ZTY4MDRjOGQ1MmJiNTAyYTZiYTg0ZDdhM2RiZTg0NmJkOTUwZjgyNWFlNzU5YmMyZGJjZjBhMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_05f08461e9124d8e96c42aef5803862b",
+      "statement": "Per-worker in-process caches and background loops mean correctness-critical state must be shared through the database or Redis rather than module globals.",
+      "evidence": [
+        {
+          "resource": "repo://backend/Dockerfile#L27-L27",
+          "version": "repo-lines-v1:sha256:382f174b02b0ddcbfbdb2d0428aa1159cd78658a0db4a9f73cac5cea0d09fcdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyZjE3NGIwMmIwZGRjYmZiZGIyZDA0MjhhYTExNTljZDc4NjU4YTBkYjRhOWY3M2NhYzVjZWEwZDA5ZmNkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyZjE3NGIwMmIwZGRjYmZiZGIyZDA0MjhhYTExNTljZDc4NjU4YTBkYjRhOWY3M2NhYzVjZWEwZDA5ZmNkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTJkNDg0ZjZmYTM0MzczNGIyMDdkMTQ1ZjkyM2E0ZGZhZmRlM2NhMjVlOGJkYzIyMmYwMGUyZDY0ZGVlYjEzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/main.py#L200-L205",
+          "version": "repo-lines-v1:sha256:e4bc79ef34b18f95382082285e7dda3a08a3906f3676b4e05c6ed7234636d194:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkxMGEwYjVjOTQzZTFiNjIwY2EyZGIwNWY0NjkyMjQ2ZTNmNDY2MWU5Yzk4MTAyYTNmZmFjN2UxNjM1ZmFhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI3ZjgzN2E5ZTM0YTI5OTE2NmJkYjU5YmY3M2NjNGRhZmJiZmZhY2Q3YzUyYTNiYTk3YmNiNjQxZjQyYWRlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzJlNjk2Njc4YWQwOGY5MWUzNTQ3YTBiZDE4ZjI0ZTlmZjc1MzdjOGRkMGMwOTI3NzU4MzQyODY5NTI0NGE2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWNlYzRkMzU4OTlhMGJkMWFkMTUzMzNlODZmMzJiZDQ1ODc1YzY1YzFkZmU2MzAyZWJmMWIxM2I1ZmM2Nzg1YyJ9"
+        },
+        {
+          "resource": "repo://backend/app/next_cache.py#L35-L43",
+          "version": "repo-lines-v1:sha256:733ff0472c84b8100783a6e592deca0fb614c3b5ea638cda4cb6ead42ec28c92:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA2MTVlNGJhYjc4OTNmY2ZjNmVkN2M4YTE0Y2EyMGFlMjc3Nzc0ZmRiODE2Y2M1NDNhZTRiYmU3YTE0ODhmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc5MmFhZjBmMWE5YTQ4MjU3YTM4YzRlNzQxNDJlOWQwMDk0ODc1YzY2ZDc0ZGEyMjlkZmVhNmI3ZGI3ZDRlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ0NzFlNGYwZDg0MjI0M2ViZjIzODJiODllZjNhNDUyYmY1ZWUxMDE4ZTFkYmEyNTAwMjU2NjAzMTU0ZDMzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg0NTE1NzhhYzQzZTg3YWM0ZmM1MGI1NmJlYTJkNjlmOTdhN2U1ZWQ1NTg3ZDYyNmNhOGQ5N2I4NjUxYjE4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b2f03de626e44a199d50b12f81f7f5a",
+      "statement": "Startup delegates to sync_scales, which loads every JSON file in the scales data directory and inserts only missing ids.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/main.py#L59-L68",
+          "version": "repo-lines-v1:sha256:7be46b622d61c1f514fed1a57bf442297b3d7945b6cc0c59c04f327c7a8f8a20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMjI2ZDUxZDY3NzAyYmRhMjNiNmU1YjE1YzllMWJiYzM2NDcwMzJhOGU0ZjZhNWM4MDlmZDlmNGNiODk5MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NmY1OTljYTk2NDA1ZjRlZjAzNTMwNTkyNzdjMWQ2ODllMjE1MjcwNTlkMjYzMjRmZWY5MDJmMzY5M2MwYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNTNhMzMxOTkzNjc1NjI0ZjFmMjljODg4MDkxNjY2ZjM1NTA3ODc3NGIzMmY4Njg1OWEzMmRmMTM1M2U3MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NmMxNTViNDdkMWFmMzQyMDQ3MWFhM2ZlZjg0MDllYWJhNmRlY2FkNTg5MWEzYzlmOTViZmYxNzAxNzY2MmQifQ"
+        },
+        {
+          "resource": "repo://backend/app/scales/service.py#L20-L58",
+          "version": "repo-lines-v1:sha256:b1b26214ad55f487722aa798f9e81f720832d82a80784f0c2ba8e22d71ad670a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzM2Q0ZGVkYzIyOGMyYTZlMmQ0YjYzNTdmZDI1ZWFiYTYwZDc4YjAzYjZmOWUwMzA2MDIyYWZmMDJhZjI2YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YmEwMzViY2Y3NWVhMWNhZWU3ZjUyZjJhM2NhNTAxZDU1OTY2M2JjNjFmZDlkOGYyNGY5YTAwOGFhN2EwYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MDgzOTNhMTcxNjI4Njk0OWQ1NWYyYzgxZjY2Mjg0NjY2YzE3MWVkNmUzMTgzMzRkODY4ZDA0NjM0ZWZhMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9bb2e95f3f814497a4c4419dece3d32a",
+      "statement": "Scale presentation order is explicit in app/scales, with unknown scale ids appended alphabetically after the known instruments.",
+      "evidence": [
+        {
+          "resource": "repo://backend/app/scales/__init__.py#L1-L20",
+          "version": "repo-lines-v1:sha256:1673299d96713249c71d6c4b6f2fbf0a05b4452c86a37256200ed9c6279d71fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNzQwMjI1YzFmMmNhZjU3YzRiZjAyZDE0Zjk1M2FhMDllNDhiYTRmMzg1MWNiNjc2YjA2MjVjNTZkMWVjYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZjE2NjRmYzU4NzIxNWFiMWIwMzNlMzYzMWUxMTEwZTUxNDNlN2U3ZGFkZjJmOWUxYTkzOTE4ZWZkZDQwZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_568b6bb15354478a80f1a3ffd1bb4b50",
+      "statement": "New scale files ship inside the backend image and require no migration; an idempotent admin sync endpoint re-inserts any that are missing from the database.",
+      "evidence": [
+        {
+          "resource": "repo://backend/Dockerfile#L23-L27",
+          "version": "repo-lines-v1:sha256:95794884d2283ae3c7a840298c11305be420d490d8c608d4a3ac56215d487d9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY4ZjM0OWEzNjIwOTllY2FhYmZiNTczNzBiYjg0Y2FkNmU3ZDUyMzFlZGY5MGI2NGVhMTI3ZTJiZGYxYzNhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyZjE3NGIwMmIwZGRjYmZiZGIyZDA0MjhhYTExNTljZDc4NjU4YTBkYjRhOWY3M2NhYzVjZWEwZDA5ZmNkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTkxZTkxNGIzZDEwYjY5OGNkNDE0NzM5NjM2YTk3OTQxYmI3YmI0OGY0MmUxYTY3MTZiNjg5ZDZhMWFjY2RjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://backend/app/routers/scales.py#L38-L52",
+          "version": "repo-lines-v1:sha256:e963a137f0499c5d8d81fa41a66ccdc80262ceefba932a8d5502533a4950c233:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OThkNTk1MWM5NTY4NGZiMjE5MTE2ZGFjNjRmZjllNTNhOWViYzRhYzQxYTU2NWM5ZWYwOGNkN2JjNDM4NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Mzc2N2I4NDY1ZDNjOGQ0NGE3YjQ1YzE0ZDU3YjkzM2M5YWUwZjJiY2YxNDBlYjQxMTFjZjM4MTVkYmFlNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmOWVlZmRmMGUxYTFiYzAwMTc5YmZlODU5YTFkOWZmNWQ5Y2Q4YTFlMDQ4MDFiYjI3ZDU5MjUzMWM4MGZlYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5NjQ0MWExZDYwNjAxYWFkNGQyM2NlOWVlYzYwMTZhYjM5ZTM2MzAwM2JhMWQ0NDk0NjQ4ODljMDMzOTcxNjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-10-31T02:21:29.946Z"
+  }
+}
